@@ -42,6 +42,22 @@
       line-height: 1.45;
     }
 
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 1rem;
+      left: 1rem;
+      color: #0a1730;
+      background: #f8fbff;
+      border: 2px solid currentColor;
+      border-radius: 8px;
+      padding: 0.55rem 0.8rem;
+      clip-path: inset(50%);
+    }
+
+    .skip-link:focus { clip-path: none; }
+    #conteudo-demo { display: flow-root; }
+
     .wrap {
       max-width: 1160px;
       margin: 0 auto;
@@ -100,7 +116,7 @@
 
     .top a.primary {
       border-color: #177a53;
-      background: #1e9f6b;
+      background: #0f764d;
       color: #f4fff9;
     }
 
@@ -140,7 +156,7 @@
 
     .hero-actions a.cta {
       border-color: #178c5d;
-      background: linear-gradient(180deg, #1ead74 0%, #189964 100%);
+      background: linear-gradient(180deg, #0f764d 0%, #116941 100%);
       color: #f6fff9;
     }
 
@@ -355,7 +371,7 @@
       font-size: 0.85rem;
       font-weight: 700;
       color: #f6fff9;
-      background: #1b9764;
+      background: #16724d;
       width: fit-content;
     }
 
@@ -399,7 +415,7 @@
       border-radius: 10px;
       padding: 0.58rem 0.82rem;
       border: 1px solid #178c5d;
-      background: linear-gradient(180deg, #1ead74 0%, #189964 100%);
+      background: linear-gradient(180deg, #0f764d 0%, #116941 100%);
       color: #f6fff9;
       font-weight: 700;
       white-space: nowrap;
@@ -412,8 +428,10 @@
       .top a { width: 100%; text-align: center; }
     }
   </style>
+  <link rel="canonical" href="https://japaprp.github.io/portifolio/demos/lanchonete/">
 </head>
 <body>
+  <a class="skip-link" href="#conteudo-demo">Ir para o conteúdo</a>
   <div class="wrap">
     <header class="top">
       <span class="chip">Demo Controlada • Lanchonete Web</span>
@@ -426,6 +444,7 @@
       </div>
     </header>
 
+    <main id="conteudo-demo" tabindex="-1">
     <section class="hero">
       <h1>Cardápio, caixa e operação multi-PDV para crescer sem perder controle</h1>
       <p>O mesmo sistema atende do balcão pequeno à cozinha com alto volume. Veja o cardápio do cliente e o painel da equipe com dados de demonstração.</p>
@@ -528,6 +547,7 @@
     </section>
 
     <p class="alert">Esta página é uma demonstração visual controlada para apresentação comercial. Não processa pagamentos reais nem pedidos em produção.</p>
+    </main>
   </div>
 </body>
 </html>

@@ -2,13 +2,14 @@
 
 ## Posicionamento
 
-App universal para leitura, caixa, atendimento, cozinha e operacao por perfil, integrando com sistemas web proprios ou com `adapter` do cliente.
+Aplicativo independente de leitura e operação móvel. Há dois cenários: leitor com integração opcional ao sistema da loja, ou operação no celular sem computador. Horti Fruit/Varejão é um conector opcional.
 
 ## Para quem serve
 
 - cliente que quer mobilidade sem trocar todo o sistema
 - negocio com operacao em mesa, balcao, caixa ou cozinha
-- empresa que ja tem site ou ERP e quer app proprio de operacao
+- empresa que já tem site ou ERP e quer um leitor móvel
+- pequeno comércio que quer cadastrar produtos e registrar entradas, baixas e vendas pelo celular, sujeito à homologação do modo autônomo
 
 ## O que resolve
 
@@ -29,7 +30,7 @@ App universal para leitura, caixa, atendimento, cozinha e operacao por perfil, i
 - painel ADM para liberar modulos
 - onboarding de cliente
 
-## Nichos atendidos hoje
+## Nichos previstos para homologação
 
 - lanchonete
 - hortfruit
@@ -51,7 +52,7 @@ App universal para leitura, caixa, atendimento, cozinha e operacao por perfil, i
 1. diagnostico do cenario do cliente
 2. escolha do preset e dos modulos
 3. configuracao de tenant, licenca e usuarios
-4. integracao com web proprio ou adapter
+4. quando houver conector, validar a integração; sem conector, validar catálogo, estoque e vendas locais
 5. homologacao operacional
 6. liberacao de uso real
 
@@ -61,7 +62,8 @@ App universal para leitura, caixa, atendimento, cozinha e operacao por perfil, i
 - busca/leitura de item
 - operacao principal do nicho
 - fechamento ou conclusao do fluxo
-- sync e fila offline
+- no modo integrado: sincronização, fila e recuperação sem duplicidade
+- no modo autônomo: catálogo próprio, entradas, baixas, venda e consistência do saldo após reinício, sem envio externo
 - historico e auditoria
 
 ## Modalidade para cliente com sistema proprio
@@ -75,15 +77,9 @@ App universal para leitura, caixa, atendimento, cozinha e operacao por perfil, i
 
 - uso em qualquer backend sem contrato
 - farmácia pesada sem validar lote, validade e fluxo
-- publicacao em loja sem revisar politica, build e homologacao
+- publicação em loja sem revisar política, build e homologação
+- venda local ou emissão fiscal comprovada pela demonstração ou pelo teste de fila
 
-## Sinal verde para venda
+## Critério de liberação comercial
 
-Se o cliente quer:
-
-- mobilidade
-- operacao por perfil
-- integracao controlada
-- implantacao mais rapida
-
-esse pacote ja esta em ponto forte para venda.
+O teste de laboratório de recuperação de pedido não comprova catálogo, estoque ou venda independente no Android. Apresente o cenário, homologue os fluxos correspondentes e libere só o que foi validado. Registro interno de venda não equivale a documento fiscal.

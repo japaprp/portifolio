@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Estudos de caso do Yago Dev: problema, solução, evidências e estágio de cada projeto.">
+  <meta name="description" content="Estudos de caso dos produtos para apoiar venda, proposta e apresentacao.">
   <link rel="canonical" href="https://japaprp.github.io/portifolio/comercial/estudos-caso.html">
   <meta name="theme-color" content="#10213A">
   <link rel="icon" type="image/svg+xml" href="../assets/branding/favicon.svg">
@@ -37,6 +37,7 @@
     .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; }
     .card { padding:1rem; display:grid; gap:0.58rem; }
     .label { font-size:0.84rem; font-weight:700; color:#334155; text-transform:uppercase; letter-spacing:0.05em; }
+    @media (max-width:740px){ .btn{ width:100%; justify-content:center; } }
     .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .card{align-content:start;gap:.8rem;padding:clamp(1rem,3vw,1.6rem);scroll-margin-top:1.2rem}
     .wide{grid-column:1/-1}
@@ -54,54 +55,68 @@
 <body>
   <main class="container">
     <section class="hero">
-      <span class="chip">Yago Dev · Estudos de caso</span>
-      <h1>Do problema à solução: o que já foi testado</h1>
-      <p class="lead">Aplicativos e sistemas para operações reais. Cada case distingue o que já foi validado do que ainda está em homologação.</p>
+      <span class="chip">Estudos de caso curtos</span>
+      <h1>Projetos, demonstrações e limites</h1>
+      <p class="lead">Veja qual problema cada projeto aborda, o que é possível conferir na vitrine e o que ainda depende de homologação.</p>
       <div class="actions">
         <a class="btn btn-primary" href="https://wa.me/5516991145034?text=Ol%C3%A1%2C%20quero%20avaliar%20um%20dos%20seus%20casos%20e%20entender%20o%20encaixe%20no%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer">Solicitar diagnostico</a>
-        <a class="btn" href="./one-page.html">Abrir one-page</a>
-        <a class="btn" href="../#engenharia">Voltar ao portfólio</a>
+        <a class="btn" href="./one-page.html">Abrir resumo comercial</a>
+        <a class="btn" href="../index.html#catalogo">Voltar ao catálogo</a>
       </div>
     </section>
 
-    <section class="grid" aria-label="Cases de software">
-      <article class="card wide" id="engenharia">
-        <span class="label">Piloto privado · Ribeirão Preto</span>
-        <h2>Radar de Necessidades Locais, Cérebro Central e Central Bridge</h2>
-        <p class="card-lead">O desafio é transformar dados públicos em diagnósticos locais verificáveis, sem tratar suposições como fatos nem automatizar ações sensíveis sem aprovação.</p>
-        <ul class="journey">
-          <li><strong>Radar de Necessidades Locais</strong>Organiza fontes e indícios por território. Distingue fatos, estimativas, hipóteses e lacunas antes de recomendar uma ação.</li>
-          <li><strong>Cérebro Central</strong>Organiza pedidos, tarefas e etapas de aprovação do piloto para que decisões importantes fiquem sob controle humano.</li>
-          <li><strong>Central Bridge</strong>Conecta serviços e agentes com acesso controlado. Os diagnósticos de dispositivos têm escopo de leitura nos testes.</li>
-        </ul>
-        <p class="evidence"><strong>O que foi validado:</strong> testes automatizados de aplicação, banco, recuperação de fila e lógica Android em ambientes isolados. O piloto não representa uma operação comercial homologada.</p>
-        <p>Esta página não expõe o painel operacional, a atividade ao vivo dos agentes, dados de clientes ou ferramentas de prospecção.</p>
-      </article>
-      <article class="card">
+    <section class="grid" aria-label="Projetos e evidências">
+      <article class="card" id="lanchonete">
         <h2>Lanchonete Web</h2>
-        <p><span class="label">Problema</span><br>Operacao de mesa, viagem e cozinha sem clareza e com muito retrabalho.</p>
-        <p><span class="label">Solucao</span><br>Web proprio com comanda, painel operacional, cozinha por fluxo e fechamento mais controlado.</p>
-        <p><span class="label">Implantacao</span><br>Perfis, modulos, validacao de fluxo real e homologacao curta de salao e cozinha.</p>
-        <p><span class="label">Ganho</span><br>Menos erro, mais visibilidade e operacao mais organizada em pico.</p>
+        <p><span class="label">Problema</span><br>Dar visibilidade ao fluxo entre cardápio, atendimento e cozinha.</p>
+        <p><span class="label">O que conferir</span><br>A demonstração mostra cardápio, painel operacional e canais de pedido.</p>
+        <p><span class="label">Estágio e limite</span><br>Demo controlada. Pedidos, caixa e indicadores da demonstração não provam persistência ou uso comercial.</p>
+        <p><a href="../demos/lanchonete/">Abrir referência: Lanchonete Web</a></p>
       </article>
-
-      <article class="card">
-        <h2>Hortfruit Web</h2>
-        <p><span class="label">Problema</span><br>Catalogo desorganizado, busca lenta e checkout sem controle claro.</p>
-        <p><span class="label">Solucao</span><br>Web proprio com leitura, catalogo, carrinho e checkout com perfil operacional bem definido.</p>
-        <p><span class="label">Implantacao</span><br>Escolha do perfil, carga inicial, validacao de leitura e rodada de checkout/sync.</p>
-        <p><span class="label">Ganho</span><br>Venda mais rapida, menos confusao de cadastro e mais previsibilidade operacional.</p>
+      <article class="card" id="horti">
+        <h2>Horti Fruit / Varejão do Povo</h2>
+        <p><span class="label">Problema</span><br>Organizar catálogo, ofertas e compra no varejo.</p>
+        <p><span class="label">O que conferir</span><br>A página ilustra a navegação por catálogo e carrinho. Não há demonstração pública de compra nessa página.</p>
+        <p><span class="label">Estágio e limite</span><br>Apresentação de catálogo e carrinho. Checkout, estoque e pagamentos dependem de homologação antes do uso real.</p>
+        <p><span class="label">Evidência de laboratório</span><br>Em 8 de dezembro de 2026, o Leitor de Código recuperou um pedido fictício no emulador Android sem duplicá-lo no servidor simulado. Isso não valida o checkout em produção.</p>
+        <p><a href="https://github.com/japaprp/leitordecodigo/actions/runs/48045060776">Conferir o teste de recuperação do Leitor no GitHub</a> · <a href="../produtos/hort-fruit.html">Voltar à página do produto Horti Fruit</a></p>
       </article>
-
       <article class="card" id="amorim-pdv">
-        <span class="label">Validado em laboratório</span>
+        <span id="pdv" class="label">Validado em laboratório</span>
         <h2>Amorim PDV Mobile</h2>
         <p>Para comércio que precisa trabalhar pelo celular: leitura de códigos de barras, conferência de estoque e apoio ao atendimento. O PDV é independente; o Horti Fruit é uma integração opcional.</p>
         <p>A fila local guarda os pedidos. Se a conexão cair, conserva a referência para nova tentativa. Se um pedido for rejeitado, ele fica no histórico para revisão, sem reenvio automático.</p>
         <p class="evidence"><strong>Evidência:</strong> testes com dados fictícios cobriram reinício, perda de resposta e conflitos. A integração foi testada em laboratório, não em vendas reais.</p>
         <a class="case-link" href="https://github.com/japaprp/leitordecodigo/pull/3">Ver a revisão e os testes do PDV no GitHub</a>
       </article>
-
+      <article class="card" id="perifa">
+        <h2>Perifa Pro</h2>
+        <p><span class="label">Problema</span><br>Organizar a apresentação de campeonatos, equipes e partidas.</p>
+        <p><span class="label">O que conferir</span><br>A experiência apresenta capturas da interface, incluindo agenda, próximos jogos e classificação.</p>
+        <p><span class="label">Estágio e limite</span><br>Capturas de produto. Sua presença não comprova operação contínua, pagamentos ou uso em produção.</p>
+        <p><a href="../produtos/perifa-pro.html">Abrir referência: Perifa Pro</a></p>
+      </article>
+      <article class="card" id="estancia">
+        <h2>Estância Renascer Belvedere</h2>
+        <p><span class="label">Problema</span><br>Apresentar um espaço de eventos e facilitar o contato.</p>
+        <p><span class="label">O que conferir</span><br>O portfólio mostra a apresentação institucional e a interface visual do projeto.</p>
+        <p><span class="label">Estágio e limite</span><br>Case institucional. Não são anunciadas disponibilidade de datas ou reservas automatizadas.</p>
+        <p><a href="../index.html#projetos">Abrir referência: Estância Renascer Belvedere</a></p>
+      </article>
+      <article class="card" id="rh">
+        <h2>Portal RH</h2>
+        <p><span class="label">Problema</span><br>Reunir informações e rotinas administrativas de pessoas.</p>
+        <p><span class="label">O que conferir</span><br>A demonstração apresenta dossiê, fila e outros módulos ilustrativos.</p>
+        <p><span class="label">Estágio e limite</span><br>Demo controlada, sem evidência apresentada aqui de integração produtiva ou uso de dados de colaboradores.</p>
+        <p><a href="../demos/rh/">Abrir referência: Portal RH</a></p>
+      </article>
+      <article class="card" id="salao">
+        <h2>Salão da Lu</h2>
+        <p><span class="label">Problema</span><br>Dar contexto à agenda e aos serviços de um salão.</p>
+        <p><span class="label">O que conferir</span><br>A página apresenta a proposta de agenda, serviços e disponibilidade.</p>
+        <p><span class="label">Estágio e limite</span><br>Vitrine de produto; prevenção de conflitos, permissões e financeiro exigem validação antes de implantação.</p>
+        <p><a href="../produtos/salao-da-lu.html">Abrir referência: Salão da Lu</a></p>
+      </article>
       <article class="card" id="barbearia">
         <span class="label">Em homologação</span>
         <h2>Barbearia do Arthur</h2>
@@ -109,7 +124,18 @@
         <p class="evidence"><strong>Evidência:</strong> o backend e o app Flutter passaram por testes automatizados com dados fictícios. O APK de produção ainda não foi homologado.</p>
         <a class="case-link" href="https://github.com/japaprp/salao-do-arthur/pull/4">Ver a revisão técnica da Barbearia do Arthur</a>
       </article>
-
+      <article class="card wide" id="engenharia">
+        <span id="radar" class="label">Piloto privado · Ribeirão Preto</span>
+        <h2>Radar de Necessidades Locais, Cérebro Central e Central Bridge</h2>
+        <p class="card-lead">O desafio é transformar dados públicos em diagnósticos locais verificáveis, sem tratar suposições como fatos nem automatizar ações sensíveis sem aprovação.</p>
+        <ul id="integracao" class="journey">
+          <li><strong>Radar de Necessidades Locais</strong>Organiza fontes e indícios por território. Distingue fatos, estimativas, hipóteses e lacunas antes de recomendar uma ação.</li>
+          <li><strong>Cérebro Central</strong>Organiza pedidos, tarefas e etapas de aprovação do piloto para que decisões importantes fiquem sob controle humano.</li>
+          <li><strong>Central Bridge</strong>Conecta serviços e agentes com acesso controlado. Os diagnósticos de dispositivos têm escopo de leitura nos testes.</li>
+        </ul>
+        <p class="evidence"><strong>O que foi validado:</strong> testes automatizados de aplicação, banco, recuperação de fila e lógica Android em ambientes isolados. O piloto não representa uma operação comercial homologada.</p>
+        <p>Esta página não expõe o painel operacional, a atividade ao vivo dos agentes, dados de clientes ou ferramentas de prospecção.</p>
+      </article>
     </section>
   </main>
 </body>

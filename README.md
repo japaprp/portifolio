@@ -10,12 +10,16 @@ O portfolio nao deve vender telas ou funcionalidades apenas planejadas. Uma func
 
 ## Projetos em destaque no portfolio
 
-A vitrine principal prioriza quatro cases, seguindo a direção visual premium aprovada:
+A vitrine principal prioriza cinco cases, seguindo a direção visual premium aprovada:
 
 - **Perifa Pro** — plataforma esportiva; vídeo original de abertura, seguido por notebook e capturas reais da interface.
 - **Estância Renascer Belvedere** — site institucional/comercial para um espaço específico de eventos.
 - **Horti Fruit / Varejão do Povo** — experiência digital de varejo; confirmar o nome comercial final antes de consolidar a marca.
 - **Portal RH** — sistema interno para rotinas corporativas.
+
+- **Lanchonete** — cardápio digital e gestão operacional.
+
+A seção Engenharia distingue os papéis de Radar, Cérebro Central, Central Bridge, IA assistiva e agentes Android e Windows. A vitrine não consulta o painel privado nem indica disponibilidade em tempo real. As [fichas de caso](comercial/estudos-caso.html) separam demonstração, piloto e homologação.
 
 Outros produtos permanecem no repositório e podem receber páginas ou experiências próprias em etapas futuras. O EventsRP não faz parte da seleção principal enquanto estiver em acabamento.
 
@@ -24,6 +28,7 @@ Outros produtos permanecem no repositório e podem receber páginas ou experiên
 - Página principal branca, editorial, minimalista e masculina, com a assinatura **“Yago Dev. — Ideias que ganham forma.”**
 - Cada projeto abre uma experiência própria; nenhum vídeo toca automaticamente na home.
 - Usar somente capturas reais para representar interfaces existentes.
+- Na vitrine, use miniaturas WebP a partir das capturas reais, mantendo os originais nas apresentações. Os dois WebPs atuais têm 960 px de largura e somam 121.538 bytes; os pixels das capturas completas e o vídeo original não foram alterados. O teste Chromium valida o carregamento, o peso das miniaturas e a abertura das capturas originais nos respectivos cases.
 - Vídeos e capturas ficam em `assets/projetos/<slug-do-projeto>/`.
 - O padrão reutilizável para futuras experiências por nicho está em [docs/EXPERIENCIAS_CINEMATOGRAFICAS.md](docs/EXPERIENCIAS_CINEMATOGRAFICAS.md).
 
@@ -34,7 +39,7 @@ Outros produtos permanecem no repositório e podem receber páginas ou experiên
 - cada produto possui pagina curta de venda em `produtos/`
 - existe uma visao comercial enxuta em `comercial/visao-geral.html`
 - a venda acontece em cima do produto-base com adaptacao por cliente
-- o `LeitorCodigo` entra como modulo mobile complementar quando fizer sentido
+- o Amorim PDV Mobile (`LeitorCodigo`) é um aplicativo independente. Pode atuar como leitor para lojas que já têm sistema; o fluxo de estoque e vendas sem integração ainda precisa de homologação no Android. Horti Fruit/Varejão é opcional.
 
 ## Regra de qualidade para apresentacao
 
@@ -169,12 +174,13 @@ Prioridades de validacao:
 
 ### LeitorCodigo Mobile
 
-**Posicionamento:** modulo mobile para leitura/codigo de barras, caixa e atendimento.
+**Posicionamento:** app Android independente para leitura e operação móvel, com conectores opcionais por loja.
 
 Prioridades de validacao:
 
 - leitura real de codigo
-- integracao com o produto consumidor
+- para o modo integrado, validar o conector escolhido por loja
+- para o modo independente, validar catálogo local, entrada, baixa e venda persistente no Android
 - tratamento offline/instabilidade quando necessario
 - sincronizacao e duplicidade
 - autenticacao do dispositivo/usuario
@@ -188,7 +194,7 @@ Prioridades de validacao:
 3. Varejao — transformar a experiencia existente em produto reutilizavel.
 4. Salão da Lu — fechar o vertical de agenda/financeiro e preparar productizacao.
 5. Barbearia do Arthur — completar e validar o vertical.
-6. LeitorCodigo — estabilizar como modulo complementar.
+6. LeitorCodigo — homologar separadamente leitura integrada e operação autônoma.
 7. Estancia — finalizar conversao, SEO, acessibilidade e confiabilidade.
 
 ## Tecnologias
@@ -211,6 +217,17 @@ O uso de IA/Codex deve acelerar implementacao, testes, refatoracao, auditoria e 
 ## Publicacao
 
 - GitHub Pages: https://japaprp.github.io/portifolio/
+
+## Inventário público e validação
+
+- [Catálogo público](https://japaprp.github.io/portifolio/#catalogo): páginas comerciais, produtos e apresentações.
+- O workflow Portfolio checks valida links locais, âncoras, sitemap e navegação com Chromium. A descoberta de repositórios consulta apenas o perfil público e sinaliza nomes novos para revisão; não publica cases nem lista projetos privados.
+- As páginas do sitemap devem declarar no HTML a mesma URL canônica, um título, uma descrição e um idioma, sem diretiva de não indexação conflitante. O workflow verifica essas regras antes de publicar. O sitemap e as canônicas sinalizam as URLs preferidas; não garantem indexação.
+- O CI executa axe-core no Chromium em oito estados representativos, entre home, menu, apresentação de projeto, estudos de caso, página de produto e demo. A automação detecta regressões nas regras verificáveis, mas não substitui revisão manual com teclado e leitor de tela, nem certifica conformidade WCAG.
+- No Chromium, o CI também percorre a navegação real por teclado e confere os nomes, funções e regiões da árvore acessível da home, do menu mobile, da apresentação do Portal RH e da demo da Lanchonete. Isso não equivale a testar a fala de um leitor de tela.
+- Um repositório público recém-descoberto não é automaticamente um produto homologado. A curadoria e a evidência de uso são independentes.
+- Registros operacionais, tokens, backups e auditorias internas não devem ser colocados neste repositório. Remoção da árvore atual não apaga revisões históricas.
+- Em caso de regressão após publicação, reverter o merge via novo commit; não reescrever o histórico. Conferir a home, catálogo e demos após a reversão.
 
 ## Como executar localmente
 

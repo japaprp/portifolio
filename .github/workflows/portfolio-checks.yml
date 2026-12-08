@@ -1,0 +1,46 @@
+name: Portfolio checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '21 12 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.event_name == 'pull_request' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    # Playwright 1.57 suporta Ubuntu 24.04; latest já aponta para 26.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_site.py
+      - run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - run: npm install --no-save --ignore-scripts playwright@1.57.0 axe-core@4.11.1
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Navegação e acessibilidade no Chromium
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 &
+          SERVER=$!
+          trap 'kill "$SERVER" 2>/dev/null || true' EXIT
+          for attempt in 1 2 3 4 5; do
+            if curl -fsS http://127.0.0.1:8080/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/smoke_portfolio.mjs
+          node scripts/check_a11y.mjs
+          node scripts/check_keyboard.mjs
+  discover-public:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Sinalizar mudanças no inventário público, sem publicar
+        run: python3 scripts/discover_public_repos.py --fail-on-change
