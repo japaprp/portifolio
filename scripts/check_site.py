@@ -28,11 +28,35 @@ class Page(HTMLParser):
         super().__init__()
         self.ids = []
         self.links = []
+        self.in_head = False
+        self.in_title = False
+        self.lang = ''
+        self.titles = []
+        self.descriptions = []
+        self.canonicals = []
+        self.robots = set()
         self.feed(source)
         self.links.extend(url for _, url in MEDIA.findall(source))
 
     def handle_starttag(self, tag, attrs):
         data = dict(attrs)
+        if tag == 'html':
+            self.lang = (data.get('lang') or '').strip()
+        if tag == 'head':
+            self.in_head = True
+        if self.in_head:
+            if tag == 'title':
+                self.in_title = True
+                self.titles.append('')
+            elif tag == 'link' and 'canonical' in (data.get('rel') or '').lower().split():
+                self.canonicals.append((data.get('href') or '').strip())
+            elif tag == 'meta':
+                name = (data.get('name') or '').lower().strip()
+                content = (data.get('content') or '').strip()
+                if name == 'description':
+                    self.descriptions.append(content)
+                elif name in ('robots', 'googlebot', 'bingbot'):
+                    self.robots.update(re.split(r'[,;\s]+', content.lower()))
         if data.get('id'):
             self.ids.append(data['id'])
         if tag == 'a' and data.get('name'):
@@ -40,6 +64,32 @@ class Page(HTMLParser):
         for key in ('href', 'src', 'poster'):
             if data.get(key):
                 self.links.append(data[key])
+
+    def handle_endtag(self, tag):
+        if tag == 'title':
+            self.in_title = False
+        elif tag == 'head':
+            self.in_title = self.in_head = False
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.titles[-1] += data
+
+
+def metadata_errors(page, url):
+    """Check explicitly indexable pages against their sitemap entry."""
+    errors = []
+    if page.canonicals != [url]:
+        errors.append(f'canonical ausente, duplicada ou diferente de {url}')
+    if len(page.titles) != 1 or not page.titles[0].strip():
+        errors.append('esperado um título não vazio no head')
+    if len(page.descriptions) != 1 or not page.descriptions[0]:
+        errors.append('esperada uma descrição não vazia no head')
+    if not page.lang:
+        errors.append('idioma do documento não informado')
+    if page.robots.intersection(('noindex', 'none')):
+        errors.append('diretiva de não indexação conflita com o sitemap')
+    return errors
 
 
 def relative_destination(source, value, files):
@@ -111,6 +161,8 @@ def validate(files):
                 dest = relative_destination('index.html', value, files)[0]
                 if dest not in pages or dest == '404.html':
                     errors.append(f'sitemap: não é uma página pública válida: {value}')
+                else:
+                    errors.extend(f'{dest}: {message}' for message in metadata_errors(pages[dest], value))
                 if dest in seen:
                     errors.append(f'sitemap: rota duplicada {value}')
                 seen.add(dest)
@@ -137,7 +189,7 @@ def main():
     errors, total, sitemap = validate(files)
     if errors:
         raise SystemExit('\n'.join(errors))
-    print(f'OK: {total} páginas, {sitemap} rotas no sitemap, links/âncoras/mídia local.')
+    print(f'OK: {total} páginas, {sitemap} rotas no sitemap, links/âncoras/mídia local e metadados do sitemap.')
 
 
 if __name__ == '__main__':
