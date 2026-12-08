@@ -4,6 +4,14 @@ import { chromium } from 'playwright';
 const base = process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:8080/';
 const browser = await chromium.launch();
 try {
+  const motionPage = await browser.newPage({viewport:{width:375,height:800}, reducedMotion:'no-preference'});
+  await motionPage.goto(base, {waitUntil:'domcontentloaded'});
+  const motion = await motionPage.locator('.hero-flight-plane').evaluate(el => {
+    const [flight] = el.getAnimations();
+    return flight && {duration:flight.effect.getTiming().duration, iterations:flight.effect.getTiming().iterations};
+  });
+  assert.deepEqual(motion, {duration:3400,iterations:1}, 'O voo termina em menos de cinco segundos');
+  await motionPage.close();
   for (const width of [375, 1280]) {
     const context = await browser.newContext({viewport:{width,height:800}, reducedMotion:'reduce'});
     const page = await context.newPage();
@@ -16,6 +24,16 @@ try {
     });
     assert.equal((await page.goto(base)).status(), 200);
     assert.equal(await page.locator('h1').count(), 1);
+    const hero = await page.locator('.hero').boundingBox();
+    const heading = await page.locator('.hero h1').boundingBox();
+    const art = await page.locator('.hero-flight').boundingBox();
+    assert.ok(hero && heading && art, 'A abertura e o avião devem aparecer sem depender do movimento');
+    assert.ok(heading.y - hero.y < (width === 375 ? 105 : 145), 'A abertura não deve começar com um grande vazio');
+    assert.ok(art.x >= 0 && art.x + art.width <= width && art.y + art.height < hero.y + hero.height);
+    assert.equal(await page.locator('.hero-flight').getAttribute('aria-hidden'), 'true');
+    assert.equal(await page.locator('.hero-flight-plane').evaluate(el => el.getAnimations().length), 0);
+    if (width === 375) assert.ok(art.y > heading.y + heading.height);
+    else assert.ok(art.x >= heading.x + heading.width, 'A animação não cobre o título no desktop');
     assert.equal(await page.locator('#perifa-intro').evaluate(video => video.paused), true);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     if (width === 375) {
