@@ -59,6 +59,27 @@
   .hero-foot{margin-top:24px}
   .hero-flight{width:min(100%,410px);justify-self:center}
 }
+
+/* Reading view for the presentation: keep the same image, captions and controls. */
+.screen-zoom{position:absolute;right:calc(8.5% + 9px);top:10px;z-index:5;border:1px solid #d6e3ed;border-radius:999px;background:#102943;color:#fff;min-height:44px;padding:8px 13px;font:700 .79rem/1.1 "DM Sans",sans-serif;cursor:pointer;box-shadow:0 3px 10px #0b1c4240}
+.screen-zoom:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.screen-zoom[hidden],.expand-help[hidden]{display:none}
+.is-laptop .laptop-display{cursor:zoom-in}
+.experience.is-expanded .experience-stage{display:block;padding:14px clamp(6px,2vw,25px) 24px;perspective:none}
+.experience.is-expanded .laptop-scene{width:min(1500px,100%);margin:0 auto;transform:none;transition:none}
+.experience.is-expanded.is-laptop .case-intro{display:none}
+.experience.is-expanded .laptop{filter:none}
+.experience.is-expanded .laptop-screen{width:100%;padding:49px 0 0;border:0;border-radius:12px;background:#10151a}
+.experience.is-expanded .laptop-camera,.experience.is-expanded .laptop-base{display:none}
+.experience.is-expanded .laptop-bezel{padding:0;overflow:auto;border-radius:0 0 10px 10px}
+.experience.is-expanded .laptop-display{width:100%;height:auto;aspect-ratio:auto;max-height:calc(100vh - 145px);object-fit:contain;cursor:zoom-out}
+.experience.is-expanded .screen-zoom{top:3px;right:10px}
+.experience.is-expanded .screen-controls{margin-top:12px}
+.expand-help{margin:8px auto;text-align:center;color:#41566b;font-size:.85rem}
+@media(max-width:760px){
+ .screen-zoom{right:calc(4.5% + 8px)}
+ .experience.is-expanded .laptop-display{width:700px;min-width:700px;max-width:none;max-height:none}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Yago Fellipe Amorim","jobTitle":"Desenvolvedor de Sistemas","url":"https://japaprp.github.io/portifolio/","sameAs":["https://github.com/japaprp","https://www.linkedin.com/in/yago-fellipe-amorim-85aa651a9"]}</script>
 </head>
@@ -82,7 +103,7 @@
 <button class="project-card" type="button" data-open-project="perifa" aria-label="Explorar Perifa Pro com apresentação cinematográfica"><div class="project-image"><img src="./assets/projetos/perifa-pro/perifa-pro-home.jpg" alt="Tela real inicial da plataforma Perifa Pro" loading="lazy"><span class="play"><span class="play-mark">▶</span> Abrir experiência</span></div><div class="project-info"><div class="project-topline"><span>01 · Plataforma esportiva</span><span>Web + mobile</span></div><h3>Perifa Pro</h3><p>Um ecossistema para campeonatos, equipes, partidas e comunidade esportiva.</p><div class="project-bottom"><span>Experiência cinematográfica · interface real</span><span class="arrow" aria-hidden="true">↗</span></div></div></button>
 <button class="project-card" type="button" data-open-project="estancia" aria-label="Explorar site Estância Renascer Belvedere"><div class="project-image"><img src="./assets/projetos/estancia.jpg" alt="Imagem do projeto Estância Renascer Belvedere" loading="lazy"><span class="play"><span class="play-mark">↗</span> Explorar projeto</span></div><div class="project-info"><div class="project-topline"><span>02 · Espaço para eventos</span><span>Site institucional</span></div><h3>Estância Renascer Belvedere</h3><p>Uma presença digital comercial para apresentar o espaço e facilitar o contato de interessados.</p><div class="project-bottom"><span>Apresentação visual · site real</span><span class="arrow" aria-hidden="true">↗</span></div></div></button>
 <button class="project-card" type="button" data-open-project="varejao" aria-label="Explorar projeto Varejão do Povo"><div class="project-image"><img src="./assets/projetos/hort-fruit-home.png" alt="Tela real do projeto de varejo Horti Fruit e Varejão do Povo" loading="lazy"><span class="play"><span class="play-mark">↗</span> Explorar projeto</span></div><div class="project-info"><div class="project-topline"><span>03 · Varejo e comércio</span><span>E-commerce</span></div><h3>Horti Fruit / Varejão do Povo</h3><p>Experiência comercial para catálogo, ofertas e jornada de compra no varejo.</p><div class="project-bottom"><span>Interface real · produto em evolução</span><span class="arrow" aria-hidden="true">↗</span></div></div></button>
-<button class="project-card" type="button" data-open-project="rh" aria-label="Explorar Portal RH"><div class="project-image"><img src="./assets/projetos/rh-dashboard.png" alt="Tela real do dashboard do Portal RH" loading="lazy"><span class="play"><span class="play-mark">↗</span> Explorar projeto</span></div><div class="project-info"><div class="project-topline"><span>04 · Operação corporativa</span><span>Sistema interno</span></div><h3>Portal RH</h3><p>Um sistema de apoio a rotinas de pessoas, informação e organização operacional.</p><div class="project-bottom"><span>Interface real · case de produto</span><span class="arrow" aria-hidden="true">↗</span></div></div></button>
+<button class="project-card" type="button" data-open-project="rh" aria-label="Explorar Portal RH"><div class="project-image"><img src="./assets/projetos/rh-capa-demo.webp" alt="Demonstração do Portal RH: indicadores e pendências fictícias" loading="lazy"><span class="play"><span class="play-mark">↗</span> Explorar projeto</span></div><div class="project-info"><div class="project-topline"><span>04 · Operação corporativa</span><span>Sistema interno</span></div><h3>Portal RH</h3><p>Um sistema de apoio a rotinas de pessoas, informação e organização operacional.</p><div class="project-bottom"><span>Interface real · case de produto</span><span class="arrow" aria-hidden="true">↗</span></div></div></button>
 <button class="project-card" type="button" data-open-project="lanchonete"><div class="project-image"><img src="./assets/projetos/hamburgueria-cardapio.png" alt="Tela do cardápio digital da Lanchonete" loading="lazy"><span class="play"><span class="play-mark">↗</span> Explorar projeto</span></div><div class="project-info"><div class="project-topline"><span>05 · Alimentação</span><span>Gestão e PDV</span></div><h3>Lanchonete</h3><p>Cardápio digital e gestão de pedidos, caixa e atendimento.</p><div class="project-bottom"><span>Interface real · case de produto</span><span class="arrow" aria-hidden="true">↗</span></div></div></button>
 </div></div></section>
 <section class="section" id="solucoes"><div class="container"><div class="section-heading"><div><span class="section-kicker">O que eu construo</span><h2>Experiências digitais<br>feitas para cada negócio.</h2></div><p>Uma base de engenharia consistente, com apresentação e experiência adaptadas ao público de cada produto.</p></div><div class="services-grid"><article class="service"><span class="service-number">01 / PRODUTO</span><h3>Sistemas sob medida</h3><p>Ferramentas para rotinas administrativas, operação e gestão.</p></article><article class="service"><span class="service-number">02 / COMÉRCIO</span><h3>Varejo, PDV e pedidos</h3><p>Experiências de compra e fluxos comerciais conectados.</p></article><article class="service"><span class="service-number">03 / SAAS</span><h3>Plataformas digitais</h3><p>Produtos pensados para crescer por módulos e necessidades.</p></article><article class="service"><span class="service-number">04 / WEB</span><h3>Sites e presença digital</h3><p>Páginas institucionais que comunicam valor com clareza.</p></article><article class="service"><span class="service-number">05 / INTEGRAÇÃO</span><h3>APIs e automações</h3><p>Conexão de serviços e redução de tarefas manuais.</p></article><article class="service"><span class="service-number">06 / EVOLUÇÃO</span><h3>Manutenção e melhoria</h3><p>Correções e novas capacidades sem perder a consistência do produto.</p></article></div></div></section>
@@ -94,7 +115,7 @@
 <div class="experience-head"><div class="experience-brand">Yago Dev<span>.</span></div><div class="experience-project-name" id="experience-name">Perifa Pro · Experiência do projeto</div><button class="close-experience" id="close-experience" type="button" aria-label="Fechar apresentação">×</button></div>
 <div class="experience-stage">
 
-<div class="laptop-scene" id="laptop-scene"><div class="case-intro"><span class="section-kicker" id="case-kicker">Plataforma esportiva · Produto digital</span><h2 id="case-title">Perifa Pro</h2><p id="case-description">Uma visão mais próxima do produto, com capturas reais da interface.</p><div class="project-detail-tags" id="case-tags"><span>Campeonatos</span><span>Equipes</span><span>Comunidade</span></div></div><div class="laptop"><div class="laptop-screen"><div class="laptop-bezel"><span class="laptop-camera"></span><img class="laptop-display" id="laptop-display" src="./assets/projetos/perifa-pro/perifa-pro-home.jpg" alt="Captura real da interface do projeto"><video class="screen-video" id="perifa-intro" playsinline preload="none" poster="./assets/projetos/perifa-pro/perifa-pro-home.jpg" aria-label="Vídeo de abertura do Perifa Pro"><source src="./assets/projetos/perifa-pro/perifa-pro-intro.mp4" type="video/mp4"></video></div></div><div class="laptop-base"></div></div><div class="screen-controls"><button type="button" id="screen-prev" aria-label="Tela anterior">← Anterior</button><span class="screen-counter" id="screen-counter" aria-live="polite" aria-atomic="true">01 / 08</span><button type="button" id="screen-next">Próxima →</button></div><p class="experience-note" id="experience-note">Capturas reais do projeto · use os controles para explorar as telas</p></div>
+<div class="laptop-scene" id="laptop-scene"><div class="case-intro"><span class="section-kicker" id="case-kicker">Plataforma esportiva · Produto digital</span><h2 id="case-title">Perifa Pro</h2><p id="case-description">Uma visão mais próxima do produto, com capturas reais da interface.</p><div class="project-detail-tags" id="case-tags"><span>Campeonatos</span><span>Equipes</span><span>Comunidade</span></div></div><div class="laptop"><div class="laptop-screen"><div class="laptop-bezel"><span class="laptop-camera"></span><img class="laptop-display" id="laptop-display" src="./assets/projetos/perifa-pro/perifa-pro-home.jpg" alt="Captura real da interface do projeto"><video class="screen-video" id="perifa-intro" playsinline preload="none" poster="./assets/projetos/perifa-pro/perifa-pro-home.jpg" aria-label="Vídeo de abertura do Perifa Pro"><source src="./assets/projetos/perifa-pro/perifa-pro-intro.mp4" type="video/mp4"></video></div></div><div class="laptop-base"></div><button class="screen-zoom" id="screen-zoom" type="button" aria-controls="laptop-display" aria-pressed="false" hidden>Ampliar tela</button></div><div class="screen-controls"><button type="button" id="screen-prev" aria-label="Tela anterior">← Anterior</button><span class="screen-counter" id="screen-counter" aria-live="polite" aria-atomic="true">01 / 08</span><button type="button" id="screen-next">Próxima →</button></div><p class="expand-help" id="expand-help" hidden>No celular, arraste a imagem para ver as laterais.</p><p class="experience-note" id="experience-note">Capturas reais do projeto · use os controles para explorar as telas</p></div>
 </div></div>
 <script>
 (()=>{
@@ -111,7 +132,7 @@ perifa:{name:"Perifa Pro",kicker:"Plataforma esportiva · Produto digital",descr
 ],video:true},
 estancia:{name:"Estância Renascer Belvedere",kicker:"Espaço para eventos · Site institucional",description:"Uma presença digital comercial pensada para apresentar o espaço, destacar sua identidade e facilitar o contato de interessados.",tags:["Site institucional","Espaço para eventos","Experiência responsiva"],screens:[["./assets/projetos/estancia.jpg","Imagem real do projeto Estância Renascer"]]},
 varejao:{name:"Horti Fruit / Varejão do Povo",kicker:"Varejo · Experiência comercial",description:"Uma experiência digital para o varejo, com foco na apresentação de produtos e em uma jornada de compra clara.",tags:["Varejo","Catálogo","Comércio digital"],screens:[["./assets/projetos/hort-fruit-home.png","Tela real do projeto Horti Fruit / Varejão do Povo"],["./assets/projetos/hort-fruit.webp","Outra captura do projeto de varejo"]]},
-rh:{name:"Portal RH",kicker:"Operação corporativa · Sistema interno",description:"Um sistema de apoio a rotinas de pessoas e organização operacional, apresentado a partir das capturas reais disponíveis.",tags:["RH operacional","Organização","Sistema interno"],screens:[["./assets/projetos/rh-dashboard.png","Dashboard real do Portal RH"],["./assets/projetos/rh-painel.png","Painel real do Portal RH"],["./assets/projetos/rh-pessoas.png","Tela de pessoas do Portal RH"]]},
+rh:{name:"Portal RH",kicker:"Operação corporativa · Demonstração com dados fictícios",description:"Uma apresentação visual de admissões, documentos e solicitações, sem dados de colaboradores. Use os controles para examinar o painel e os módulos.",tags:["RH operacional","Admissões e documentos","Dados fictícios"],screens:[["./assets/projetos/rh-capa-demo.webp","Demonstração do Portal RH: indicadores e fila de pendências"],["./assets/projetos/rh-fila-demo.webp","Detalhe da fila de pendências com tarefas fictícias"],["./assets/projetos/rh-modulos-demo.webp","Módulos ilustrativos de gestão, documentos e permissões"]]},
 lanchonete:{name:"Lanchonete",kicker:"Alimentação · Gestão e PDV",description:"Sistema para acompanhar pedidos e caixa, com cardápio digital para os clientes e painel para a equipe.",tags:["Cardápio digital","Pedidos","Ponto de venda"],screens:[["./assets/projetos/hamburgueria-cardapio.png","Cardápio digital da Lanchonete"],["./assets/projetos/hamburgueria-dashboard-operacional.png","Painel operacional da Lanchonete"]]}
 };
 const modal=document.getElementById('experience'), video=document.getElementById('perifa-intro'), display=document.getElementById('laptop-display');
@@ -122,6 +143,9 @@ const nextButton=document.getElementById('screen-next');
 const controls=nextButton.parentElement;
 const pageContent=document.querySelectorAll('body > header, body > main, body > footer');
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+const zoomButton=document.getElementById('screen-zoom');
+const expandHelp=document.getElementById('expand-help');
+const screenViewport=display.parentElement;
 let active=null,index=0,lastTrigger=null,introTimer;
 function renderScreen() {
   const [image, alt]=active.screens[index];
@@ -129,15 +153,34 @@ function renderScreen() {
   display.alt=alt;
   counter.textContent=String(index+1).padStart(2,'0')+' / '+String(active.screens.length).padStart(2,'0');
   previousButton.disabled=nextButton.disabled=active.screens.length<2;
+  if (modal.dataset.project==='rh') { note.textContent='Demonstração visual · Dados fictícios'; return; }
   note.textContent=active.screens.length>1
     ? 'Capturas reais do projeto · use os controles para explorar as telas'
     : 'Captura real disponível para este projeto';
+}
+function setExpanded(expanded) {
+  modal.classList.toggle('is-expanded',expanded);
+  zoomButton.setAttribute('aria-pressed',String(expanded));
+  zoomButton.textContent=expanded?'Voltar ao notebook':'Ampliar tela';
+  expandHelp.hidden=!expanded;
+  screenViewport.tabIndex=expanded?0:-1;
+  if (expanded) screenViewport.setAttribute('aria-label','Imagem da apresentação, com rolagem');
+  else screenViewport.removeAttribute('aria-label');
+  if (!expanded) screenViewport.scrollLeft=0;
+  else if (modal.dataset.project==='rh' && index===0 && window.matchMedia('(max-width:760px)').matches) screenViewport.scrollLeft=125;
+}
+function toggleExpanded() {
+  if (!active || controls.inert || zoomButton.hidden) return;
+  setExpanded(!modal.classList.contains('is-expanded'));
+  modal.scrollTop=0;
+  zoomButton.focus({preventScroll:true});
 }
 function showLaptop() {
   if (!active) return;
   video.pause();
   video.style.display='none';
   controls.inert=false;
+  zoomButton.hidden=false;
   modal.classList.add('is-laptop');
 }
 function openProject(key, trigger) {
@@ -145,6 +188,8 @@ function openProject(key, trigger) {
   if (!active) return;
   lastTrigger=trigger;
   index=0;
+  setExpanded(false);
+  zoomButton.hidden=true;
   modal.dataset.project=key;
   modal.classList.remove('is-laptop');
   modal.classList.add('open');
@@ -177,6 +222,8 @@ function openProject(key, trigger) {
   pageContent.forEach(element=>{element.inert=true;});
 }
 function closeProject() {
+  setExpanded(false);
+  zoomButton.hidden=true;
   clearTimeout(introTimer);
   active=null;
   video.pause();
@@ -190,6 +237,7 @@ function closeProject() {
 function changeScreen(step) {
   if (!active || controls.inert || active.screens.length<2) return;
   index=(index+step+active.screens.length)%active.screens.length;
+  screenViewport.scrollLeft=0;
   renderScreen();
 }
 document.querySelectorAll('[data-open-project]').forEach(button=>{
@@ -200,17 +248,21 @@ video.addEventListener('ended',showLaptop);
 video.addEventListener('error',()=>{if(active?.video) showLaptop();});
 previousButton.addEventListener('click',()=>changeScreen(-1));
 nextButton.addEventListener('click',()=>changeScreen(1));
+zoomButton.addEventListener('click',toggleExpanded);
+display.addEventListener('click',toggleExpanded);
 modal.addEventListener('keydown',event=>{
   if (event.key==='Escape') {
-    closeProject();
-  } else if (event.key==='ArrowRight' || event.key==='ArrowLeft') {
+    if (modal.classList.contains('is-expanded')) toggleExpanded();
+    else closeProject();
+  } else if ((event.key==='ArrowRight' || event.key==='ArrowLeft') && !modal.classList.contains('is-expanded')) {
+    event.preventDefault();
     changeScreen(event.key==='ArrowRight' ? 1 : -1);
   } else if (event.key==='Tab') {
-    const onlyClose=controls.inert || nextButton.disabled;
-    if (onlyClose || (event.shiftKey && document.activeElement===closeButton)
-        || (!event.shiftKey && document.activeElement===nextButton)) {
+    const focusable=(controls.inert ? [closeButton] : [closeButton,screenViewport,zoomButton,previousButton,nextButton]).filter(el=>!el.hidden&&!el.disabled&&el.tabIndex>=0);
+    const first=focusable[0], last=focusable[focusable.length-1];
+    if ((event.shiftKey && document.activeElement===first) || (!event.shiftKey && document.activeElement===last)) {
       event.preventDefault();
-      (event.shiftKey && !onlyClose ? nextButton : closeButton).focus();
+      (event.shiftKey?last:first).focus();
     }
   }
 });

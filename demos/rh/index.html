@@ -327,12 +327,27 @@
       .side { border-right: 0; border-bottom: 1px solid rgba(255,255,255,0.11); }
       .cards { grid-template-columns: 1fr; }
     }
+
+    .rh-operational-kpis .kpi{border-top:4px solid #447bbc}
+    .rh-operational-kpis .kpi:nth-child(2){border-top-color:#96641c}
+    .rh-operational-kpis .kpi:nth-child(3){border-top-color:#655699}
+    .rh-operational-kpis .kpi:nth-child(4){border-top-color:#237458}
+    .rh-work{margin-bottom:.9rem}
+    .rh-work-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:.6rem}
+    .rh-work-intro h2{font-size:1.15rem}
+    .rh-work-intro p,.rh-work-list small{color:#4d6176}
+    .rh-demo-label,.rh-work-list li>span{color:#224c79;background:#e8f2fe;border-radius:100px;padding:.25rem .62rem;font-size:.79rem;font-weight:700}
+    .rh-work-list{list-style:none;padding:0;margin:0}
+    .rh-work-list li{border-top:1px solid #d9e3ef;padding:.52rem 0;display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+    .rh-work-list small{display:block}
+    @media(max-width:530px){.rh-work-list li{align-items:flex-start;flex-direction:column}}
   </style>
+  <link rel="canonical" href="https://japaprp.github.io/portifolio/demos/rh/">
 </head>
 <body>
   <div class="shell">
     <header class="top">
-      <span class="badge">Demo Publica Controlada</span>
+      <span class="badge">Demonstração visual · Dados fictícios</span>
       <div class="top-actions">
         <a href="../../index.html">Voltar ao portfolio</a>
         <a class="primary" href="https://wa.me/5516991145034?text=Ol%C3%A1%2C%20Yago!%20Quero%20conhecer%20melhor%20o%20Portal%20RH." target="_blank" rel="noopener noreferrer">Falar sobre implantação</a>
@@ -365,8 +380,8 @@
 
       <main class="main">
         <section class="hero">
-          <h1>Portal RH com Dossie, Workflow e Fila Operacional</h1>
-          <p>Plataforma em PHP/MySQL com RBAC, dossiê inteligente do colaborador, workflow de onboarding e offboarding, validação documental, central de pendências e base multiempresa.</p>
+          <h1>Portal RH · Visão da operação</h1>
+          <p>Veja como a equipe pode organizar admissões, documentos e solicitações em um só lugar. Esta página é estática: não autentica usuários, não recebe documentos e não mostra dados de colaboradores.</p>
           <div class="hero-actions">
             <a href="#valor">Ver ganhos da operação</a>
             <a href="#modulos">Ver módulos em destaque</a>
@@ -374,13 +389,20 @@
           </div>
         </section>
 
-        <section class="grid" aria-label="Indicadores do RH">
-          <article class="kpi"><span>Arquivos PHP</span><strong>49</strong></article>
-          <article class="kpi"><span>Tabelas no banco</span><strong>33</strong></article>
-          <article class="kpi"><span>Prepared stmts</span><strong>140</strong></article>
-          <article class="kpi"><span>Camadas novas</span><strong>5</strong></article>
+        <section class="grid rh-operational-kpis" aria-label="Indicadores ilustrativos do RH">
+          <article class="kpi"><span>Admissões em andamento</span><strong>04</strong></article>
+          <article class="kpi"><span>Documentos em revisão</span><strong>08</strong></article>
+          <article class="kpi"><span>Solicitações abertas</span><strong>06</strong></article>
+          <article class="kpi"><span>Concluídas no mês</span><strong>15</strong></article>
         </section>
-
+        <section class="card rh-work" aria-labelledby="rh-work-title">
+          <div class="rh-work-intro"><div><h2 id="rh-work-title">Fila de pendências</h2><p>Exemplos de tarefas por etapa</p></div><span class="rh-demo-label">Dados fictícios</span></div>
+          <ul class="rh-work-list">
+            <li><div><strong>Admissão</strong><small>Conferir documentos de entrada</small></div><span>Em revisão</span></li>
+            <li><div><strong>Documentação</strong><small>Acompanhar os próximos vencimentos</small></div><span>Em acompanhamento</span></li>
+            <li><div><strong>Solicitações</strong><small>Revisar pedido de férias</small></div><span>Aguardando decisão</span></li>
+          </ul>
+        </section>
         <section id="valor" class="value-grid" aria-label="Ganhos do Portal RH">
           <article class="card value-card">
             <h2>Para a operação</h2>
@@ -404,7 +426,7 @@
 
           <article class="card value-card">
             <h2>Para implantação</h2>
-            <p>A demo apresenta a base consolidada sem expor dado real, mantendo margem para adaptar regras internas por empresa.</p>
+            <p>A demonstração usa dados fictícios. As regras internas são adaptadas por empresa e precisam de validação antes da implantação.</p>
             <ul>
               <li>Apresentação comercial sob NDA.</li>
               <li>Base multiempresa já estruturada.</li>
@@ -418,13 +440,13 @@
             <h2>Fluxos recentes</h2>
             <table>
               <thead>
-                <tr><th>Area</th><th>Fluxo</th><th>Status</th></tr>
+                <tr><th>Area</th><th>Fluxo</th><th>Exemplo</th></tr>
               </thead>
               <tbody>
-                <tr><td>Dossie</td><td>Score operacional do colaborador</td><td><span class="pill">Ativo</span></td></tr>
-                <tr><td>Workflow</td><td>Onboarding padronizado</td><td><span class="pill">Rodando</span></td></tr>
-                <tr><td>Documentos</td><td>Validacao e vencimento</td><td><span class="pill warn">Analise</span></td></tr>
-                <tr><td>Fila RH</td><td>Central de pendencias</td><td><span class="pill">Ativo</span></td></tr>
+                <tr><td>Dossie</td><td>Score operacional do colaborador</td><td><span class="pill">Ilustrativo</span></td></tr>
+                <tr><td>Workflow</td><td>Onboarding padronizado</td><td><span class="pill">Ilustrativo</span></td></tr>
+                <tr><td>Documentos</td><td>Validacao e vencimento</td><td><span class="pill warn">Exemplo de revisão</span></td></tr>
+                <tr><td>Fila RH</td><td>Central de pendencias</td><td><span class="pill">Ilustrativo</span></td></tr>
               </tbody>
             </table>
           </article>
@@ -433,17 +455,17 @@
             <h2>Modulos em destaque</h2>
             <table>
               <tbody>
-                <tr><td>Dossie Inteligente</td><td>Ativo</td></tr>
-                <tr><td>Workflow Operacional</td><td>Ativo</td></tr>
-                <tr><td>Central de Pendencias</td><td>Ativo</td></tr>
-                <tr><td>Base Multiempresa</td><td>Ativo</td></tr>
-                <tr><td>Gestao de Pessoas</td><td>Ativo</td></tr>
-                <tr><td>Permissoes e Acessos</td><td>Ativo</td></tr>
-                <tr><td>Canal de Denuncias</td><td>Ativo</td></tr>
-                <tr><td>Area de Lideres</td><td>Ativo</td></tr>
-                <tr><td>Almoxarifado</td><td>Ativo</td></tr>
-                <tr><td>Tesouraria</td><td>Ativo</td></tr>
-                <tr><td>Validacao Documental</td><td>Ativo</td></tr>
+                <tr><td>Dossie Inteligente</td><td>Exemplo visual</td></tr>
+                <tr><td>Workflow Operacional</td><td>Exemplo visual</td></tr>
+                <tr><td>Central de Pendencias</td><td>Exemplo visual</td></tr>
+                <tr><td>Base Multiempresa</td><td>Exemplo visual</td></tr>
+                <tr><td>Gestao de Pessoas</td><td>Exemplo visual</td></tr>
+                <tr><td>Permissoes e Acessos</td><td>Exemplo visual</td></tr>
+                <tr><td>Canal de Denuncias</td><td>Exemplo visual</td></tr>
+                <tr><td>Area de Lideres</td><td>Exemplo visual</td></tr>
+                <tr><td>Almoxarifado</td><td>Exemplo visual</td></tr>
+                <tr><td>Tesouraria</td><td>Exemplo visual</td></tr>
+                <tr><td>Validacao Documental</td><td>Exemplo visual</td></tr>
               </tbody>
             </table>
           </article>
@@ -457,7 +479,7 @@
           <a href="https://wa.me/5516991145034?text=Ol%C3%A1%2C%20Yago!%20Vi%20a%20demo%20do%20Portal%20RH%20e%20quero%20entender%20como%20isso%20pode%20ser%20adaptado%20para%20a%20minha%20empresa." target="_blank" rel="noopener noreferrer">Falar sobre implantação</a>
         </section>
 
-        <p class="disclaimer">Esta página é uma demonstração visual controlada para apresentação comercial. Resume a versão consolidada do Portal RH com dossiê, workflow, central operacional e base multiempresa sem expor dados reais.</p>
+        <p class="disclaimer">Demonstração visual controlada. Não comprova operação em produção. A implantação requer homologação de permissões, separação entre empresas e tratamento de dados de colaboradores.</p>
       </main>
     </div>
   </div>
