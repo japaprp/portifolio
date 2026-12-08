@@ -39,7 +39,7 @@ Outros produtos permanecem no repositório e podem receber páginas ou experiên
 - cada produto possui pagina curta de venda em `produtos/`
 - existe uma visao comercial enxuta em `comercial/visao-geral.html`
 - a venda acontece em cima do produto-base com adaptacao por cliente
-- o `LeitorCodigo` entra como modulo mobile complementar quando fizer sentido
+- o Amorim PDV Mobile (`LeitorCodigo`) é um aplicativo independente. Pode atuar como leitor para lojas que já têm sistema; o fluxo de estoque e vendas sem integração ainda precisa de homologação no Android. Horti Fruit/Varejão é opcional.
 
 ## Regra de qualidade para apresentacao
 
@@ -174,12 +174,13 @@ Prioridades de validacao:
 
 ### LeitorCodigo Mobile
 
-**Posicionamento:** modulo mobile para leitura/codigo de barras, caixa e atendimento.
+**Posicionamento:** app Android independente para leitura e operação móvel, com conectores opcionais por loja.
 
 Prioridades de validacao:
 
 - leitura real de codigo
-- integracao com o produto consumidor
+- para o modo integrado, validar o conector escolhido por loja
+- para o modo independente, validar catálogo local, entrada, baixa e venda persistente no Android
 - tratamento offline/instabilidade quando necessario
 - sincronizacao e duplicidade
 - autenticacao do dispositivo/usuario
@@ -193,7 +194,7 @@ Prioridades de validacao:
 3. Varejao — transformar a experiencia existente em produto reutilizavel.
 4. Salão da Lu — fechar o vertical de agenda/financeiro e preparar productizacao.
 5. Barbearia do Arthur — completar e validar o vertical.
-6. LeitorCodigo — estabilizar como modulo complementar.
+6. LeitorCodigo — homologar separadamente leitura integrada e operação autônoma.
 7. Estancia — finalizar conversao, SEO, acessibilidade e confiabilidade.
 
 ## Tecnologias

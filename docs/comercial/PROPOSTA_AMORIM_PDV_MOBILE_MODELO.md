@@ -18,7 +18,8 @@
 
 - Produto-base: Amorim PDV Mobile
 - Nicho principal:
-- Integracao: web proprio / contrato / adapter
+- Modalidade: leitor integrado / operação autônoma em homologação
+- Integração opcional (se aplicável): sistema próprio / contrato / adapter
 - Modulos liberados:
 
 ## Entregas da fase 1
@@ -29,7 +30,7 @@
 - historico e fila offline
 - painel ADM do cliente
 
-## Integracao
+## Integração (apenas se contratada)
 
 - contrato escolhido:
 - adapter necessario:
@@ -40,15 +41,16 @@
 
 - login por perfil
 - fluxo principal do nicho
-- sync
+- modo integrado: sincronização e recuperação sem duplicidade
+- modo autônomo: catálogo próprio, entradas, baixas, venda e saldo persistentes após reinício, sem envio externo
 - historico
 - fechamento do fluxo principal
 
 ## Implantacao
 
 - configuracao do tenant
-- integracao
-- homologacao
+- configuração do conector (se aplicável)
+- homologação do cenário contratado
 - liberacao
 - estabilizacao inicial
 
@@ -70,4 +72,5 @@
 
 - validade da proposta:
 - canal principal:
-- o que nao entra neste escopo:
+- o que não entra neste escopo:
+- registro interno de venda não inclui emissão fiscal; avaliar separadamente:
