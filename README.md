@@ -28,6 +28,7 @@ Outros produtos permanecem no repositório e podem receber páginas ou experiên
 - Página principal branca, editorial, minimalista e masculina, com a assinatura **“Yago Dev. — Ideias que ganham forma.”**
 - Cada projeto abre uma experiência própria; nenhum vídeo toca automaticamente na home.
 - Usar somente capturas reais para representar interfaces existentes.
+- Na vitrine, use miniaturas WebP a partir das capturas reais, mantendo os originais nas apresentações. Os dois WebPs atuais têm 960 px de largura e somam 121.538 bytes; os pixels das capturas completas e o vídeo original não foram alterados. O teste Chromium valida o carregamento, o peso das miniaturas e a abertura das capturas originais nos respectivos cases.
 - Vídeos e capturas ficam em `assets/projetos/<slug-do-projeto>/`.
 - O padrão reutilizável para futuras experiências por nicho está em [docs/EXPERIENCIAS_CINEMATOGRAFICAS.md](docs/EXPERIENCIAS_CINEMATOGRAFICAS.md).
 

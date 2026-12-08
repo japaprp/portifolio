@@ -28,6 +28,29 @@ try {
     assert.equal(await page.locator('#catalogo h3').count(), 4);
     const buttons = page.locator('[data-open-project]');
     assert.equal(await buttons.count(),5);
+    const optimized = {
+      varejao: {name: 'hort-fruit-home', dimensions: [960, 480], maxBytes: 80000, originalWidth: 1800},
+      lanchonete: {name: 'hamburgueria-cardapio', dimensions: [960, 460], maxBytes: 55000, originalWidth: 1880},
+    };
+    let previewBytes = 0;
+    for (const [slug, spec] of Object.entries(optimized)) {
+      const preview = page.locator(`[data-open-project="${slug}"] img`);
+      await preview.scrollIntoViewIfNeeded();
+      const metrics = await preview.evaluate(async img => {
+        await img.decode();
+        const entry = performance.getEntriesByName(img.currentSrc, 'resource')[0];
+        return {url: img.currentSrc, dimensions: [img.naturalWidth, img.naturalHeight], bytes: entry?.encodedBodySize};
+      });
+      assert.ok(metrics.url.endsWith(`/${spec.name}-card.webp`));
+      assert.deepEqual(metrics.dimensions, spec.dimensions);
+      assert.ok(metrics.bytes > 0 && metrics.bytes <= spec.maxBytes, `Peso de ${slug}: ${metrics.bytes}`);
+      previewBytes += metrics.bytes;
+    }
+    for (const spec of Object.values(optimized)) {
+      const url = new URL(`assets/projetos/${spec.name}.png`, base).href;
+      assert.equal(await page.evaluate(url => performance.getEntriesByName(url, 'resource').length, url), 0);
+    }
+    console.log('Pré-visualizações WebP:', width, 'px —', previewBytes, 'bytes; PNGs completos não carregados na home.');
     for (const button of await buttons.all()) {
       const slug = await button.getAttribute('data-open-project');
       await button.click();
@@ -38,6 +61,15 @@ try {
         assert.equal(await page.locator('#screen-counter').textContent(), '01 / 08');
         await page.keyboard.press('ArrowRight');
         assert.equal(await page.locator('#screen-counter').textContent(), '02 / 08');
+      }
+      if (optimized[slug]) {
+        const {name, originalWidth} = optimized[slug];
+        const display = await page.locator('#laptop-display').evaluate(async img => {
+          await img.decode();
+          return {url: img.currentSrc, width: img.naturalWidth};
+        });
+        assert.ok(display.url.endsWith(`/${name}.png`));
+        assert.equal(display.width, originalWidth);
       }
       await page.keyboard.press('Escape');
       await dialog.waitFor({state:'hidden'});
