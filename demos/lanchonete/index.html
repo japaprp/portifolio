@@ -42,6 +42,22 @@
       line-height: 1.45;
     }
 
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 1rem;
+      left: 1rem;
+      color: #0a1730;
+      background: #f8fbff;
+      border: 2px solid currentColor;
+      border-radius: 8px;
+      padding: 0.55rem 0.8rem;
+      clip-path: inset(50%);
+    }
+
+    .skip-link:focus { clip-path: none; }
+    #conteudo-demo { display: flow-root; }
+
     .wrap {
       max-width: 1160px;
       margin: 0 auto;
@@ -415,6 +431,7 @@
   <link rel="canonical" href="https://japaprp.github.io/portifolio/demos/lanchonete/">
 </head>
 <body>
+  <a class="skip-link" href="#conteudo-demo">Ir para o conteúdo</a>
   <div class="wrap">
     <header class="top">
       <span class="chip">Demo Controlada • Lanchonete Web</span>
@@ -427,6 +444,7 @@
       </div>
     </header>
 
+    <main id="conteudo-demo" tabindex="-1">
     <section class="hero">
       <h1>Cardápio, caixa e operação multi-PDV para crescer sem perder controle</h1>
       <p>Demonstração comercial de um sistema web para lanchonete com vitrine digital, fluxo operacional claro, gestão de pedidos e estrutura pronta para operação pequena ou alta demanda.</p>
@@ -529,6 +547,7 @@
     </section>
 
     <p class="alert">Esta página é uma demonstração visual controlada para apresentação comercial. Não processa pagamentos reais nem pedidos em produção.</p>
+    </main>
   </div>
 </body>
 </html>

@@ -18,7 +18,7 @@ try {
   for (const width of [375, 1280]) {
     const context = await browser.newContext({viewport:{width,height:800}, reducedMotion:'reduce'});
     const page = await context.newPage();
-    await page.goto(base);
+    await page.goto(new URL('?teclado=inicio',base).href);
     const skip = page.getByRole('link', {name:'Ir para o conteúdo'});
     await page.keyboard.press('Tab');
     assert.ok(await isFocused(skip));
@@ -28,7 +28,7 @@ try {
     assert.ok(await isFocused(page.getByRole('main')));
 
     if (width === 375) {
-      await page.goto(base);
+      await page.goto(new URL('?teclado=menu',base).href);
       const menu = page.getByRole('button',{name:'Menu'});
       const nav = page.getByRole('navigation',{name:'Navegação principal'});
       await tabTo(page, menu);
@@ -44,18 +44,19 @@ try {
       await page.keyboard.press('Escape');
       if (await menu.getAttribute('aria-expanded') !== 'false' || !(await isFocused(menu))) {
         gaps.push('O menu não fechou com Esc retornando o foco ao botão.');
-        await page.goto(base);
+        await page.goto(new URL('?teclado=menu-retry',base).href);
         await tabTo(page, menu);
       }
       await page.keyboard.press('Enter');
       await tabTo(page, nav.getByRole('link',{name:'Catálogo',exact:true}));
       await page.keyboard.press('Enter');
       assert.equal(await menu.getAttribute('aria-expanded'),'false');
+      await page.waitForURL(url => url.hash === '#catalogo');
       if (!(await isFocused(page.locator('#catalogo')))) {
         gaps.push('Ao ativar Catálogo, o foco não foi transferido à seção de destino.');
       }
       console.log('375 px: atalho de conteúdo; árvore do menu com nome e links; navegação de foco da abertura ao destino conferida.');
-      await page.goto(base);
+      await page.goto(new URL('?teclado=modal',base).href);
     }
 
     const trigger = page.getByRole('button',{name:'Explorar Portal RH'});
