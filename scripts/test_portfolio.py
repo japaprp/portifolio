@@ -13,6 +13,20 @@ class TestLinks(unittest.TestCase):
         with self.assertRaises(ValueError):
             relative_destination('index.html', '../privado.html', paths)
 
+    def test_internal_navigation_keeps_preview_host_and_prefix(self):
+        source = '<html><head><link rel="canonical" href="https://japaprp.github.io/portifolio/"></head><body>'
+        files = {
+            'index.html': source + '<a href="produtos/portal-rh.html">RH</a></body></html>',
+            'produtos/portal-rh.html': '<a href="../demos/rh/">Ver demo</a>',
+            'demos/rh/index.html': '',
+        }
+        self.assertFalse(any('exige rota relativa' in item for item in validate(files)[0]))
+        for href in ('https://japaprp.github.io/portifolio/demos/rh/', '/portifolio/demos/rh/'):
+            with self.subTest(href=href):
+                files['produtos/portal-rh.html'] = f'<a href="{href}">Ver demo</a>'
+                messages = [item for item in validate(files)[0] if 'exige rota relativa' in item]
+                self.assertEqual(len(messages), 1)
+
     def test_broken_fragment_and_temp_rejected(self):
         files = {
             'index.html': '<a href="#sem-id">x</a>',

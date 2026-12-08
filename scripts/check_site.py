@@ -28,6 +28,7 @@ class Page(HTMLParser):
         super().__init__()
         self.ids = []
         self.links = []
+        self.navigation_links = []
         self.in_head = False
         self.in_title = False
         self.lang = ''
@@ -61,6 +62,8 @@ class Page(HTMLParser):
             self.ids.append(data['id'])
         if tag == 'a' and data.get('name'):
             self.ids.append(data['name'])
+        if tag in ('a', 'area') and data.get('href'):
+            self.navigation_links.append(data['href'])
         for key in ('href', 'src', 'poster'):
             if data.get(key):
                 self.links.append(data[key])
@@ -133,6 +136,11 @@ def validate(files):
         for alias, count in Counter(page.ids).items():
             if count > 1:
                 errors.append(f'{path}: ID duplicado {alias}')
+        for href in sorted(set(page.navigation_links)):
+            target = urlsplit(href)
+            if (target.netloc.lower() == ORIGIN and target.path.startswith(BASE)) or (
+                    not target.netloc and not target.scheme and target.path.startswith(BASE)):
+                errors.append(f'{path}: link de navegação exige rota relativa para manter a prévia: {href}')
         for match in set(page.links):
             try:
                 url = relative_destination(path, match, files)
