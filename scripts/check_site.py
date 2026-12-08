@@ -1,32 +1,144 @@
-from pathlib import Path
+"""Verify public routes, links, fragments, media references and sitemap."""
+from collections import Counter
 from html.parser import HTMLParser
+from pathlib import Path
+import posixpath
+import re
 from urllib.parse import urlsplit, unquote
 import xml.etree.ElementTree as ET
-root = Path(__file__).resolve().parents[1]
+
+ROOT = Path(__file__).resolve().parents[1]
+ORIGIN = 'japaprp.github.io'
+BASE = '/portifolio/'
+UNSAFE_PATH = re.compile(r'(^|/)(backups?|tmp|tmp_restore[^/]*|restore-temp[^/]*|noop[^/]*|preview-premium\.html|\.env(?:\.[^/]+)?|AUDITORIA[^/]*)($|/)', re.IGNORECASE)
+MEDIA = re.compile(r"""(["'])(\./assets/[^"'\s]+\.(?:jpe?g|png|gif|webp|svg|mp4))\1""", re.IGNORECASE)
+REQUIRED = {
+    'index.html',
+    'produtos/hort-fruit.html', 'produtos/lanchonete.html',
+    'produtos/leitor-codigo.html', 'produtos/perifa-pro.html',
+    'produtos/portal-rh.html', 'produtos/salao-da-lu.html',
+    'demos/lanchonete/index.html', 'demos/lanchonete/painel-operacao.html',
+    'demos/leitor-codigo/index.html', 'demos/rh/index.html',
+    'comercial/estudos-caso.html', 'comercial/visao-geral.html',
+}
+
+
 class Page(HTMLParser):
-    def __init__(self):
+    def __init__(self, source):
         super().__init__()
+        self.ids = []
         self.links = []
+        self.feed(source)
+        self.links.extend(url for _, url in MEDIA.findall(source))
+
     def handle_starttag(self, tag, attrs):
-        for key, value in attrs:
-            if key in ('href', 'src') and value:
-                self.links.append(value)
-errors = []
-for file in [root/'index.html', *root.glob('produtos/*.html'), *root.glob('comercial/*.html')]:
-    parser = Page()
-    parser.feed(file.read_text(encoding='utf-8'))
-    for link in parser.links:
-        u = urlsplit(link)
-        if u.scheme or u.netloc or not u.path or u.path.startswith('/'):
+        data = dict(attrs)
+        if data.get('id'):
+            self.ids.append(data['id'])
+        if tag == 'a' and data.get('name'):
+            self.ids.append(data['name'])
+        for key in ('href', 'src', 'poster'):
+            if data.get(key):
+                self.links.append(data[key])
+
+
+def relative_destination(source, value, files):
+    u = urlsplit(value)
+    if u.netloc:
+        if u.netloc.lower() != ORIGIN or not u.path.startswith(BASE):
+            return None
+        path = unquote(u.path[len(BASE):])
+    elif u.scheme:
+        return None
+    else:
+        path = unquote(u.path)
+        if path.startswith('/'):
+            if not path.startswith(BASE):
+                raise ValueError('rota absoluta fora da base')
+            path = path[len(BASE):]
+        elif path:
+            path = posixpath.join(posixpath.dirname(source), path)
+        else:
+            path = source
+    path = posixpath.normpath(path)
+    if path in ('.', ''):
+        path = 'index.html'
+    if path == '..' or path.startswith('../'):
+        raise ValueError('rota escapando da base')
+    index = path.rstrip('/') + '/index.html'
+    if path not in files and index in files:
+        path = index
+    return path, unquote(u.fragment)
+
+
+def validate(files):
+    errors = []
+    for p in sorted(files):
+        if UNSAFE_PATH.search(p) or p in ('x.txt', 'assets/branding/section5-marker.txt'):
+            errors.append(f'artefato interno/temporário: {p}')
+    for missing in sorted(REQUIRED - files.keys()):
+        errors.append(f'rota essencial ausente: {missing}')
+    pages = {p: Page(source or '') for p, source in files.items() if p.endswith('.html')}
+    for path, page in pages.items():
+        for alias, count in Counter(page.ids).items():
+            if count > 1:
+                errors.append(f'{path}: ID duplicado {alias}')
+        for match in set(page.links):
+            try:
+                url = relative_destination(path, match, files)
+            except ValueError as exc:
+                errors.append(f'{path}: {match} ({exc})')
+                continue
+            if url is None:
+                continue
+            dest, fragment = url
+            if dest not in files:
+                errors.append(f'{path}: destino inexistente {match}')
+            elif fragment and dest in pages and fragment not in pages[dest].ids:
+                errors.append(f'{path}: âncora inexistente {match}')
+    sitemap_count = 0
+    if files.get('sitemap.xml'):
+        try:
+            urls = ET.fromstring(files['sitemap.xml'])
+            seen = set()
+            for loc in urls.findall('{*}url/{*}loc'):
+                value = loc.text or ''
+                u = urlsplit(value)
+                if (u.scheme != 'https' or u.netloc != ORIGIN
+                        or not u.path.startswith(BASE) or u.query or u.fragment):
+                    errors.append(f'sitemap: URL não canônica {value}')
+                    continue
+                dest = relative_destination('index.html', value, files)[0]
+                if dest not in pages or dest == '404.html':
+                    errors.append(f'sitemap: não é uma página pública válida: {value}')
+                if dest in seen:
+                    errors.append(f'sitemap: rota duplicada {value}')
+                seen.add(dest)
+                sitemap_count += 1
+            missing = REQUIRED - seen
+            if missing:
+                errors.append('sitemap: ausentes ' + ', '.join(sorted(missing)))
+        except (ET.ParseError, ValueError) as exc:
+            errors.append(f'sitemap inválido: {exc}')
+    else:
+        errors.append('sitemap.xml ausente')
+    return errors, len(pages), sitemap_count
+
+
+def main():
+    files = {}
+    for p in ROOT.rglob('*'):
+        if not p.is_file():
             continue
-        target = file.parent / unquote(u.path)
-        if not target.exists():
-            errors.append(f'{file.relative_to(root)}: {link}')
-for node in ET.parse(root/'sitemap.xml').getroot():
-    url = node[0].text
-    prefix = 'https://japaprp.github.io/portifolio/'
-    if not url.startswith(prefix) or not (root / url[len(prefix):]).exists():
-        errors.append(f'sitemap: {url}')
-if errors:
-    raise SystemExit('\n'.join(errors))
-print('Static local links and sitemap: OK')
+        key = p.relative_to(ROOT).as_posix()
+        if any(part in ('.git', 'node_modules', '__pycache__', 'test-results') for part in key.split('/')):
+            continue
+        files[key] = p.read_text(encoding='utf-8-sig') if p.suffix in ('.html', '.xml') else None
+    errors, total, sitemap = validate(files)
+    if errors:
+        raise SystemExit('\n'.join(errors))
+    print(f'OK: {total} páginas, {sitemap} rotas no sitemap, links/âncoras/mídia local.')
+
+
+if __name__ == '__main__':
+    main()

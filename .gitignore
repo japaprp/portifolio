@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+/backups/
+/preview-premium.html
+/restore-temp.txt
+/tmp_restore*.txt
+/node_modules/
+/test-results/
+/playwright-report/
+__pycache__/

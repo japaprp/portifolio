@@ -19,7 +19,7 @@ A vitrine principal prioriza cinco cases, seguindo a direção visual premium ap
 
 - **Lanchonete** — cardápio digital e gestão operacional.
 
-A seção Engenharia apresenta Radar, Cérebro Central, Central Bridge e Agente Android como iniciativas em desenvolvimento, sem certificação de operação contínua.
+A seção Engenharia distingue os papéis de Radar, Cérebro Central, Central Bridge, IA assistiva e agentes Android e Windows. A vitrine não consulta o painel privado nem indica disponibilidade em tempo real. As [fichas de caso](comercial/estudos-caso.html) separam demonstração, piloto e homologação.
 
 Outros produtos permanecem no repositório e podem receber páginas ou experiências próprias em etapas futuras. O EventsRP não faz parte da seleção principal enquanto estiver em acabamento.
 
@@ -215,6 +215,14 @@ O uso de IA/Codex deve acelerar implementacao, testes, refatoracao, auditoria e 
 ## Publicacao
 
 - GitHub Pages: https://japaprp.github.io/portifolio/
+
+## Inventário público e validação
+
+- [Catálogo público](https://japaprp.github.io/portifolio/#catalogo): páginas comerciais, produtos e apresentações.
+- O workflow Portfolio checks valida links locais, âncoras, sitemap e navegação com Chromium. A descoberta de repositórios consulta apenas o perfil público e sinaliza nomes novos para revisão; não publica cases nem lista projetos privados.
+- Um repositório público recém-descoberto não é automaticamente um produto homologado. A curadoria e a evidência de uso são independentes.
+- Registros operacionais, tokens, backups e auditorias internas não devem ser colocados neste repositório. Remoção da árvore atual não apaga revisões históricas.
+- Em caso de regressão após publicação, reverter o merge via novo commit; não reescrever o histórico. Conferir a home, catálogo e demos após a reversão.
 
 ## Como executar localmente
 
