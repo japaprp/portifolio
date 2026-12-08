@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Estudos de caso curtos dos produtos para apoiar venda, proposta e apresentacao.">
+  <meta name="description" content="Estudos de caso do Yago Dev: problema, solução, evidências e estágio de cada projeto.">
+  <link rel="canonical" href="https://japaprp.github.io/portifolio/comercial/estudos-caso.html">
   <meta name="theme-color" content="#10213A">
   <link rel="icon" type="image/svg+xml" href="../assets/branding/favicon.svg">
   <title>Estudos de Caso | Yago Fellipe Amorim</title>
@@ -36,22 +37,46 @@
     .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; }
     .card { padding:1rem; display:grid; gap:0.58rem; }
     .label { font-size:0.84rem; font-weight:700; color:#334155; text-transform:uppercase; letter-spacing:0.05em; }
-    @media (max-width:740px){ .btn{ width:100%; justify-content:center; } }
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card{align-content:start;gap:.8rem;padding:clamp(1rem,3vw,1.6rem);scroll-margin-top:1.2rem}
+    .wide{grid-column:1/-1}
+    .card h2{font-size:clamp(1.3rem,3vw,1.9rem)}
+    .card-lead{max-width:75ch}
+    .journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;list-style:none}
+    .journey li{border:1px solid #bccbd6;background:#eef4f7;border-radius:12px;padding:.8rem;color:#263951;font-size:.94rem}
+    .journey strong{display:block;margin-bottom:.28rem}
+    .evidence{border-inline-start:3px solid #355d71;padding-inline-start:.75rem}
+    .case-link{color:#204763;text-underline-offset:.2em;font-weight:700;width:fit-content}
+    :focus-visible{outline:3px solid #144c71;outline-offset:3px}
+    @media (max-width:740px){ .btn{ width:100%; justify-content:center; } .grid,.journey{grid-template-columns:1fr} }
   </style>
 </head>
 <body>
   <main class="container">
     <section class="hero">
-      <span class="chip">Estudos de caso curtos</span>
-      <h1>Problema, solucao, implantacao e ganho de forma rapida</h1>
-      <p class="lead">Material curto para proposta, WhatsApp e apresentacao comercial. O objetivo e vender resultado e clareza, nao apenas tela e stack.</p>
+      <span class="chip">Yago Dev · Estudos de caso</span>
+      <h1>Do problema à solução: o que já foi testado</h1>
+      <p class="lead">Aplicativos e sistemas para operações reais. Cada case distingue o que já foi validado do que ainda está em homologação.</p>
       <div class="actions">
         <a class="btn btn-primary" href="https://wa.me/5516991145034?text=Ol%C3%A1%2C%20quero%20avaliar%20um%20dos%20seus%20casos%20e%20entender%20o%20encaixe%20no%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer">Solicitar diagnostico</a>
         <a class="btn" href="./one-page.html">Abrir one-page</a>
+        <a class="btn" href="../#engenharia">Voltar ao portfólio</a>
       </div>
     </section>
 
-    <section class="grid">
+    <section class="grid" aria-label="Cases de software">
+      <article class="card wide" id="engenharia">
+        <span class="label">Piloto privado · Ribeirão Preto</span>
+        <h2>Radar de Necessidades Locais, Cérebro Central e Central Bridge</h2>
+        <p class="card-lead">O desafio é transformar dados públicos em diagnósticos locais verificáveis, sem tratar suposições como fatos nem automatizar ações sensíveis sem aprovação.</p>
+        <ul class="journey">
+          <li><strong>Radar de Necessidades Locais</strong>Organiza fontes e indícios por território. Distingue fatos, estimativas, hipóteses e lacunas antes de recomendar uma ação.</li>
+          <li><strong>Cérebro Central</strong>Organiza pedidos, tarefas e etapas de aprovação do piloto para que decisões importantes fiquem sob controle humano.</li>
+          <li><strong>Central Bridge</strong>Conecta serviços e agentes com acesso controlado. Os diagnósticos de dispositivos têm escopo de leitura nos testes.</li>
+        </ul>
+        <p class="evidence"><strong>O que foi validado:</strong> testes automatizados de aplicação, banco, recuperação de fila e lógica Android em ambientes isolados. O piloto não representa uma operação comercial homologada.</p>
+        <p>Esta página não expõe o painel operacional, a atividade ao vivo dos agentes, dados de clientes ou ferramentas de prospecção.</p>
+      </article>
       <article class="card">
         <h2>Lanchonete Web</h2>
         <p><span class="label">Problema</span><br>Operacao de mesa, viagem e cozinha sem clareza e com muito retrabalho.</p>
@@ -68,13 +93,23 @@
         <p><span class="label">Ganho</span><br>Venda mais rapida, menos confusao de cadastro e mais previsibilidade operacional.</p>
       </article>
 
-      <article class="card">
+      <article class="card" id="amorim-pdv">
+        <span class="label">Validado em laboratório</span>
         <h2>Amorim PDV Mobile</h2>
-        <p><span class="label">Problema</span><br>Operacao presa no computador, com pouca mobilidade e pouca adaptacao por perfil.</p>
-        <p><span class="label">Solucao</span><br>App universal com leitura, atendimento, cozinha, historico e integracao por contrato ou adapter.</p>
-        <p><span class="label">Implantacao</span><br>Tenant, licenca, modulos, usuarios e homologacao no fluxo principal do cliente.</p>
-        <p><span class="label">Ganho</span><br>Mais mobilidade, menos atrito operacional e menor custo de adaptacao futura.</p>
+        <p>Para comércio que precisa trabalhar pelo celular: leitura de códigos de barras, conferência de estoque e apoio ao atendimento. O PDV é independente; o Horti Fruit é uma integração opcional.</p>
+        <p>A fila local guarda os pedidos. Se a conexão cair, conserva a referência para nova tentativa. Se um pedido for rejeitado, ele fica no histórico para revisão, sem reenvio automático.</p>
+        <p class="evidence"><strong>Evidência:</strong> testes com dados fictícios cobriram reinício, perda de resposta e conflitos. A integração foi testada em laboratório, não em vendas reais.</p>
+        <a class="case-link" href="https://github.com/japaprp/leitordecodigo/pull/3">Ver a revisão e os testes do PDV no GitHub</a>
       </article>
+
+      <article class="card" id="barbearia">
+        <span class="label">Em homologação</span>
+        <h2>Barbearia do Arthur</h2>
+        <p>Projeto web e mobile para organizar serviços, profissionais e horários. O fluxo foi desenhado para o cliente consultar a disponibilidade e solicitar um horário, e para a equipe acompanhar os atendimentos no painel.</p>
+        <p class="evidence"><strong>Evidência:</strong> o backend e o app Flutter passaram por testes automatizados com dados fictícios. O APK de produção ainda não foi homologado.</p>
+        <a class="case-link" href="https://github.com/japaprp/salao-do-arthur/pull/4">Ver a revisão técnica da Barbearia do Arthur</a>
+      </article>
+
     </section>
   </main>
 </body>
