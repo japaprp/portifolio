@@ -20,9 +20,9 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/check_site.py
       - run: python3 -m unittest discover -s scripts -p 'test_*.py'
-      - run: npm install --no-save --ignore-scripts playwright@1.57.0
+      - run: npm install --no-save --ignore-scripts playwright@1.57.0 axe-core@4.11.1
       - run: npx --no-install playwright install --with-deps chromium
-      - name: Navegação Chromium na home e nas demos
+      - name: Navegação e acessibilidade no Chromium
         run: |
           python3 -m http.server 8080 --bind 127.0.0.1 &
           SERVER=$!
@@ -32,6 +32,7 @@ jobs:
             sleep 1
           done
           node scripts/smoke_portfolio.mjs
+          node scripts/check_a11y.mjs
   discover-public:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
