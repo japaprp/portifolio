@@ -243,7 +243,7 @@ try {
     const landmarks = await page.locator('body').ariaSnapshot();
     assert.match(landmarks,/heading "Cardápio, caixa e operação multi-PDV para crescer sem perder controle" \[level=1\]/);
     assert.match(landmarks,/link "Abrir painel completo"/);
-    assert.match(landmarks,/img "Preview do cardápio digital da lanchonete"/);
+    assert.match(landmarks,/img "Cardápio ilustrativo com três fotos de hambúrgueres"/);
     if (!/(?:^|\n)\s*- main(?::|\s|$)/.test(landmarks)) {
       gaps.push(`${width} px: a demo não expõe o landmark principal na árvore acessível.`);
     } else {

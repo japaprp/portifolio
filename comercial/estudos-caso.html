@@ -38,6 +38,18 @@
     .card { padding:1rem; display:grid; gap:0.58rem; }
     .label { font-size:0.84rem; font-weight:700; color:#334155; text-transform:uppercase; letter-spacing:0.05em; }
     @media (max-width:740px){ .btn{ width:100%; justify-content:center; } }
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card{align-content:start;gap:.8rem;padding:clamp(1rem,3vw,1.6rem);scroll-margin-top:1.2rem}
+    .wide{grid-column:1/-1}
+    .card h2{font-size:clamp(1.3rem,3vw,1.9rem)}
+    .card-lead{max-width:75ch}
+    .journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;list-style:none}
+    .journey li{border:1px solid #bccbd6;background:#eef4f7;border-radius:12px;padding:.8rem;color:#263951;font-size:.94rem}
+    .journey strong{display:block;margin-bottom:.28rem}
+    .evidence{border-inline-start:3px solid #355d71;padding-inline-start:.75rem}
+    .case-link{color:#204763;text-underline-offset:.2em;font-weight:700;width:fit-content}
+    :focus-visible{outline:3px solid #144c71;outline-offset:3px}
+    @media (max-width:740px){ .btn{ width:100%; justify-content:center; } .grid,.journey{grid-template-columns:1fr} }
   </style>
 </head>
 <body>
@@ -69,12 +81,13 @@
         <p><span class="label">Evidência de laboratório</span><br>Em 8 de dezembro de 2026, o Leitor de Código recuperou um pedido fictício no emulador Android sem duplicá-lo no servidor simulado. Isso não valida o checkout em produção.</p>
         <p><a href="https://github.com/japaprp/leitordecodigo/actions/runs/48045060776">Conferir o teste de recuperação do Leitor no GitHub</a> · <a href="../produtos/hort-fruit.html">Voltar à página do produto Horti Fruit</a></p>
       </article>
-      <article class="card" id="pdv">
-        <h2>Amorim PDV Mobile / Leitor de Código</h2>
-        <p><span class="label">Problema</span><br>Apoiar a leitura em lojas que já têm sistema e a operação pelo celular em lojas sem computador.</p>
-        <p><span class="label">O que conferir</span><br>A página mostra cenários ilustrativos. Horti Fruit/Varejão é um conector opcional; o app não depende dele.</p>
-        <p><span class="label">Estágio e limite</span><br>Demonstração. O teste em emulador verificou a recuperação de um pedido fictício, não catálogo, estoque, venda local ou operação comercial no celular.</p>
-        <p><a href="../demos/leitor-codigo/">Abrir referência: Amorim PDV Mobile / Leitor de Código</a></p>
+      <article class="card" id="amorim-pdv">
+        <span id="pdv" class="label">Validado em laboratório</span>
+        <h2>Amorim PDV Mobile</h2>
+        <p>Para comércio que precisa trabalhar pelo celular: leitura de códigos de barras, conferência de estoque e apoio ao atendimento. O PDV é independente; o Horti Fruit é uma integração opcional.</p>
+        <p>A fila local guarda os pedidos. Se a conexão cair, conserva a referência para nova tentativa. Se um pedido for rejeitado, ele fica no histórico para revisão, sem reenvio automático.</p>
+        <p class="evidence"><strong>Evidência:</strong> testes com dados fictícios cobriram reinício, perda de resposta e conflitos. A integração foi testada em laboratório, não em vendas reais.</p>
+        <a class="case-link" href="https://github.com/japaprp/leitordecodigo/pull/3">Ver a revisão e os testes do PDV no GitHub</a>
       </article>
       <article class="card" id="perifa">
         <h2>Perifa Pro</h2>
@@ -105,25 +118,23 @@
         <p><a href="../produtos/salao-da-lu.html">Abrir referência: Salão da Lu</a></p>
       </article>
       <article class="card" id="barbearia">
-        <h2>Vertical de barbearia</h2>
-        <p><span class="label">Problema</span><br>Entender como a agenda e o atendimento mudam em uma barbearia.</p>
-        <p><span class="label">O que conferir</span><br>A apresentação pública usa a proposta vertical de agenda como referência, sem associar uma implantação por nome.</p>
-        <p><span class="label">Estágio e limite</span><br>Validação de produto e agenda específica de barbearia pendente.</p>
-        <p><a href="../index.html#solucoes">Abrir referência: Vertical de barbearia</a></p>
+        <span class="label">Em homologação</span>
+        <h2>Barbearia do Arthur</h2>
+        <p>Projeto web e mobile para organizar serviços, profissionais e horários. O fluxo foi desenhado para o cliente consultar a disponibilidade e solicitar um horário, e para a equipe acompanhar os atendimentos no painel.</p>
+        <p class="evidence"><strong>Evidência:</strong> o backend e o app Flutter passaram por testes automatizados com dados fictícios. O APK de produção ainda não foi homologado.</p>
+        <a class="case-link" href="https://github.com/japaprp/salao-do-arthur/pull/4">Ver a revisão técnica da Barbearia do Arthur</a>
       </article>
-      <article class="card" id="radar">
-        <h2>Radar de Necessidades Locais</h2>
-        <p><span class="label">Problema</span><br>Transformar pesquisa territorial em evidências que possam ser revisadas.</p>
-        <p><span class="label">O que conferir</span><br>O piloto privado diferencia registro, hipótese e conclusão. As listas e os dados do estudo não são expostos nesta vitrine.</p>
-        <p><span class="label">Estágio e limite</span><br>Piloto privado. Não há homologação comercial nem prospecção automática declarada.</p>
-        <p><a href="../index.html#engenharia">Abrir referência: Radar de Necessidades Locais</a></p>
-      </article>
-      <article class="card" id="integracao">
-        <h2>Cérebro Central, Central Bridge e agentes</h2>
-        <p><span class="label">Problema</span><br>Separar decisão, transporte e diagnóstico de dispositivos.</p>
-        <p><span class="label">O que conferir</span><br>A vitrine descreve papéis distintos de governança, integração e diagnóstico somente leitura.</p>
-        <p><span class="label">Estágio e limite</span><br>Integração em piloto. Não são publicados chaves, endpoints operacionais ou presença atual dos agentes.</p>
-        <p><a href="../index.html#engenharia">Abrir referência: Cérebro Central, Central Bridge e agentes</a></p>
+      <article class="card wide" id="engenharia">
+        <span id="radar" class="label">Piloto privado · Ribeirão Preto</span>
+        <h2>Radar de Necessidades Locais, Cérebro Central e Central Bridge</h2>
+        <p class="card-lead">O desafio é transformar dados públicos em diagnósticos locais verificáveis, sem tratar suposições como fatos nem automatizar ações sensíveis sem aprovação.</p>
+        <ul id="integracao" class="journey">
+          <li><strong>Radar de Necessidades Locais</strong>Organiza fontes e indícios por território. Distingue fatos, estimativas, hipóteses e lacunas antes de recomendar uma ação.</li>
+          <li><strong>Cérebro Central</strong>Organiza pedidos, tarefas e etapas de aprovação do piloto para que decisões importantes fiquem sob controle humano.</li>
+          <li><strong>Central Bridge</strong>Conecta serviços e agentes com acesso controlado. Os diagnósticos de dispositivos têm escopo de leitura nos testes.</li>
+        </ul>
+        <p class="evidence"><strong>O que foi validado:</strong> testes automatizados de aplicação, banco, recuperação de fila e lógica Android em ambientes isolados. O piloto não representa uma operação comercial homologada.</p>
+        <p>Esta página não expõe o painel operacional, a atividade ao vivo dos agentes, dados de clientes ou ferramentas de prospecção.</p>
       </article>
     </section>
   </main>
