@@ -327,6 +327,20 @@
       .side { border-right: 0; border-bottom: 1px solid rgba(255,255,255,0.11); }
       .cards { grid-template-columns: 1fr; }
     }
+
+    .rh-operational-kpis .kpi{border-top:4px solid #447bbc}
+    .rh-operational-kpis .kpi:nth-child(2){border-top-color:#96641c}
+    .rh-operational-kpis .kpi:nth-child(3){border-top-color:#655699}
+    .rh-operational-kpis .kpi:nth-child(4){border-top-color:#237458}
+    .rh-work{margin-bottom:.9rem}
+    .rh-work-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:.6rem}
+    .rh-work-intro h2{font-size:1.15rem}
+    .rh-work-intro p,.rh-work-list small{color:#4d6176}
+    .rh-demo-label,.rh-work-list li>span{color:#224c79;background:#e8f2fe;border-radius:100px;padding:.25rem .62rem;font-size:.79rem;font-weight:700}
+    .rh-work-list{list-style:none;padding:0;margin:0}
+    .rh-work-list li{border-top:1px solid #d9e3ef;padding:.52rem 0;display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+    .rh-work-list small{display:block}
+    @media(max-width:530px){.rh-work-list li{align-items:flex-start;flex-direction:column}}
   </style>
   <link rel="canonical" href="https://japaprp.github.io/portifolio/demos/rh/">
 </head>
@@ -366,8 +380,8 @@
 
       <main class="main">
         <section class="hero">
-          <h1>Portal RH com Dossie, Workflow e Fila Operacional</h1>
-          <p>Exemplo visual de dossiê, admissão e desligamento, validação documental e fila de pendências. Esta página é estática: não autentica usuários, não recebe documentos e não mostra dados de colaboradores.</p>
+          <h1>Portal RH · Visão da operação</h1>
+          <p>Veja como a equipe pode organizar admissões, documentos e solicitações em um só lugar. Esta página é estática: não autentica usuários, não recebe documentos e não mostra dados de colaboradores.</p>
           <div class="hero-actions">
             <a href="#valor">Ver ganhos da operação</a>
             <a href="#modulos">Ver módulos em destaque</a>
@@ -375,13 +389,20 @@
           </div>
         </section>
 
-        <section class="grid" aria-label="Indicadores do RH">
-          <article class="kpi"><span>Arquivos PHP</span><strong>49</strong></article>
-          <article class="kpi"><span>Tabelas no banco</span><strong>33</strong></article>
-          <article class="kpi"><span>Prepared stmts</span><strong>140</strong></article>
-          <article class="kpi"><span>Camadas novas</span><strong>5</strong></article>
+        <section class="grid rh-operational-kpis" aria-label="Indicadores ilustrativos do RH">
+          <article class="kpi"><span>Admissões em andamento</span><strong>04</strong></article>
+          <article class="kpi"><span>Documentos em revisão</span><strong>08</strong></article>
+          <article class="kpi"><span>Solicitações abertas</span><strong>06</strong></article>
+          <article class="kpi"><span>Concluídas no mês</span><strong>15</strong></article>
         </section>
-
+        <section class="card rh-work" aria-labelledby="rh-work-title">
+          <div class="rh-work-intro"><div><h2 id="rh-work-title">Fila de pendências</h2><p>Exemplos de tarefas por etapa</p></div><span class="rh-demo-label">Dados fictícios</span></div>
+          <ul class="rh-work-list">
+            <li><div><strong>Admissão</strong><small>Conferir documentos de entrada</small></div><span>Em revisão</span></li>
+            <li><div><strong>Documentação</strong><small>Acompanhar os próximos vencimentos</small></div><span>Em acompanhamento</span></li>
+            <li><div><strong>Solicitações</strong><small>Revisar pedido de férias</small></div><span>Aguardando decisão</span></li>
+          </ul>
+        </section>
         <section id="valor" class="value-grid" aria-label="Ganhos do Portal RH">
           <article class="card value-card">
             <h2>Para a operação</h2>

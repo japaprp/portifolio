@@ -81,6 +81,8 @@ async function checkPerifa(width) {
     assert.ok(await isFocused(title),'Pular precisa posicionar o foco no título da galeria.');
     assert.equal(await status.textContent(),'Tela 1 de 8: Tela inicial do Perifa Pro');
     await page.keyboard.press('Tab');
+    assert.ok(await isFocused(dialog.getByRole('button',{name:'Ampliar tela'})));
+    await page.keyboard.press('Tab');
     assert.ok(await isFocused(prev));
     await page.keyboard.press('Tab');
     assert.ok(await isFocused(next));
@@ -145,8 +147,13 @@ try {
     const skip = page.getByRole('link', {name:'Ir para o conteúdo'});
     await page.keyboard.press('Tab');
     assert.ok(await isFocused(skip));
-    const box = await skip.boundingBox();
-    assert.ok(box.y >= 0 && box.y + box.height <= 800, 'Atalho de conteúdo precisa aparecer ao receber foco.');
+    await skip.evaluate(el => el.ownerDocument.fonts.ready.then(() => true));
+    await page.waitForFunction(() => {
+      const el = document.querySelector('.skip-link:focus');
+      if (!el) return false;
+      const rect = el.getBoundingClientRect();
+      return rect.top >= 0 && rect.bottom <= innerHeight;
+    }, null, {timeout:2000});
     await page.keyboard.press('Enter');
     assert.ok(await isFocused(page.getByRole('main')));
 
@@ -191,7 +198,7 @@ try {
     const prev = dialog.getByRole('button',{name:'Tela anterior'});
     const next = dialog.getByRole('button',{name:'Próxima tela'});
     const tree = await dialog.ariaSnapshot();
-    for (const name of [/dialog "Portal RH/, /button "Fechar apresentação"/, /button "Tela anterior"/, /button "Próxima tela"/, /img "Dashboard real do Portal RH"/]) {
+    for (const name of [/dialog "Portal RH/, /button "Fechar apresentação"/, /button "Ampliar tela"/, /button "Tela anterior"/, /button "Próxima tela"/, /img "Demonstração do Portal RH:/]) {
       assert.match(tree,name);
     }
     const cdp = await context.newCDPSession(page);
@@ -204,6 +211,23 @@ try {
     assert.ok(await isFocused(next));
     await page.keyboard.press('Tab');
     assert.ok(await isFocused(close));
+    await page.keyboard.press('Tab');
+    const zoom = dialog.locator('#screen-zoom');
+    assert.ok(await isFocused(zoom));
+    const before = await dialog.locator('#laptop-display').boundingBox();
+    await page.keyboard.press('Enter');
+    assert.equal(await zoom.getAttribute('aria-pressed'),'true');
+    const after = await dialog.locator('#laptop-display').boundingBox();
+    assert.ok(after.width > before.width + 100, 'A ampliação precisa aumentar a área da imagem.');
+    if (width === 375) {
+      const pane = dialog.locator('.laptop-bezel');
+      assert.ok(await pane.evaluate(el=>el.scrollWidth > el.clientWidth));
+      await page.keyboard.press('Shift+Tab');
+      assert.ok(await isFocused(pane));
+    }
+    await page.keyboard.press('Escape');
+    assert.ok(await isFocused(zoom));
+    assert.equal(await zoom.getAttribute('aria-pressed'),'false');
     await page.keyboard.press('Tab');
     assert.ok(await isFocused(prev));
     await page.keyboard.press('Tab');
