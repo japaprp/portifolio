@@ -10,12 +10,16 @@ O portfolio nao deve vender telas ou funcionalidades apenas planejadas. Uma func
 
 ## Projetos em destaque no portfolio
 
-A vitrine principal prioriza quatro cases, seguindo a direção visual premium aprovada:
+A vitrine principal prioriza cinco cases, seguindo a direção visual premium aprovada:
 
 - **Perifa Pro** — plataforma esportiva; vídeo original de abertura, seguido por notebook e capturas reais da interface.
 - **Estância Renascer Belvedere** — site institucional/comercial para um espaço específico de eventos.
 - **Horti Fruit / Varejão do Povo** — experiência digital de varejo; confirmar o nome comercial final antes de consolidar a marca.
 - **Portal RH** — sistema interno para rotinas corporativas.
+
+- **Lanchonete** — cardápio digital e gestão operacional.
+
+A seção Engenharia apresenta Radar, Cérebro Central, Central Bridge e Agente Android como iniciativas em desenvolvimento, sem certificação de operação contínua.
 
 Outros produtos permanecem no repositório e podem receber páginas ou experiências próprias em etapas futuras. O EventsRP não faz parte da seleção principal enquanto estiver em acabamento.
 
