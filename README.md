@@ -222,6 +222,7 @@ O uso de IA/Codex deve acelerar implementacao, testes, refatoracao, auditoria e 
 - [Catálogo público](https://japaprp.github.io/portifolio/#catalogo): páginas comerciais, produtos e apresentações.
 - O workflow Portfolio checks valida links locais, âncoras, sitemap e navegação com Chromium. A descoberta de repositórios consulta apenas o perfil público e sinaliza nomes novos para revisão; não publica cases nem lista projetos privados.
 - As páginas do sitemap devem declarar no HTML a mesma URL canônica, um título, uma descrição e um idioma, sem diretiva de não indexação conflitante. O workflow verifica essas regras antes de publicar. O sitemap e as canônicas sinalizam as URLs preferidas; não garantem indexação.
+- O CI executa axe-core no Chromium em oito estados representativos, entre home, menu, apresentação de projeto, estudos de caso, página de produto e demo. A automação detecta regressões nas regras verificáveis, mas não substitui revisão manual com teclado e leitor de tela, nem certifica conformidade WCAG.
 - Um repositório público recém-descoberto não é automaticamente um produto homologado. A curadoria e a evidência de uso são independentes.
 - Registros operacionais, tokens, backups e auditorias internas não devem ser colocados neste repositório. Remoção da árvore atual não apaga revisões históricas.
 - Em caso de regressão após publicação, reverter o merge via novo commit; não reescrever o histórico. Conferir a home, catálogo e demos após a reversão.

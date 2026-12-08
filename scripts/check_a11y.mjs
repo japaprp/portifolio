@@ -14,6 +14,9 @@ async function audit(page, label) {
   const result = await page.evaluate(async tags =>
     window.axe.run({runOnly:{type:'tag', values:tags}}), tags);
   console.log(`axe ${label}: ${result.passes.length} regras atendidas; ${result.violations.length} violações; ${result.incomplete.length} verificações manuais sugeridas.`);
+  for (const item of result.incomplete) {
+    console.log(`Revisão manual em ${label}: ${item.id} (${item.nodes.length} elementos)`);
+  }
   for (const violation of result.violations) {
     total += violation.nodes.length;
     for (const node of violation.nodes) {
