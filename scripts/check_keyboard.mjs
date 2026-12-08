@@ -71,7 +71,11 @@ try {
     for (const name of [/dialog "Portal RH/, /button "Fechar apresentação"/, /button "Tela anterior"/, /button "Próxima tela"/, /img "Dashboard real do Portal RH"/]) {
       assert.match(tree,name);
     }
-    assert.equal(await page.getByRole('main').count(),0, 'O plano de fundo do modal não deve aparecer na árvore acessível.');
+    const cdp = await context.newCDPSession(page);
+    const {nodes} = await cdp.send('Accessibility.getFullAXTree');
+    assert.ok(!nodes.some(node => !node.ignored && node.role?.value === 'main'),
+      'O plano de fundo inerte do modal não deve aparecer na árvore nativa do Chromium.');
+    await cdp.detach();
     assert.ok(await isFocused(close));
     await page.keyboard.press('Shift+Tab');
     assert.ok(await isFocused(next));
