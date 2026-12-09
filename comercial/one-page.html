@@ -4,273 +4,87 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Resumo comercial premium dos produtos web e do Amorim PDV Mobile para envio rápido.">
-  <meta name="theme-color" content="#0f2531">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="../assets/branding/favicon.svg">
-  <title>One Page Comercial | Ecossistema Amorim</title>
+  <title>Resumo Comercial | Yago Fellipe Amorim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #efe7d9;
-      --paper: rgba(255, 250, 241, 0.86);
-      --ink: #11202b;
-      --muted: #4b5a67;
-      --line: rgba(17, 32, 43, 0.12);
-      --deep: #0f2531;
-      --gold: #d38a31;
-      --mint: #cdebe4;
-      --sky: #dfeaf7;
-      --radius-xl: 30px;
-      --radius-lg: 22px;
-      --shadow: 0 30px 80px rgba(17, 32, 43, 0.16);
-      --display: "Chakra Petch", sans-serif;
-      --body: "Manrope", sans-serif;
+    :root { --ink:#16191e; --muted:#565e68; --line:#e7e9ec; --soft:#f6f7f8; --blue:#244d70; --radius:24px; }
+    * { box-sizing:border-box; }
+    html { scroll-padding-top:96px; }
+    body { margin:0; background:#fff; color:var(--ink); font-family:"DM Sans",sans-serif; line-height:1.6; }
+    .container { width:min(1160px,calc(100% - 44px)); margin:0 auto; }
+    .case-nav { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--line); }
+    .case-nav-inner { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:.6rem 1rem; flex-wrap:wrap; padding:.65rem 0; }
+    .case-brand { font:800 1.15rem Manrope,sans-serif; letter-spacing:-.055em; color:var(--ink); text-decoration:none; }
+    .case-brand span { color:#68727c; font-weight:500; }
+    .case-nav-links { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1.1rem; }
+    .case-nav-links a { color:var(--muted); font-size:.88rem; text-decoration:none; padding:.2rem 0; }
+    .case-nav-links a:hover { color:var(--ink); text-decoration:underline; text-underline-offset:.24em; }
+    .case-link { color:var(--blue); text-underline-offset:.2em; font-weight:700; width:fit-content; max-width:100%; }
+    :focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+    .hero { padding:clamp(2.4rem,7vw,5.2rem) 0 2.4rem; }
+    .chip { display:inline-flex; align-items:center; gap:.65rem; color:var(--muted); font-size:.77rem; text-transform:uppercase; letter-spacing:.12em; font-weight:700; }
+    .chip::before { content:""; width:24px; height:1px; background:#8b939c; }
+    h1,h2,h3 { font-family:Manrope,sans-serif; color:var(--ink); margin:0; }
+    h1 { font-size:clamp(2rem,5.6vw,4.35rem); line-height:1.07; font-weight:600; letter-spacing:-.07em; max-width:18ch; margin:.7rem 0 .85rem; }
+    h2 { font-size:clamp(1.45rem,3vw,2.27rem); line-height:1.18; letter-spacing:-.045em; margin:.4rem 0 .6rem; }
+    h3 { letter-spacing:-.03em; line-height:1.25; }
+    p,li { color:var(--muted); }
+    p { margin:0; }
+    .lead,.sublead { max-width:66ch; margin:0 0 1rem; }
+    .lead { color:var(--ink); font-weight:600; }
+    .hero-grid,.closing-band { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:clamp(1rem,3vw,2.25rem); }
+    .actions { display:flex; flex-wrap:wrap; gap:.65rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.55rem 1rem; border:1px solid #dfe3e7; border-radius:999px; background:#fff; color:#20252b; text-decoration:none; font-size:.92rem; font-weight:700; text-align:center; }
+    .btn:hover { background:var(--soft); }
+    .btn.primary { border-color:#20252b; background:#20252b; color:#fff; }
+    .btn.primary:hover { background:#34414e; }
+    .quick-stack,.product-grid,.steps { display:grid; gap:1rem; }
+    .quick-stack { align-content:start; }
+    .argument,.quick,.card,.step { border:1px solid var(--line); padding:clamp(1rem,3vw,1.35rem); border-radius:var(--radius); }
+    .quick,.step,.closing-band { background:var(--soft); }
+    .argument ul,.card ul { padding-inline-start:1.2rem; margin:.4rem 0; }
+    .quick p,.step p { margin:.35rem 0 0; }
+    .shell { padding:1.55rem 0 2.35rem; border-top:1px solid var(--line); }
+    .section-head { margin-bottom:1rem; }
+    .section-head p,.closing-band p { max-width:65ch; }
+    .product-grid,.steps { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .card { display:grid; grid-template-rows:auto auto 1fr auto; gap:.6rem; min-width:0; }
+    .card .btn { justify-self:start; }
+    .closing-band { border:1px solid var(--line); padding:clamp(1rem,4vw,2.15rem); border-radius:var(--radius); align-items:center; margin-bottom:3rem; }
+    .micro { font-size:.94rem; margin-top:.45rem; }
+    @media (max-width:860px) {
+      .hero-grid,.product-grid,.steps,.closing-band { grid-template-columns:1fr; }
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: var(--body);
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 10% 12%, rgba(211, 138, 49, 0.22), transparent 28%),
-        radial-gradient(circle at 88% 14%, rgba(23, 60, 67, 0.16), transparent 30%),
-        linear-gradient(180deg, #fbf6ee 0%, var(--bg) 100%);
-      line-height: 1.58;
-    }
-
-    .container {
-      width: min(1160px, calc(100% - 2rem));
-      margin: 0 auto;
-      padding: 1.2rem 0 3rem;
-    }
-
-    .hero, .shell, .card, .closing-band {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(14px);
-    }
-
-    .hero, .shell, .closing-band { padding: 1.15rem; }
-    .hero, .shell { margin-bottom: 1.18rem; }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.34rem 0.82rem;
-      border-radius: 999px;
-      border: 1px solid rgba(17, 32, 43, 0.14);
-      background: rgba(255, 255, 255, 0.68);
-      color: #30414f;
-      font-family: var(--display);
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.8rem;
-    }
-
-    .chip::before {
-      content: "";
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold), #e6b068);
-      box-shadow: 0 0 0 5px rgba(211, 138, 49, 0.14);
-    }
-
-    h1, h2, h3 {
-      font-family: var(--display);
-      letter-spacing: -0.03em;
-      text-transform: uppercase;
-      color: var(--deep);
-    }
-
-    h1 {
-      font-size: clamp(2.5rem, 5vw, 4.6rem);
-      line-height: 0.92;
-      max-width: 9ch;
-      margin-bottom: 0.7rem;
-    }
-
-    h2 {
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
-      line-height: 0.96;
-      margin-bottom: 0.5rem;
-    }
-
-    h3 { font-size: 1rem; }
-    p { color: var(--muted); }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
-      gap: 1rem;
-    }
-
-    .lead {
-      max-width: 34ch;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #203341;
-      margin-bottom: 0.75rem;
-    }
-
-    .sublead {
-      max-width: 58ch;
-      margin-bottom: 1rem;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.72rem;
-    }
-
-    .btn {
-      text-decoration: none;
-      border-radius: 15px;
-      padding: 0.9rem 1rem;
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      font-weight: 800;
-      border: 1px solid rgba(17, 32, 43, 0.16);
-      background: rgba(255,255,255,0.78);
-      color: var(--deep);
-      min-height: 50px;
-    }
-
-    .btn.primary { background: linear-gradient(135deg, #ebb46e, #cf7e22); }
-    .btn.dark { background: linear-gradient(145deg, #173c43, #0f2531); color: #f7fafc; }
-
-    .argument, .quick-stack {
-      display: grid;
-      gap: 0.95rem;
-    }
-
-    .argument {
-      padding: 1rem;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(165deg, rgba(23, 60, 67, 0.98), rgba(15, 37, 49, 0.98));
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .argument h3, .argument li { color: #edf6f5; }
-
-    .argument ul, .card ul {
-      list-style: none;
-      display: grid;
-      gap: 0.45rem;
-      margin-top: 0.6rem;
-    }
-
-    .argument li::before, .card li::before {
-      content: "•";
-      color: var(--gold);
-      margin-right: 0.45rem;
-    }
-
-    .quick {
-      border-radius: var(--radius-lg);
-      padding: 0.95rem;
-      border: 1px solid rgba(17, 32, 43, 0.08);
-    }
-
-    .quick.gold { background: linear-gradient(145deg, #fff6e9 0%, #f6debe 100%); }
-    .quick.mint { background: linear-gradient(145deg, #eff9f6 0%, #d8ede7 100%); }
-
-    .product-grid, .steps {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.08rem;
-    }
-
-    .card {
-      padding: 1.08rem;
-      display: grid;
-      gap: 0.78rem;
-      border-radius: var(--radius-lg);
-    }
-
-    .card.warm { background: linear-gradient(145deg, #fff8ef 0%, #f7e0c3 100%); }
-    .card.sky { background: linear-gradient(145deg, #f5f9ff 0%, #dfeaf7 100%); }
-    .card.mint { background: linear-gradient(145deg, #eefaf7 0%, #d8ece6 100%); }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      align-items: end;
-      margin-bottom: 1.08rem;
-    }
-
-    .section-head p { max-width: 60ch; }
-
-    .step {
-      border-radius: 20px;
-      padding: 0.95rem;
-      border: 1px solid rgba(17, 32, 43, 0.08);
-      background: linear-gradient(145deg, rgba(255,255,255,0.74), rgba(245,240,231,0.9));
-    }
-
-    .closing-band {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 1.12rem;
-      align-items: center;
-    }
-
-    .micro {
-      font-size: 0.94rem;
-      color: #556474;
-      margin-top: 0.45rem;
-    }
-
-    @media (max-width: 980px) {
-      .hero-grid, .product-grid, .steps, .closing-band {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 760px) {
-      .container { width: min(100%, calc(100% - 1rem)); }
-      .hero, .shell, .closing-band { padding: 0.9rem; }
-      .actions, .section-head { display: grid; }
-      .btn { width: 100%; }
-      h1 { font-size: 2.45rem; max-width: none; }
-      h2 { font-size: 1.7rem; }
-      .lead { max-width: none; font-size: 0.98rem; }
-      .chip {
-        gap: 0.3rem;
-        padding: 0;
-        margin-bottom: 0.5rem;
-        font-size: 0.62rem;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-      }
-      .chip::before {
-        width: 8px;
-        height: 8px;
-        box-shadow: 0 0 0 4px rgba(211, 138, 49, 0.12);
-      }
+    @media (max-width:740px) {
+      .actions .btn,.card .btn { width:100%; }
+      .case-nav-inner { min-height:60px; }
+      .case-nav-links { gap:.3rem .8rem; }
+      .case-nav-links a { font-size:.81rem; }
     }
   </style>
 </head>
 <body>
+  <header class="case-nav">
+    <div class="container case-nav-inner">
+      <a class="case-brand" href="../" aria-label="Yago Dev., página inicial">Yago Dev<span aria-hidden="true">.</span></a>
+      <nav class="case-nav-links" aria-label="Navegação do portfólio">
+        <a href="../#projetos">Projetos</a>
+        <a href="./estudos-caso.html">Estudos de caso</a>
+      </nav>
+    </div>
+  </header>
   <main class="container">
     <section class="hero">
       <div class="hero-grid">
         <div>
           <span class="chip">Resumo comercial rápido</span>
-          <h1>Produto, web e mobile no mesmo ecossistema</h1>
-          <p class="lead">Você não está vendendo páginas soltas. Está vendendo operação com critério, implantação guiada e uma mobilidade que continua reconhecível a cada nova venda.</p>
-          <p class="sublead">Lanchonete e hortfruit seguem como webs próprios. O Amorim PDV Mobile entra como módulo central de leitura, atendimento, caixa, cozinha e governança de cliente sem virar remendo por nicho.</p>
+          <h1>Produtos próprios, integração opcional</h1>
+          <p class="lead">Soluções web e mobile para necessidades diferentes, com implantação guiada e escopo definido por negócio.</p>
+          <p class="sublead">Lanchonete Web, Horti Fruit e Amorim PDV Mobile são produtos independentes. Quando fizer sentido para a operação, o PDV pode ser conectado ao Horti Fruit mediante validação do fluxo.</p>
           <div class="actions">
             <a class="btn primary" href="https://wa.me/5516991145034?text=Ol%C3%A1%2C%20quero%20um%20diagn%C3%B3stico%20comercial%20r%C3%A1pido." target="_blank" rel="noopener noreferrer">Solicitar diagnóstico</a>
             <a class="btn dark" href="./pacotes/amorim-pdv-mobile.html">Abrir Amorim PDV</a>
@@ -280,16 +94,16 @@
 
         <div class="quick-stack">
           <article class="argument">
-            <h3>Por que isso fecha melhor</h3>
+            <h3>Como os produtos se encaixam</h3>
             <ul>
-              <li>parece linha de produto, não projeto artesanal</li>
+              <li>cada produto atende a uma necessidade própria</li>
               <li>reduz risco de implantação e manutenção futura</li>
-              <li>separa web, mobile e integração sem bagunça</li>
+              <li>a integração entre web e mobile é opcional</li>
             </ul>
           </article>
           <article class="quick gold">
             <h3>O que fica fixo</h3>
-            <p>Produto central, contrato de integração, processo de homologação e critério comercial.</p>
+            <p>Escopo do produto, critérios de homologação e condições comerciais.</p>
           </article>
           <article class="quick mint">
             <h3>O que se adapta</h3>
@@ -320,11 +134,11 @@
         </article>
 
         <article class="card mint">
-          <h3>Hortfruit Web</h3>
-          <p>Web próprio para leitura, catálogo, carrinho e checkout em varejo leve e hortfruit.</p>
+          <h3>Horti Fruit</h3>
+          <p>Produto web independente para catálogo, carrinho e jornada de compra no varejo.</p>
           <ul>
-            <li>mercado leve, hortfruit e operação de balcão</li>
-            <li>base para padaria e farmácia por profile controlado</li>
+            <li>voltado à experiência de compra no varejo</li>
+            <li>estoque, checkout e pagamentos exigem homologação antes do uso real</li>
             <li>catálogo segregado para não misturar negócio</li>
           </ul>
           <a class="btn" href="./pacotes/hortfruit.html">Ver pacote</a>
@@ -332,11 +146,11 @@
 
         <article class="card sky">
           <h3>Amorim PDV Mobile</h3>
-          <p>Módulo universal para leitura, atendimento, caixa, cozinha e governança por tenant, licença e perfil.</p>
+          <p>Aplicativo independente. A proposta é usar a câmera do celular para ler códigos de barras e a própria tela para atender no balcão, sem leitor externo nem tela dedicada nesse fluxo.</p>
           <ul>
-            <li>integra com meus webs ou com sistema do cliente</li>
-            <li>usa contrato ou adapter, não integração solta</li>
-            <li>cupom comercial sem poluir a operação</li>
+            <li>mercados, pequenas lojas, farmácias e restaurantes são exemplos de aplicação a avaliar</li>
+            <li>conexão com o Horti Fruit é opcional e precisa ser validada no fluxo do negócio</li>
+            <li>fila e integração testadas em laboratório; isso não valida a câmera no balcão, o uso fiscal ou requisitos do setor</li>
           </ul>
           <a class="btn" href="./pacotes/amorim-pdv-mobile.html">Ver pacote</a>
         </article>
@@ -371,7 +185,7 @@
       <div>
         <span class="chip">Posicionamento</span>
         <h2>Escalar com produto é mais forte do que vender sistema remendado.</h2>
-        <p>Quanto mais a venda respeita a divisão entre produto central, web por nicho e integração controlada, mais fácil fica crescer sem perder identidade, margem e segurança operacional.</p>
+        <p>Quanto mais a venda respeita a separação entre produtos independentes e integrações sob medida, mais fácil fica crescer sem perder identidade, margem e segurança operacional.</p>
         <p class="micro">Esse é o ponto em comum de tudo aqui: o comprador não leva só software. Leva clareza, método e menos dor de cabeça futura.</p>
       </div>
       <div class="actions">
