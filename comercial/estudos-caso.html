@@ -5,61 +5,76 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Estudos de caso do Yago Dev: problema, solução, evidências e estágio de cada projeto.">
   <link rel="canonical" href="https://japaprp.github.io/portifolio/comercial/estudos-caso.html">
-  <meta name="theme-color" content="#10213A">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="../assets/branding/favicon.svg">
   <title>Estudos de Caso | Yago Fellipe Amorim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --ink:#0f172a; --muted:#334155; --line:#cbd5e1; --navy:#10213a; --sun:#c96a1b; --radius:22px; --shadow:0 18px 45px rgba(15,23,42,0.12); }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body {
-      font-family:"IBM Plex Sans",sans-serif; color:var(--ink);
-      background:
-        radial-gradient(circle at 14% 12%, rgba(201,106,27,0.16), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(15,118,110,0.12), transparent 40%),
-        linear-gradient(180deg,#fbf8f2 0%,#f7f4ee 100%);
-      line-height:1.55;
+    :root { --ink:#16191e; --muted:#565e68; --line:#e7e9ec; --soft:#f6f7f8; --blue:#244d70; --radius:24px; }
+    * { box-sizing:border-box; }
+    html { scroll-padding-top:96px; }
+    body { margin:0; background:#fff; color:var(--ink); font-family:"DM Sans",sans-serif; line-height:1.6; }
+    .container { width:min(1160px,calc(100% - 44px)); margin:0 auto; }
+    .case-nav { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--line); }
+    .case-nav-inner { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:.6rem 1rem; flex-wrap:wrap; padding:.65rem 0; }
+    .case-brand { font:800 1.15rem Manrope,sans-serif; letter-spacing:-.055em; color:var(--ink); text-decoration:none; }
+    .case-brand span { color:#707882; font-weight:500; }
+    .case-nav-links { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1.1rem; }
+    .case-nav-links a { color:var(--muted); font-size:.88rem; text-decoration:none; padding:.2rem 0; }
+    .case-nav-links a:hover { color:var(--ink); text-decoration:underline; text-underline-offset:.24em; }
+    .hero { padding:clamp(2.4rem,7vw,5.2rem) 0 2.4rem; }
+    .chip { display:inline-flex; align-items:center; gap:.65rem; color:var(--muted); font-size:.77rem; text-transform:uppercase; letter-spacing:.12em; font-weight:700; }
+    .chip::before { content:""; width:24px; height:1px; background:#8b939c; }
+    h1,h2 { font-family:Manrope,sans-serif; color:var(--ink); margin:0; }
+    h1 { font-size:clamp(2rem,5.6vw,4.35rem); line-height:1.07; font-weight:600; letter-spacing:-.07em; max-width:19ch; margin:.7rem 0 .85rem; }
+    .lead { max-width:66ch; color:var(--muted); margin:0 0 1.35rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:.65rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:.65rem 1rem; border:1px solid #dfe3e7; border-radius:999px; background:#fff; color:#20252b; text-decoration:none; font-size:.9rem; font-weight:700; }
+    .btn:hover { background:var(--soft); }
+    .btn-primary { border-color:#20252b; background:#20252b; color:#fff; }
+    .btn-primary:hover { background:#34414e; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; padding:0 0 3rem; }
+    .card { align-content:start; display:grid; gap:.75rem; min-width:0; padding:clamp(1rem,3vw,1.6rem); background:#fff; border:1px solid var(--line); border-radius:var(--radius); scroll-margin-top:8px; }
+    .wide { grid-column:1/-1; }
+    .card h2 { font-size:clamp(1.25rem,3vw,1.85rem); line-height:1.2; letter-spacing:-.045em; }
+    .card p { color:var(--muted); margin:0; }
+    .label { color:var(--muted); font-size:.77rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    .card-lead { max-width:75ch; }
+    .journey { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; }
+    .journey li { padding:.85rem; border:1px solid var(--line); background:var(--soft); border-radius:14px; color:var(--muted); font-size:.93rem; }
+    .journey strong { display:block; margin-bottom:.2rem; color:var(--ink); }
+    .evidence { border-inline-start:3px solid var(--blue); padding-inline-start:.75rem; }
+    .case-link { color:var(--blue); text-underline-offset:.2em; font-weight:700; width:fit-content; max-width:100%; }
+    :focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+    @media (max-width:740px) {
+      .grid,.journey { grid-template-columns:1fr; }
+      .btn { width:100%; }
+      .case-nav-inner { min-height:60px; }
+      .case-nav-links { gap:.3rem .8rem; }
+      .case-nav-links a { font-size:.81rem; }
     }
-    .container { width:min(1040px, calc(100% - 2rem)); margin:0 auto; padding:2rem 0 3rem; }
-    .hero,.card { background:rgba(255,255,255,0.86); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
-    .hero { padding:1.3rem; margin-bottom:1rem; }
-    .chip { display:inline-block; margin-bottom:0.65rem; padding:0.3rem 0.72rem; border-radius:999px; border:1px solid rgba(16,33,58,0.18); font-family:"Bricolage Grotesque",sans-serif; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.05em; color:#334155; background:#f9fbfd; }
-    h1,h2 { font-family:"Bricolage Grotesque",sans-serif; letter-spacing:-0.02em; color:#1f2e46; }
-    h1 { font-size:clamp(1.95rem,5vw,3rem); margin-bottom:0.6rem; }
-    h2 { font-size:1.12rem; }
-    p { color:var(--muted); }
-    .lead { max-width:70ch; margin-bottom:1rem; }
-    .actions { display:flex; flex-wrap:wrap; gap:0.75rem; }
-    .btn { text-decoration:none; border-radius:12px; padding:0.74rem 1rem; display:inline-flex; align-items:center; font-weight:700; border:1px solid rgba(16,33,58,0.2); color:var(--navy); background:#fff; }
-    .btn-primary { background:linear-gradient(135deg,#f2ad5a,#ef8f3d); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; }
-    .card { padding:1rem; display:grid; gap:0.58rem; }
-    .label { font-size:0.84rem; font-weight:700; color:#334155; text-transform:uppercase; letter-spacing:0.05em; }
-    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .card{align-content:start;gap:.8rem;padding:clamp(1rem,3vw,1.6rem);scroll-margin-top:1.2rem}
-    .wide{grid-column:1/-1}
-    .card h2{font-size:clamp(1.3rem,3vw,1.9rem)}
-    .card-lead{max-width:75ch}
-    .journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;list-style:none}
-    .journey li{border:1px solid #bccbd6;background:#eef4f7;border-radius:12px;padding:.8rem;color:#263951;font-size:.94rem}
-    .journey strong{display:block;margin-bottom:.28rem}
-    .evidence{border-inline-start:3px solid #355d71;padding-inline-start:.75rem}
-    .case-link{color:#204763;text-underline-offset:.2em;font-weight:700;width:fit-content}
-    :focus-visible{outline:3px solid #144c71;outline-offset:3px}
-    @media (max-width:740px){ .btn{ width:100%; justify-content:center; } .grid,.journey{grid-template-columns:1fr} }
   </style>
 </head>
 <body>
+  <header class="case-nav">
+    <div class="container case-nav-inner">
+      <a class="case-brand" href="../" aria-label="Yago Dev., página inicial">Yago Dev<span>.</span></a>
+      <nav class="case-nav-links" aria-label="Navegação do portfólio">
+        <a href="../#projetos">Projetos</a>
+        <a href="../#engenharia">Vitrine de cases</a>
+      </nav>
+    </div>
+  </header>
   <main class="container">
     <section class="hero">
       <span class="chip">Yago Dev · Estudos de caso</span>
       <h1>Do problema à solução: o que já foi testado</h1>
       <p class="lead">Aplicativos e sistemas para operações reais. Cada case distingue o que já foi validado do que ainda está em homologação.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="https://wa.me/5516991145034?text=Ol%C3%A1%2C%20quero%20avaliar%20um%20dos%20seus%20casos%20e%20entender%20o%20encaixe%20no%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer">Solicitar diagnostico</a>
-        <a class="btn" href="./one-page.html">Abrir one-page</a>
+        <a class="btn btn-primary" href="https://wa.me/5516991145034?text=Ol%C3%A1%2C%20quero%20avaliar%20um%20dos%20seus%20casos%20e%20entender%20o%20encaixe%20no%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer">Solicitar diagnóstico</a>
+        <a class="btn" href="./one-page.html">Abrir resumo comercial</a>
         <a class="btn" href="../#engenharia">Voltar ao portfólio</a>
       </div>
     </section>
@@ -107,7 +122,7 @@
         <h2>Barbearia do Arthur</h2>
         <p>Projeto web e mobile para organizar serviços, profissionais e horários. O fluxo foi desenhado para o cliente consultar a disponibilidade e solicitar um horário, e para a equipe acompanhar os atendimentos no painel.</p>
         <p class="evidence"><strong>Evidência:</strong> o backend e o app Flutter passaram por testes automatizados com dados fictícios. O APK de produção ainda não foi homologado.</p>
-        <a class="case-link" href="https://github.com/japaprp/salao-do-arthur/pull/4">Ver a revisão técnica da Barbearia do Arthur</a>
+        <a class="case-link" href="https://github.com/japaprp/salao-do-arthur/pull/4">Ver a revisão técnica da Barbearia no GitHub</a>
       </article>
 
     </section>
