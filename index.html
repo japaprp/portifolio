@@ -94,6 +94,13 @@
 /* Contrast on supporting text, without changing its position or weight. */
 .hero-foot,.project-topline,.service-number,.footer-inner,
 #projetos .section-kicker,#solucoes .section-kicker,#sobre .section-kicker{color:#535d67}
+
+.laptop-display[hidden],.laptop-live[hidden],.live-actions[hidden],.screen-controls[hidden]{display:none}
+.laptop-live{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:325px;border:0;border-radius:3px;background:white}
+.live-actions{display:flex;justify-content:center;margin-top:12px}
+.live-actions .screen-zoom{position:static;display:inline-flex;align-items:center;text-decoration:none}
+.experience[data-project="estancia"] .experience-note{color:#535d67}
+@media(max-width:760px){.laptop-live{aspect-ratio:auto;height:clamp(290px,54vh,430px);min-height:0}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Yago Fellipe Amorim","jobTitle":"Desenvolvedor de Sistemas","url":"https://japaprp.github.io/portifolio/","sameAs":["https://github.com/japaprp","https://www.linkedin.com/in/yago-fellipe-amorim-85aa651a9"]}</script>
 </head>
@@ -231,7 +238,7 @@
 <section class="section projects" id="projetos"><div class="container"><div class="section-heading"><div><span class="section-kicker">Seleção de projetos</span><h2>Software com contexto.<br>Experiências com intenção.</h2></div><p>Abra um projeto para explorar suas interfaces e demonstrações. Cada apresentação parte do produto — não de mockups genéricos.</p></div>
 <div class="project-grid">
 <button class="project-card" type="button" data-open-project="perifa" aria-label="Explorar Perifa Pro com apresentação cinematográfica"><div class="project-image"><img src="./assets/projetos/perifa-pro/perifa-pro-home.jpg" alt="Tela real inicial da plataforma Perifa Pro" loading="lazy"><span class="play"><span class="play-mark">▶</span> Abrir experiência</span></div><div class="project-info"><div class="project-topline"><span>01 · Plataforma esportiva</span><span>Web + mobile</span></div><h3>Perifa Pro</h3><p>Um ecossistema para campeonatos, equipes, partidas e comunidade esportiva.</p><div class="project-bottom"><span>Experiência cinematográfica · interface real</span><span class="arrow" aria-hidden="true">↗</span></div></div></button>
-<a class="project-card" href="https://japaprp.github.io/estacia-renascer-belvedere/" target="_blank" rel="noopener noreferrer" aria-label="Abrir site oficial da Estância Renascer Belvedere (nova aba)"><div class="project-image"><img src="./assets/projetos/estancia.jpg" alt="Imagem do projeto Estância Renascer Belvedere" loading="lazy"><span class="play"><span class="play-mark">↗</span> Abrir site oficial</span></div><div class="project-info"><div class="project-topline"><span>02 · Espaço para eventos</span><span>Site institucional</span></div><h3>Estância Renascer Belvedere</h3><p>Uma presença digital comercial para apresentar o espaço e facilitar o contato de interessados.</p><div class="project-bottom"><span>Site oficial · abre em nova aba</span><span class="arrow" aria-hidden="true">↗</span></div></div></a>
+<a class="project-card" href="https://japaprp.github.io/estacia-renascer-belvedere/" data-open-project="estancia" target="_blank" rel="noopener noreferrer" aria-label="Ver o site da Estância Renascer Belvedere no notebook"><div class="project-image"><img src="./assets/projetos/estancia.jpg" alt="Imagem do projeto Estância Renascer Belvedere" loading="lazy"><span class="play"><span class="play-mark">▶</span> Ver no notebook</span></div><div class="project-info"><div class="project-topline"><span>02 · Espaço para eventos</span><span>Site institucional</span></div><h3>Estância Renascer Belvedere</h3><p>Uma presença digital comercial para apresentar o espaço e facilitar o contato de interessados.</p><div class="project-bottom"><span>Site oficial · prévia no notebook</span><span class="arrow" aria-hidden="true">↗</span></div></div></a>
 <button class="project-card" type="button" data-open-project="varejao" aria-label="Explorar projeto Varejão do Povo"><div class="project-image"><img src="./assets/projetos/hort-fruit-home.png" srcset="./assets/projetos/responsivo/horti-capa-480.webp 480w, ./assets/projetos/responsivo/horti-capa-960.webp 960w" sizes="(max-width: 760px) calc(100vw - 30px), (max-width: 1100px) 48vw, 390px" alt="Tela real do projeto de varejo Horti Fruit e Varejão do Povo" loading="lazy"><span class="play"><span class="play-mark">↗</span> Explorar projeto</span></div><div class="project-info"><div class="project-topline"><span>03 · Varejo e comércio</span><span>E-commerce</span></div><h3>Horti Fruit / Varejão do Povo</h3><p>Experiência comercial para catálogo, ofertas e jornada de compra no varejo.</p><div class="project-bottom"><span>Interface real · produto em evolução</span><span class="arrow" aria-hidden="true">↗</span></div></div></button>
 <button class="project-card" type="button" data-open-project="rh" aria-label="Explorar Portal RH"><div class="project-image"><img src="./assets/projetos/rh-capa-demo.webp" alt="Demonstração do Portal RH: indicadores e pendências fictícias" loading="lazy"><span class="play"><span class="play-mark">↗</span> Explorar projeto</span></div><div class="project-info"><div class="project-topline"><span>04 · Operação corporativa</span><span>Sistema interno</span></div><h3>Portal RH</h3><p>Um sistema de apoio a rotinas de pessoas, informação e organização operacional.</p><div class="project-bottom"><span>Interface real · case de produto</span><span class="arrow" aria-hidden="true">↗</span></div></div></button>
 <button class="project-card" type="button" data-open-project="lanchonete"><div class="project-image"><img src="./assets/projetos/hamburgueria-cardapio-demo.webp" alt="Cardápio demonstrativo da lanchonete com três fotos de hambúrgueres" loading="lazy"><span class="play"><span class="play-mark">↗</span> Explorar projeto</span></div><div class="project-info"><div class="project-topline"><span>05 · Alimentação</span><span>Gestão e PDV</span></div><h3>Lanchonete</h3><p>Cardápio digital e gestão de pedidos, caixa e atendimento.</p><div class="project-bottom"><span>Interface real · case de produto</span><span class="arrow" aria-hidden="true">↗</span></div></div></button>
@@ -287,7 +294,7 @@
 <div class="experience-head"><div class="experience-brand">Yago Dev<span>.</span></div><div class="experience-project-name" id="experience-name">Perifa Pro · Experiência do projeto</div><button class="close-experience" id="close-experience" type="button" aria-label="Fechar apresentação">×</button></div>
 <div class="experience-stage">
 
-<div class="laptop-scene" id="laptop-scene"><div class="case-intro"><span class="section-kicker" id="case-kicker">Plataforma esportiva · Produto digital</span><h2 id="case-title">Perifa Pro</h2><p id="case-description">Uma visão mais próxima do produto, com capturas reais da interface.</p><div class="project-detail-tags" id="case-tags"><span>Campeonatos</span><span>Equipes</span><span>Comunidade</span></div></div><div class="laptop"><div class="laptop-screen"><div class="laptop-bezel"><span class="laptop-camera"></span><img class="laptop-display" id="laptop-display" src="./assets/projetos/perifa-pro/perifa-pro-home.jpg" alt="Captura real da interface do projeto"><video class="screen-video" id="perifa-intro" playsinline preload="none" poster="./assets/projetos/perifa-pro/perifa-pro-home.jpg" aria-label="Vídeo de abertura do Perifa Pro"><source src="./assets/projetos/perifa-pro/perifa-pro-intro.mp4" type="video/mp4"></video></div></div><div class="laptop-base"></div><button class="screen-zoom" id="screen-zoom" type="button" aria-controls="laptop-display" aria-pressed="false" hidden>Ampliar tela</button></div><div class="screen-controls"><button type="button" id="screen-prev" aria-label="Tela anterior">← Anterior</button><span class="screen-counter" id="screen-counter" aria-live="polite" aria-atomic="true">01 / 08</span><button type="button" id="screen-next">Próxima →</button></div><p class="expand-help" id="expand-help" hidden>No celular, arraste a imagem para ver as laterais.</p><p class="experience-note" id="experience-note">Capturas reais do projeto · use os controles para explorar as telas</p></div>
+<div class="laptop-scene" id="laptop-scene"><div class="case-intro"><span class="section-kicker" id="case-kicker">Plataforma esportiva · Produto digital</span><h2 id="case-title">Perifa Pro</h2><p id="case-description">Uma visão mais próxima do produto, com capturas reais da interface.</p><div class="project-detail-tags" id="case-tags"><span>Campeonatos</span><span>Equipes</span><span>Comunidade</span></div></div><div class="laptop"><div class="laptop-screen"><div class="laptop-bezel"><span class="laptop-camera"></span><img class="laptop-display" id="laptop-display" src="./assets/projetos/perifa-pro/perifa-pro-home.jpg" alt="Captura real da interface do projeto"><iframe class="laptop-live" id="laptop-live" title="Site oficial da Estância Renascer Belvedere" sandbox="allow-scripts allow-same-origin allow-popups" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe><video class="screen-video" id="perifa-intro" playsinline preload="none" poster="./assets/projetos/perifa-pro/perifa-pro-home.jpg" aria-label="Vídeo de abertura do Perifa Pro"><source src="./assets/projetos/perifa-pro/perifa-pro-intro.mp4" type="video/mp4"></video></div></div><div class="laptop-base"></div><button class="screen-zoom" id="screen-zoom" type="button" aria-controls="laptop-display" aria-pressed="false" hidden>Ampliar tela</button><div class="live-actions" id="live-actions" hidden><a class="screen-zoom" id="live-expand" target="_blank" rel="noopener noreferrer" aria-label="Ampliar · abrir site oficial em nova aba">Ampliar · abrir site oficial ↗</a></div></div><div class="screen-controls"><button type="button" id="screen-prev" aria-label="Tela anterior">← Anterior</button><span class="screen-counter" id="screen-counter" aria-live="polite" aria-atomic="true">01 / 08</span><button type="button" id="screen-next">Próxima →</button></div><p class="expand-help" id="expand-help" hidden>No celular, arraste a imagem para ver as laterais.</p><p class="experience-note" id="experience-note">Capturas reais do projeto · use os controles para explorar as telas</p></div>
 </div></div>
 <script>
 (()=>{
@@ -302,6 +309,7 @@ perifa:{name:"Perifa Pro",kicker:"Plataforma esportiva · Produto digital",descr
 ["./assets/projetos/perifa-pro/perifa-pro-chat.jpg","Chat do Perifa Pro"],
 ["./assets/projetos/perifa-pro/perifa-pro-loja.jpg","Loja do Perifa Pro"]
 ],video:true},
+estancia:{name:"Estância Renascer Belvedere",kicker:"Espaço para eventos · Site institucional",description:"Explore o site publicado dentro do notebook. Use Ampliar para abrir a página oficial em outra aba.",tags:["Site institucional","Espaço para eventos","Site ao vivo"],url:"https://japaprp.github.io/estacia-renascer-belvedere/"},
 varejao:{name:"Horti Fruit / Varejão do Povo",kicker:"Varejo · Experiência comercial",description:"Uma experiência digital para o varejo, com foco na apresentação de produtos e em uma jornada de compra clara.",tags:["Varejo","Catálogo","Comércio digital"],screens:[["./assets/projetos/hort-fruit-home.png","Tela real do projeto Horti Fruit / Varejão do Povo"],["./assets/projetos/hort-fruit.webp","Outra captura do projeto de varejo"]]},
 rh:{name:"Portal RH",kicker:"Operação corporativa · Demonstração com dados fictícios",description:"Uma apresentação visual de admissões, documentos e solicitações, sem dados de colaboradores. Use os controles para examinar o painel e os módulos.",tags:["RH operacional","Admissões e documentos","Dados fictícios"],screens:[["./assets/projetos/rh-capa-demo.webp","Demonstração do Portal RH: indicadores e fila de pendências"],["./assets/projetos/rh-fila-demo.webp","Detalhe da fila de pendências com tarefas fictícias"],["./assets/projetos/rh-modulos-demo.webp","Módulos ilustrativos de gestão, documentos e permissões"]]},
 lanchonete:{name:"Lanchonete",kicker:"Alimentação · Gestão e PDV",description:"Sistema para acompanhar pedidos e caixa, com cardápio digital para os clientes e painel para a equipe.",tags:["Cardápio digital","Pedidos","Ponto de venda"],screens:[["./assets/projetos/hamburgueria-cardapio-demo.webp","Cardápio digital com três hambúrgueres fotografados","Demonstração do cardápio · Produtos e preços ilustrativos"],["./assets/projetos/hamburgueria-dashboard-operacional.png","Painel operacional da Lanchonete"]]}
@@ -317,6 +325,22 @@ const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const zoomButton=document.getElementById('screen-zoom');
 const expandHelp=document.getElementById('expand-help');
 const screenViewport=display.parentElement;
+const live=document.getElementById('laptop-live'), liveActions=document.getElementById('live-actions'), liveExpand=document.getElementById('live-expand');
+function setLive(url) {
+  const enabled=Boolean(url);
+  display.hidden=enabled;
+  controls.hidden=enabled;
+  live.hidden=!enabled;
+  liveActions.hidden=!enabled;
+  if (enabled) {
+    live.src=url;
+    liveExpand.href=url;
+    note.textContent='Site oficial ao vivo · use Ampliar para abrir em uma nova aba.';
+  } else {
+    live.removeAttribute('src');
+    liveExpand.removeAttribute('href');
+  }
+}
 let active=null,index=0,lastTrigger=null,introTimer;
 function renderScreen() {
   const [image, alt, screenNote]=active.screens[index];
@@ -352,7 +376,7 @@ function showLaptop() {
   video.pause();
   video.style.display='none';
   controls.inert=false;
-  zoomButton.hidden=false;
+  zoomButton.hidden=Boolean(active.url);
   modal.classList.add('is-laptop');
 }
 function openProject(key, trigger) {
@@ -376,7 +400,8 @@ function openProject(key, trigger) {
     element.textContent=tag;
     return element;
   }));
-  renderScreen();
+  setLive(active.url);
+  if (!active.url) renderScreen();
   if (active.video && !reducedMotion.matches && !video.error) {
     controls.inert=true;
     video.currentTime=0;
@@ -397,6 +422,7 @@ function closeProject() {
   setExpanded(false);
   zoomButton.hidden=true;
   clearTimeout(introTimer);
+  setLive(null);
   active=null;
   video.pause();
   video.style.display='none';
@@ -407,13 +433,19 @@ function closeProject() {
   document.body.classList.remove('locked');
 }
 function changeScreen(step) {
-  if (!active || controls.inert || active.screens.length<2) return;
+  if (!active || active.url || controls.inert || active.screens.length<2) return;
   index=(index+step+active.screens.length)%active.screens.length;
   screenViewport.scrollLeft=0;
   renderScreen();
 }
-document.querySelectorAll('[data-open-project]').forEach(button=>{
-  button.addEventListener('click',()=>openProject(button.dataset.openProject,button));
+document.querySelectorAll('[data-open-project]').forEach(trigger=>{
+  trigger.addEventListener('click',event=>{
+    if (trigger.tagName==='A') {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+    }
+    openProject(trigger.dataset.openProject,trigger);
+  });
 });
 closeButton.addEventListener('click',closeProject);
 video.addEventListener('ended',showLaptop);
@@ -426,11 +458,11 @@ modal.addEventListener('keydown',event=>{
   if (event.key==='Escape') {
     if (modal.classList.contains('is-expanded')) toggleExpanded();
     else closeProject();
-  } else if ((event.key==='ArrowRight' || event.key==='ArrowLeft') && !modal.classList.contains('is-expanded')) {
+  } else if (!active?.url && (event.key==='ArrowRight' || event.key==='ArrowLeft') && !modal.classList.contains('is-expanded')) {
     event.preventDefault();
     changeScreen(event.key==='ArrowRight' ? 1 : -1);
   } else if (event.key==='Tab') {
-    const focusable=(controls.inert ? [closeButton] : [closeButton,screenViewport,zoomButton,previousButton,nextButton]).filter(el=>!el.hidden&&!el.disabled&&el.tabIndex>=0);
+    const focusable=(active?.url ? [closeButton,live,liveExpand] : controls.inert ? [closeButton] : [closeButton,screenViewport,zoomButton,previousButton,nextButton]).filter(el=>!el.hidden&&!el.disabled&&el.tabIndex>=0);
     const first=focusable[0], last=focusable[focusable.length-1];
     if ((event.shiftKey && document.activeElement===first) || (!event.shiftKey && document.activeElement===last)) {
       event.preventDefault();
