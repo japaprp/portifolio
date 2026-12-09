@@ -7,52 +7,87 @@
   <meta name="theme-color" content="#10213A">
   <link rel="icon" type="image/svg+xml" href="../assets/branding/favicon.svg">
   <title>FAQ Comercial | Yago Fellipe Amorim</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/portfolio-editorial.css">
   <style>
-    :root { --ink:#0f172a; --muted:#334155; --line:#cbd5e1; --navy:#10213a; --sun:#c96a1b; --radius:22px; --shadow:0 18px 45px rgba(15,23,42,0.12); }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:"IBM Plex Sans",sans-serif; color:var(--ink); background: radial-gradient(circle at 14% 12%, rgba(201,106,27,0.16), transparent 42%), radial-gradient(circle at 88% 18%, rgba(15,118,110,0.14), transparent 40%), linear-gradient(180deg,#fbf8f2 0%,#f7f4ee 100%); line-height:1.6; }
-    .container { width:min(1040px, calc(100% - 2rem)); margin:0 auto; padding:2rem 0 3rem; }
-    .hero,.item { background:rgba(255,255,255,0.86); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
-    .hero { padding:1.3rem; margin-bottom:1rem; }
-    .item { padding:1rem; margin-bottom:0.9rem; }
-    .chip { display:inline-block; margin-bottom:0.65rem; padding:0.3rem 0.72rem; border-radius:999px; border:1px solid rgba(16,33,58,0.18); font-family:"Bricolage Grotesque",sans-serif; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.05em; color:#334155; background:#f9fbfd; }
-    h1,h2 { font-family:"Bricolage Grotesque",sans-serif; letter-spacing:-0.02em; color:#1f2e46; }
-    h1 { font-size:clamp(1.95rem,5vw,3rem); margin-bottom:0.6rem; }
-    h2 { font-size:1.08rem; margin-bottom:0.4rem; }
-    p, li { color:var(--muted); }
-    .lead { max-width:70ch; margin-bottom:1rem; }
-    .actions { display:flex; flex-wrap:wrap; gap:0.75rem; }
-    .btn { text-decoration:none; border-radius:12px; padding:0.74rem 1rem; display:inline-flex; align-items:center; font-weight:700; border:1px solid rgba(16,33,58,0.2); color:var(--navy); background:#fff; }
-    .btn-primary { background:linear-gradient(135deg,#f2ad5a,#ef8f3d); }
-    ul { list-style:none; display:grid; gap:0.42rem; margin-top:0.5rem; }
-    li::before { content:"•"; color:var(--sun); margin-right:0.45rem; }
-    @media (max-width:740px){ .btn{ width:100%; justify-content:center; } }
+    body { margin:0; color:var(--pf-ink); background:var(--pf-paper); font:400 1rem/1.62 var(--pf-body); }
+    .commercial-page,.commercial-page * { box-sizing:border-box; }
+    .commercial-page h1,.commercial-page h2,.commercial-page h3 { font-family:var(--pf-heading); }
+    .commercial-page { width:min(1160px,calc(100% - 44px)); margin-inline:auto; }
+    .commercial-page .hero { padding:clamp(2rem,6vw,4.4rem) 0 clamp(1.9rem,4vw,3.2rem); }
+    .commercial-page .hero-grid,
+    .commercial-page.split-hero .hero { display:grid; grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr); gap:clamp(1rem,3.2vw,2.2rem); align-items:start; }
+    .commercial-page .hero h1 { margin:.45rem 0 .8rem; max-width:18ch; font-size:clamp(2rem,5.1vw,4rem); line-height:1.07; letter-spacing:-.055em; }
+    .commercial-page h2 { margin:.2rem 0 .55rem; font-size:clamp(1.27rem,2.8vw,2rem); line-height:1.2; letter-spacing:-.034em; }
+    .commercial-page h3 { margin:0 0 .45rem; font-size:1.13rem; line-height:1.32; }
+    .commercial-page p { margin:0; overflow-wrap:break-word; }
+    .commercial-page .lead,.commercial-page .sublead { max-width:66ch; margin:.5rem 0 0; }
+    .commercial-page .sublead,.commercial-page .micro { color:#535d67; }
+    .commercial-page .micro { margin-top:.5rem; font-size:.94rem; }
+    .commercial-page .chip { display:inline-flex; align-items:center; gap:.55rem; margin-bottom:.3rem; color:#535d67; font-size:.76rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; }
+    .commercial-page .chip::before { content:""; width:22px; height:1px; background:#88919a; }
+    .commercial-page .actions,.commercial-page .cta { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; margin-top:1.15rem; }
+    .commercial-page .btn { display:inline-flex; justify-content:center; align-items:center; max-width:100%; min-height:44px; padding:.55rem .95rem; border-radius:999px; border:1px solid #e0e4e8; color:#16191e; background:#fff; text-decoration:none; text-align:center; font-weight:700; font-size:.92rem; overflow-wrap:anywhere; }
+    .commercial-page .btn:hover { background:#f6f7f8; }
+    .commercial-page .btn.primary,.commercial-page .btn.btn-primary { background:#20252b; border-color:#20252b; color:#fff; }
+    .commercial-page .btn.primary:hover,.commercial-page .btn.btn-primary:hover { background:#34414e; }
+    .commercial-page .hero-side { display:grid; align-content:start; gap:.8rem; }
+    .commercial-page .grid,.commercial-page .steps,.commercial-page .flow { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.75rem,2vw,1.15rem); }
+    .commercial-page.overview .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .commercial-page .card,.commercial-page .step,.commercial-page .argument,.commercial-page .signal,.commercial-page .note,.commercial-page .closing,.commercial-page .item { min-width:0; padding:clamp(.95rem,2.5vw,1.45rem); border:1px solid #e7e9ec; border-radius:clamp(15px,2vw,22px); background:#fff; }
+    .commercial-page .signal,.commercial-page .step,.commercial-page .argument,.commercial-page .note,.commercial-page .closing { background:#f6f7f8; }
+    .commercial-page .card { display:flex; flex-direction:column; align-items:flex-start; }
+    .commercial-page .card .btn { margin-top:auto; }
+    .commercial-page ul { margin:.45rem 0 .85rem; padding-inline-start:1.12rem; }
+    .commercial-page li + li { margin-top:.28rem; }
+    .commercial-page .shell { padding:clamp(1.5rem,4vw,2.4rem) 0; border-top:1px solid #e7e9ec; }
+    .commercial-page .section-head { margin-bottom:1.1rem; max-width:68ch; }
+    .commercial-page .flow,.commercial-page .note,.commercial-page .closing { margin-top:1.15rem; }
+    .commercial-page .item { margin-bottom:.65rem; max-width:54rem; }
+    .commercial-page .item + .item { margin-top:.65rem; }
+    .commercial-page .closing { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:clamp(.7rem,3vw,1.6rem); align-items:center; }
+    .commercial-page .closing .actions { margin-top:0; }
+    .commercial-page .closing, .commercial-page .note { margin-bottom:clamp(2rem,5vw,3.6rem); }
+    @media (max-width:780px) {
+      .commercial-page .hero-grid,.commercial-page.split-hero .hero,.commercial-page .grid,.commercial-page.overview .grid,.commercial-page .steps,.commercial-page .flow,.commercial-page .closing { grid-template-columns:1fr; }
+      .commercial-page .hero h1 { max-width:none; }
+    }
+    @media (max-width:400px) {
+      .commercial-page { width:calc(100% - 32px); }
+      .commercial-page .actions .btn { justify-content:flex-start; }
+    }
   </style>
 </head>
 <body>
-  <main class="container">
+  <header class="portfolio-shell">
+    <div class="portfolio-shell-inner">
+      <a class="portfolio-brand" href="../index.html" aria-label="Yago Dev., página inicial">Yago Dev<span aria-hidden="true">.</span></a>
+      <nav class="portfolio-nav" aria-label="Navegação do portfólio">
+        <a href="../index.html#projetos">Projetos</a>
+        <a href="./estudos-caso.html">Estudos de caso</a>
+      </nav>
+    </div>
+  </header>
+  <main class="portfolio-main commercial-page">
     <section class="hero">
       <span class="chip">FAQ comercial</span>
       <h1>Respostas claras para objeções reais de venda</h1>
-      <p class="lead">Esta página existe para tirar dúvida de cliente antes que a dúvida vire travamento comercial. O objetivo é responder de forma firme, simples e profissional, incluindo como funcionam condições promocionais e cupons comerciais.</p>
+      <p class="lead">Tire dúvidas sobre integração, implantação, suporte e condições comerciais antes de decidir.</p>
       <div class="actions">
         <a class="btn btn-primary" href="https://wa.me/5516991145034?text=Ol%C3%A1%2C%20quero%20tirar%20algumas%20d%C3%BAvidas%20sobre%20o%20projeto." target="_blank" rel="noopener noreferrer">Falar sobre meu cenário</a>
         <a class="btn" href="./visao-geral.html">Voltar para visão comercial</a>
       </div>
     </section>
 
-    <section class="item"><h2>Eu preciso trocar meu sistema atual?</h2><p>Não necessariamente. Quando fizer sentido, o cliente pode manter o sistema atual e integrar o <strong>Amorim PDV Mobile</strong> por <strong>contrato</strong> ou <strong>adapter</strong>.</p></section>
+    <section class="item"><h2>Eu preciso trocar meu sistema atual?</h2><p>Não necessariamente. O <strong>Amorim PDV Mobile</strong> é independente do Horti Fruit. Se fizer sentido integrar o sistema atual, avaliamos um <strong>contrato</strong> de integração ou <strong>adaptador</strong> e homologamos o fluxo antes do uso real.</p></section>
     <section class="item"><h2>É plug-and-play?</h2><p>Não. Existe base pronta, mas toda implantação real passa por configuração e homologação curta. Isso reduz dor de cabeça depois.</p></section>
-    <section class="item"><h2>Serve para pequeno e grande negócio?</h2><p>Sim. O caminho é liberar os módulos certos, perfis certos e o fluxo certo para o porte da operação.</p></section>
+    <section class="item"><h2>Serve para pequeno e grande negócio?</h2><p>Depende do fluxo, do volume e dos requisitos do negócio. Os módulos e perfis são definidos no diagnóstico.</p></section>
     <section class="item"><h2>Como funciona a implantação?</h2><p>Diagnóstico, enquadramento, configuração, integração quando houver, homologação, go-live e estabilização inicial.</p></section>
     <section class="item"><h2>Vocês trabalham com cupom ou condição promocional?</h2><p>Sim. Quando fizer sentido comercialmente, a condição entra como <strong>cupom comercial/licença promocional</strong>, podendo liberar desconto, valor promocional ou dias livres. Isso fica registrado no administrativo e na proposta, nunca no fluxo operacional de caixa ou comanda.</p></section>
     <section class="item"><h2>O que entra no suporte inicial?</h2><p>Ajuste fino de implantação, validação do fluxo principal, correção pequena de configuração e estabilização curta.</p></section>
     <section class="item"><h2>O que não entra por padrão?</h2><p>Novo módulo, nova integração fora do escopo, reestruturação grande de regra de negócio ou ampliação de projeto sem reavaliação.</p></section>
-    <section class="item"><h2>É seguro?</h2><p>Hoje a base já está forte para venda e implantação guiada, mas uso real sempre depende de credenciais corretas, homologação e configuração certa por cliente.</p></section>
+    <section class="item"><h2>É seguro?</h2><p>O uso real depende de credenciais e permissões corretas, separação dos dados e homologação por cliente. Use apenas dados de teste nas demonstrações.</p></section>
     <section class="item"><h2>Como evita bagunça entre clientes?</h2><p>Produto-base separado, demo separada, cliente separado, integração padronizada e homologação antes do uso real.</p></section>
   </main>
+  <footer class="portfolio-footer"><div class="portfolio-footer-inner">Yago Dev. — Ideias que ganham forma.</div></footer>
 </body>
 </html>

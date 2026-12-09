@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PDF | Ecossistema Comercial</title>
   <link rel="stylesheet" href="./styles.css">
+  <style>
+    .print-scope-card {
+      box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;
+      width: 100%; aspect-ratio: 794 / 1600; padding: clamp(12px, 4vw, 30px); overflow-wrap: anywhere;
+      border: 1px solid var(--line); border-radius: 18px; background: #f7f8fa;
+    }
+    .print-scope-card strong { font-size: 1.1rem; }
+  </style>
 </head>
 <body>
   <main class="page">
@@ -14,7 +22,7 @@
         <div>
           <h1>PRODUTO, WEB E MOBILE NO MESMO ECOSSISTEMA</h1>
           <p class="lede">Você não está vendendo páginas soltas. Está vendendo operação com critério, implantação guiada e mobilidade reconhecível.</p>
-          <p class="copy">Lanchonete e hortfruit seguem como webs próprios. O Amorim PDV Mobile entra como módulo central de leitura, atendimento, caixa, cozinha e governança de cliente.</p>
+          <p class="copy">Lanchonete Web e Hortfruit Web operam de forma independente. O Amorim PDV Mobile é uma frente separada, com versão de laboratório sem emissão fiscal.</p>
         </div>
         <div class="stack">
           <div class="signal deep">
@@ -27,7 +35,7 @@
           </div>
           <div class="panel sky">
             <strong>O que fica fixo</strong>
-            <div class="copy">Produto central, contrato de integração, processo de homologação e critério comercial.</div>
+            <div class="copy">Identidade de cada produto, contrato de integração quando necessário e processo de homologação.</div>
           </div>
         </div>
       </div>
@@ -38,7 +46,7 @@
           <ul>
             <li>Lanchonete Web para mesa, viagem, balcão, caixa e cozinha</li>
             <li>Hortfruit Web para leitura, catálogo, carrinho e checkout</li>
-            <li>Amorim PDV Mobile como módulo central e adaptável</li>
+            <li>Amorim PDV Mobile separado, sem dependência com os produtos web</li>
           </ul>
         </div>
         <div class="panel mint">
@@ -54,9 +62,9 @@
       <section class="section two-col">
         <div class="panel sky">
           <h3>Visão geral do ecossistema</h3>
-          <div class="copy">A leitura principal mostra a tese comercial inteira: produto, implantação guiada e mobilidade integrada no mesmo sistema.</div>
+          <div class="copy">A leitura principal mostra produtos independentes, implantação guiada e integração apenas quando contratada e homologada.</div>
           <div class="single-image">
-            <img src="./assets/one-page/01-hero-ecossistema.jpeg" alt="Hero do ecossistema comercial">
+            <div class="print-scope-card"><strong>Produtos independentes</strong><div class="copy">Lanchonete Web e Hortfruit Web funcionam sem o Amorim PDV Mobile. A adoção de cada produto é avaliada separadamente.</div></div>
           </div>
         </div>
         <div class="panel mint">
@@ -67,7 +75,7 @@
               <img src="./assets/one-page/02-pacotes-principais.jpeg" alt="Pacotes principais">
             </div>
             <div class="single-image">
-              <img src="./assets/one-page/03-metodo-de-entrega.jpeg" alt="Método de entrega">
+              <div class="print-scope-card"><strong>Integração sob demanda</strong><div class="copy">Quando necessária, a integração é contratada e homologada. A versão de laboratório do PDV não emite documento fiscal.</div></div>
             </div>
           </div>
         </div>

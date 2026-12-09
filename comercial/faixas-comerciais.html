@@ -4,49 +4,141 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Faixas comerciais por nicho para diagnostico inicial de implantacao, homologacao e modulo mobile.">
-  <meta name="theme-color" content="#10213A">
+  <meta name="theme-color" content="#f6f7f8">
   <link rel="icon" type="image/svg+xml" href="../assets/branding/favicon.svg">
   <title>Faixas Comerciais | Yago Fellipe Amorim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/portfolio-editorial.css">
   <style>
-    :root {
-      --ink:#0f172a; --muted:#334155; --line:#cbd5e1; --navy:#10213a; --sun:#c96a1b; --teal:#0f766e; --radius:22px; --shadow:0 18px 45px rgba(15,23,42,0.12);
+    body.commercial-page {
+      margin: 0;
+      color: #16191e;
+      background: #f6f7f8;
+      font-family: "DM Sans", system-ui, sans-serif;
+      line-height: 1.6;
     }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body {
-      font-family:"IBM Plex Sans",sans-serif; color:var(--ink);
-      background:
-        radial-gradient(circle at 14% 12%, rgba(201,106,27,0.16), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(15,118,110,0.15), transparent 40%),
-        linear-gradient(180deg,#fbf8f2 0%,#f7f4ee 100%);
-      line-height:1.55;
+    .commercial-content {
+      width: min(70rem, calc(100% - clamp(1.75rem, 4vw, 4rem)));
+      min-width: 0;
+      margin-inline: auto;
+      padding-block: clamp(1.25rem, 4.8vw, 4.5rem);
+      display: grid;
+      gap: 1.25rem;
     }
-    .container { width:min(1080px, calc(100% - 2rem)); margin:0 auto; padding:2rem 0 3rem; }
-    .hero,.card,.note { background:rgba(255,255,255,0.86); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
-    .hero,.note { padding:1.3rem; }
-    .hero { margin-bottom:1rem; }
-    .chip { display:inline-block; margin-bottom:0.65rem; padding:0.3rem 0.72rem; border-radius:999px; border:1px solid rgba(16,33,58,0.18); font-family:"Bricolage Grotesque",sans-serif; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.05em; color:#334155; background:#f9fbfd; }
-    h1,h2 { font-family:"Bricolage Grotesque",sans-serif; letter-spacing:-0.02em; color:#1f2e46; }
-    h1 { font-size:clamp(1.95rem,5vw,3rem); margin-bottom:0.6rem; }
-    h2 { font-size:1.12rem; }
-    p { color:var(--muted); }
-    .lead { max-width:70ch; margin-bottom:1rem; }
-    .actions { display:flex; flex-wrap:wrap; gap:0.75rem; }
-    .btn { text-decoration:none; border-radius:12px; padding:0.74rem 1rem; display:inline-flex; align-items:center; font-weight:700; border:1px solid rgba(16,33,58,0.2); color:var(--navy); background:#fff; }
-    .btn-primary { background:linear-gradient(135deg,#f2ad5a,#ef8f3d); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; margin-bottom:1rem; }
-    .card { padding:1rem; display:grid; gap:0.55rem; }
-    ul { list-style:none; display:grid; gap:0.42rem; color:#334155; }
-    li::before { content:"•"; color:var(--sun); margin-right:0.45rem; }
-    .price { font-family:"Bricolage Grotesque",sans-serif; font-size:1.6rem; color:var(--navy); }
-    .tag { display:inline-flex; align-items:center; width:max-content; border-radius:999px; padding:0.24rem 0.65rem; background:#eef4fb; color:#334155; font-size:0.82rem; }
-    @media (max-width:740px){ .btn{ width:100%; justify-content:center; } }
+    .commercial-content, .commercial-content * { box-sizing: border-box; }
+    .commercial-content .hero,
+    .commercial-content .card,
+    .commercial-content .step,
+    .commercial-content .note {
+      min-width: 0;
+      padding: clamp(1rem, 2.9vw, 1.75rem);
+      border: 1px solid #e7e9ec;
+      border-radius: 1.1rem;
+      background: #fff;
+      overflow-wrap: anywhere;
+    }
+    .commercial-content .hero { padding: clamp(1.15rem, 5vw, 3.75rem); }
+    .commercial-content .card,
+    .commercial-content .step,
+    .commercial-content .note {
+      display: grid;
+      align-content: start;
+      gap: .55rem;
+    }
+    .commercial-content h1, .commercial-content h2, .commercial-content .price {
+      margin: 0;
+      color: #16191e;
+      font-family: Manrope, "DM Sans", system-ui, sans-serif;
+      letter-spacing: -.03em;
+    }
+    .commercial-content h1 {
+      max-width: 23ch;
+      margin-block: .65rem .85rem;
+      font-size: clamp(1.85rem, 4.9vw, 3.55rem);
+      line-height: 1.12;
+    }
+    .commercial-content h2 { font-size: 1.125rem; line-height: 1.35; }
+    .commercial-content p, .commercial-content ul { margin: 0; color: #535d67; }
+    .commercial-content .lead { max-width: 66ch; margin-bottom: 1.25rem; }
+    .commercial-content ul {
+      display: grid;
+      min-width: 0;
+      gap: .42rem;
+      padding-inline-start: 1.2rem;
+      list-style: disc outside;
+    }
+    .commercial-content .chip {
+      color: #535d67;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .commercial-content .tag {
+      max-width: 100%;
+      justify-self: start;
+      padding: .15rem .55rem;
+      border: 1px solid #e7e9ec;
+      border-radius: .4rem;
+      color: #535d67;
+      font-size: .78rem;
+      font-weight: 650;
+    }
+    .commercial-content .price { font-size: 1.33rem; font-weight: 750; }
+    .commercial-content .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem;
+    }
+    .commercial-content .btn {
+      min-height: 44px;
+      max-width: 100%;
+      padding: .68rem 1rem;
+      border: 1px solid #e7e9ec;
+      border-radius: .65rem;
+      color: #16191e;
+      background: #fff;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .commercial-content .btn:hover { border-color: #535d67; }
+    .commercial-content .btn-primary { border-color: #16191e; background: #16191e; color: #fff; }
+    .commercial-content .btn-primary:hover { border-color: #30363e; background: #30363e; color: #fff; }
+    .commercial-content .btn:focus-visible { outline: 2px solid #16191e; outline-offset: 3px; }
+    .commercial-content .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .commercial-content .proposal-reference {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: .875em;
+      overflow-wrap: anywhere;
+    }
+    @media (min-width: 42rem) {
+      .commercial-content .grid:not(.steps) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 62rem) {
+      .commercial-content .grid:not(.steps) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 33rem) {
+      .commercial-content .actions .btn { flex: 1 1 100%; }
+    }
   </style>
 </head>
-<body>
-  <main class="container">
+<body class="commercial-page">
+  <header class="portfolio-shell">
+    <div class="portfolio-shell-inner">
+      <a class="portfolio-brand" href="../index.html" aria-label="Yago Dev, página inicial">Yago Dev<span>.</span></a>
+      <nav class="portfolio-nav" aria-label="Navegação principal">
+        <a href="../index.html">← Home</a>
+        <a href="../index.html#projetos">Projetos</a>
+        <a href="./estudos-caso.html">Estudos</a>
+      </nav>
+    </div>
+  </header>
+  <main class="portfolio-main commercial-content" id="conteudo">
     <section class="hero">
       <span class="chip">Faixas comerciais base</span>
       <h1>Diagnostico rapido por nicho, sem fechar escopo no escuro</h1>
@@ -101,5 +193,11 @@
       </ul>
     </section>
   </main>
+  <footer class="portfolio-footer">
+    <div class="portfolio-footer-inner">
+      <span>Yago Fellipe Amorim</span>
+      <a href="../index.html">Voltar ao portfólio</a>
+    </div>
+  </footer>
 </body>
 </html>

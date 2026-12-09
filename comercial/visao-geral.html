@@ -7,139 +7,77 @@
   <meta name="theme-color" content="#0f2531">
   <link rel="icon" type="image/svg+xml" href="../assets/branding/favicon.svg">
   <title>Visao Comercial | Ecossistema Amorim</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/portfolio-editorial.css">
   <style>
-    :root {
-      --bg: #efe7d9;
-      --paper: rgba(255,250,241,0.86);
-      --ink: #11202b;
-      --muted: #455462;
-      --line: rgba(17,32,43,0.12);
-      --deep: #0f2531;
-      --deep-2: #173c43;
-      --gold: #d38a31;
-      --sky: #dfeaf7;
-      --mint: #d7ece6;
-      --radius-xl: 30px;
-      --radius-lg: 22px;
-      --shadow: 0 28px 70px rgba(17,32,43,0.15);
-      --display: "Chakra Petch", sans-serif;
-      --body: "Manrope", sans-serif;
+    body { margin:0; color:var(--pf-ink); background:var(--pf-paper); font:400 1rem/1.62 var(--pf-body); }
+    .commercial-page,.commercial-page * { box-sizing:border-box; }
+    .commercial-page h1,.commercial-page h2,.commercial-page h3 { font-family:var(--pf-heading); }
+    .commercial-page { width:min(1160px,calc(100% - 44px)); margin-inline:auto; }
+    .commercial-page .hero { padding:clamp(2rem,6vw,4.4rem) 0 clamp(1.9rem,4vw,3.2rem); }
+    .commercial-page .hero-grid,
+    .commercial-page.split-hero .hero { display:grid; grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr); gap:clamp(1rem,3.2vw,2.2rem); align-items:start; }
+    .commercial-page .hero h1 { margin:.45rem 0 .8rem; max-width:18ch; font-size:clamp(2rem,5.1vw,4rem); line-height:1.07; letter-spacing:-.055em; }
+    .commercial-page h2 { margin:.2rem 0 .55rem; font-size:clamp(1.27rem,2.8vw,2rem); line-height:1.2; letter-spacing:-.034em; }
+    .commercial-page h3 { margin:0 0 .45rem; font-size:1.13rem; line-height:1.32; }
+    .commercial-page p { margin:0; overflow-wrap:break-word; }
+    .commercial-page .lead,.commercial-page .sublead { max-width:66ch; margin:.5rem 0 0; }
+    .commercial-page .sublead,.commercial-page .micro { color:#535d67; }
+    .commercial-page .micro { margin-top:.5rem; font-size:.94rem; }
+    .commercial-page .chip { display:inline-flex; align-items:center; gap:.55rem; margin-bottom:.3rem; color:#535d67; font-size:.76rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; }
+    .commercial-page .chip::before { content:""; width:22px; height:1px; background:#88919a; }
+    .commercial-page .actions,.commercial-page .cta { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; margin-top:1.15rem; }
+    .commercial-page .btn { display:inline-flex; justify-content:center; align-items:center; max-width:100%; min-height:44px; padding:.55rem .95rem; border-radius:999px; border:1px solid #e0e4e8; color:#16191e; background:#fff; text-decoration:none; text-align:center; font-weight:700; font-size:.92rem; overflow-wrap:anywhere; }
+    .commercial-page .btn:hover { background:#f6f7f8; }
+    .commercial-page .btn.primary,.commercial-page .btn.btn-primary { background:#20252b; border-color:#20252b; color:#fff; }
+    .commercial-page .btn.primary:hover,.commercial-page .btn.btn-primary:hover { background:#34414e; }
+    .commercial-page .hero-side { display:grid; align-content:start; gap:.8rem; }
+    .commercial-page .grid,.commercial-page .steps,.commercial-page .flow { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.75rem,2vw,1.15rem); }
+    .commercial-page.overview .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .commercial-page .card,.commercial-page .step,.commercial-page .argument,.commercial-page .signal,.commercial-page .note,.commercial-page .closing,.commercial-page .item { min-width:0; padding:clamp(.95rem,2.5vw,1.45rem); border:1px solid #e7e9ec; border-radius:clamp(15px,2vw,22px); background:#fff; }
+    .commercial-page .signal,.commercial-page .step,.commercial-page .argument,.commercial-page .note,.commercial-page .closing { background:#f6f7f8; }
+    .commercial-page .card { display:flex; flex-direction:column; align-items:flex-start; }
+    .commercial-page .card .btn { margin-top:auto; }
+    .commercial-page ul { margin:.45rem 0 .85rem; padding-inline-start:1.12rem; }
+    .commercial-page li + li { margin-top:.28rem; }
+    .commercial-page .shell { padding:clamp(1.5rem,4vw,2.4rem) 0; border-top:1px solid #e7e9ec; }
+    .commercial-page .section-head { margin-bottom:1.1rem; max-width:68ch; }
+    .commercial-page .flow,.commercial-page .note,.commercial-page .closing { margin-top:1.15rem; }
+    .commercial-page .item { margin-bottom:.65rem; max-width:54rem; }
+    .commercial-page .item + .item { margin-top:.65rem; }
+    .commercial-page .closing { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:clamp(.7rem,3vw,1.6rem); align-items:center; }
+    .commercial-page .closing .actions { margin-top:0; }
+    .commercial-page .closing, .commercial-page .note { margin-bottom:clamp(2rem,5vw,3.6rem); }
+    @media (max-width:780px) {
+      .commercial-page .hero-grid,.commercial-page.split-hero .hero,.commercial-page .grid,.commercial-page.overview .grid,.commercial-page .steps,.commercial-page .flow,.commercial-page .closing { grid-template-columns:1fr; }
+      .commercial-page .hero h1 { max-width:none; }
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: var(--body);
-      color: var(--ink);
-      line-height: 1.58;
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(211,138,49,0.2), transparent 28%),
-        radial-gradient(circle at 88% 14%, rgba(23,60,67,0.18), transparent 32%),
-        linear-gradient(180deg, #fbf6ee 0%, var(--bg) 100%);
-    }
-    .container { width: min(1180px, calc(100% - 2rem)); margin: 0 auto; padding: 1.4rem 0 3rem; }
-    .hero, .card, .note {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(14px);
-    }
-    .hero { padding: 1.2rem; margin-bottom: 1rem; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1rem; }
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.34rem 0.82rem;
-      border-radius: 999px;
-      border: 1px solid rgba(17,32,43,0.14);
-      background: rgba(255,255,255,0.68);
-      font-family: var(--display);
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #334554;
-      margin-bottom: 0.8rem;
-    }
-    .chip::before {
-      content: "";
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold), #ebb46e);
-      box-shadow: 0 0 0 5px rgba(211,138,49,0.14);
-    }
-    h1, h2, h3 {
-      font-family: var(--display);
-      text-transform: uppercase;
-      letter-spacing: -0.03em;
-      color: var(--deep);
-    }
-    h1 { font-size: clamp(2.5rem, 5vw, 4.8rem); line-height: 0.9; margin-bottom: 0.8rem; max-width: 10ch; }
-    h2 { font-size: 1.28rem; margin-bottom: 0.45rem; }
-    h3 { font-size: 1rem; margin-bottom: 0.35rem; }
-    p { color: var(--muted); }
-    .lead { max-width: 64ch; margin-bottom: 1rem; }
-    .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
-    .btn {
-      text-decoration: none;
-      border-radius: 14px;
-      padding: 0.86rem 1rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      border: 1px solid rgba(17,32,43,0.14);
-      background: rgba(255,255,255,0.78);
-      color: var(--deep);
-    }
-    .btn-primary { background: linear-gradient(135deg, #ebb46e, #cf7e22); }
-    .btn-dark { background: linear-gradient(145deg, #173c43, #0f2531); color: #f8fafc; }
-    .hero-side { display: grid; gap: 0.85rem; }
-    .signal {
-      border-radius: var(--radius-lg);
-      padding: 1rem;
-      border: 1px solid rgba(17,32,43,0.08);
-    }
-    .signal.deep {
-      background: linear-gradient(145deg, rgba(23,60,67,0.98), rgba(15,37,49,0.98));
-      color: #edf6f5;
-    }
-    .signal.deep h3, .signal.deep p, .signal.deep li { color: #edf6f5; }
-    .signal ul, .card ul { list-style: none; display: grid; gap: 0.42rem; margin-top: 0.55rem; }
-    .signal li::before, .card li::before, .note li::before { content: "•"; color: var(--gold); margin-right: 0.45rem; }
-    .signal.sky { background: linear-gradient(145deg, #f5f9ff 0%, var(--sky) 100%); }
-    .signal.mint { background: linear-gradient(145deg, #eff8f6 0%, var(--mint) 100%); }
-    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; margin-bottom: 1rem; }
-    .card { padding: 1rem; display: grid; gap: 0.58rem; }
-    .card a { margin-top: 0.35rem; }
-    .note { padding: 1rem; display: grid; gap: 0.65rem; background: linear-gradient(145deg, rgba(255,255,255,0.86), rgba(223,234,247,0.82)); }
-    .note ul { list-style: none; display: grid; gap: 0.42rem; }
-    @media (max-width: 1080px) {
-      .hero, .grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 760px) {
-      .actions { display: grid; }
-      .btn { width: 100%; }
-      h1 { max-width: none; }
+    @media (max-width:400px) {
+      .commercial-page { width:calc(100% - 32px); }
+      .commercial-page .actions .btn { justify-content:flex-start; }
     }
   </style>
 </head>
 <body>
-  <main class="container">
+  <header class="portfolio-shell">
+    <div class="portfolio-shell-inner">
+      <a class="portfolio-brand" href="../index.html" aria-label="Yago Dev., página inicial">Yago Dev<span aria-hidden="true">.</span></a>
+      <nav class="portfolio-nav" aria-label="Navegação do portfólio">
+        <a href="../index.html#projetos">Projetos</a>
+        <a href="./estudos-caso.html">Estudos de caso</a>
+      </nav>
+    </div>
+  </header>
+  <main class="portfolio-main commercial-page split-hero overview">
     <section class="hero">
       <div>
         <span class="chip">Ecossistema comercial</span>
-        <h1>Sistemas que parecem produto e operam como produto.</h1>
-        <p class="lead">Aqui o foco nao e vender pagina bonita ou app isolado. E montar um ecossistema coerente de web, mobile, implantacao e integracao, com identidade propria, governanca clara e manutencao que continua saudavel quando o cliente entra.</p>
+        <h1>Produtos web e mobile com escopo claro</h1>
+        <p class="lead">Cada produto atende a uma operação específica. A implantação define o escopo e a integração só entra quando faz sentido e pode ser homologada.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://wa.me/5516991145034?text=Ol%C3%A1%2C%20quero%20um%20diagn%C3%B3stico%20estrat%C3%A9gico%20do%20meu%20cen%C3%A1rio." target="_blank" rel="noopener noreferrer">Solicitar diagnostico</a>
+          <a class="btn btn-primary" href="https://wa.me/5516991145034?text=Ol%C3%A1%2C%20quero%20um%20diagn%C3%B3stico%20estrat%C3%A9gico%20do%20meu%20cen%C3%A1rio." target="_blank" rel="noopener noreferrer">Solicitar diagnóstico</a>
           <a class="btn btn-dark" href="./pacotes/amorim-pdv-mobile.html">Abrir pagina principal do Amorim</a>
-          <a class="btn" href="./site-proprio.html">Cliente com site proprio</a>
-          <a class="btn" href="./one-page.html">Versao curta</a>
+          <a class="btn" href="./site-proprio.html">Cliente com site próprio</a>
+          <a class="btn" href="./one-page.html">Resumo comercial</a>
         </div>
       </div>
       <div class="hero-side">
@@ -147,9 +85,9 @@
           <h3>Direcao comercial</h3>
           <ul>
             <li>web por nicho quando fizer sentido</li>
-            <li>app universal para mobilidade operacional</li>
-            <li>integracao por contrato ou adapter</li>
-            <li>implantacao curta, homologada e repetivel</li>
+            <li>aplicativo independente para mobilidade operacional</li>
+            <li>integração opcional por contrato ou adaptador</li>
+            <li>implantação guiada e homologação antes do uso real</li>
           </ul>
         </article>
         <article class="signal sky">
@@ -166,11 +104,11 @@
     <section class="grid">
       <article class="card">
         <h2>Amorim PDV Mobile</h2>
-        <p>Produto principal de mobilidade, operacao por perfil e integracao controlada.</p>
+        <p>Aplicativo independente para leitura, atendimento e caixa no celular. Integração com o Horti Fruit é opcional e depende de homologação.</p>
         <ul>
           <li>tenant, licenca e modulos por cliente</li>
           <li>caixa, leitura, atendimento, cozinha e ADM</li>
-          <li>produto forte para venda e publicacao</li>
+          <li>câmera no balcão e uso fiscal ainda não homologados no aparelho</li>
         </ul>
         <a class="btn" href="./pacotes/amorim-pdv-mobile.html">Abrir produto</a>
       </article>
@@ -179,7 +117,7 @@
         <h2>Lanchonete</h2>
         <p>Web proprio para food service com comanda, caixa, cozinha e operacao.</p>
         <ul>
-          <li>mais maduro para operacao real</li>
+          <li>fluxo de pedido, cozinha e caixa a homologar no ambiente de uso</li>
           <li>bom para salao, balcao e preparo</li>
           <li>complementa o modulo mobile</li>
         </ul>
@@ -188,10 +126,10 @@
 
       <article class="card">
         <h2>Hortfruit</h2>
-        <p>Web de varejo com base flexivel para mercado, padaria e farmacia por profile.</p>
+        <p>Produto web de varejo independente. Mercado, padaria e farmácia são cenários a avaliar por perfil de operação.</p>
         <ul>
           <li>catalogo, checkout e operacao de balcao</li>
-          <li>qa minima e smoke operacional ja montadas</li>
+          <li>estoque, checkout e pagamentos reais exigem homologação</li>
           <li>bom para implantacao guiada</li>
         </ul>
         <a class="btn" href="./pacotes/hortfruit.html">Abrir pacote</a>
@@ -219,5 +157,6 @@
       </ul>
     </section>
   </main>
+  <footer class="portfolio-footer"><div class="portfolio-footer-inner">Yago Dev. — Ideias que ganham forma.</div></footer>
 </body>
 </html>

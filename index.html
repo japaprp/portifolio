@@ -35,22 +35,10 @@
 .hero-actions{margin-top:25px}
 .hero-foot{margin-top:30px}
 .hero-flight{display:block;width:100%;height:auto;background:radial-gradient(ellipse at 57% 50%,#f1f5f8,transparent 72%);pointer-events:none}
-.hero-flight-guide{fill:none;stroke:#aebecb;stroke-width:1.15;vector-effect:non-scaling-stroke}
-.hero-flight-trail{fill:none;stroke:#697f92;stroke-width:1.45;stroke-dasharray:3 5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.hero-flight-trail{fill:#697f92}
 .hero-flight-ink{fill:#fff;stroke:#244d70;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .hero-flight-fold{fill:none;stroke:#244d70;stroke-width:1.15;stroke-linecap:round;vector-effect:non-scaling-stroke}
-@keyframes hero-flight-paper{
-  0%{transform:translate(45px,145px) rotate(-8deg)}
-  19%{transform:translate(190px,82px) rotate(18deg)}
-  34%{transform:translate(257px,108px) rotate(-70deg)}
-  49%{transform:translate(312px,38px) rotate(10deg)}
-  64%{transform:translate(367px,99px) rotate(110deg)}
-  76%{transform:translate(308px,143px) rotate(188deg)}
-  83%{transform:translate(269px,115px) rotate(319deg)}
-  92%{transform:translate(428px,94px) rotate(378deg)}
-  100%{transform:translate(613px,134px) rotate(371deg)}
-}
-@media(prefers-reduced-motion:no-preference){.hero-flight-plane{animation:hero-flight-paper 3.4s linear 1 both}}
+@media(prefers-reduced-motion:reduce){.hero-flight-trail{display:none}.hero-flight-plane{opacity:1!important}}
 @media(max-width:820px){
   .hero{padding:42px 0 32px}
   .hero-layout{grid-template-columns:1fr;gap:12px}
@@ -94,6 +82,14 @@
 .featured-card--lead{grid-column:1/-1;background:#eaf1f7}
 @media(max-width:820px){.nav-links{gap:15px}}
 @media(max-width:760px){.featured-grid{grid-template-columns:1fr}.nav-links{gap:0}}
+.directory{margin-block-end:20px;color:#535d67;font-size:.9rem}
+.directory>summary{min-height:44px;padding:11px 0;cursor:pointer;font-weight:700;color:#16191e}
+.directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:4px 0 12px}
+.directory-grid h2{margin:0 0 4px;color:#16191e;font-size:.9rem;font-weight:800}
+.directory-grid ul{margin:0;padding:0;list-style:none}
+.directory-grid a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.22em;overflow-wrap:anywhere}
+.directory :is(summary,a):focus-visible{outline:2px solid #255f97;outline-offset:3px;border-radius:3px}
+@media(max-width:560px){.directory-grid{grid-template-columns:1fr;gap:10px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Yago Fellipe Amorim","jobTitle":"Desenvolvedor de Sistemas","url":"https://japaprp.github.io/portifolio/","sameAs":["https://github.com/japaprp","https://www.linkedin.com/in/yago-fellipe-amorim-85aa651a9"]}</script>
 </head>
@@ -103,14 +99,130 @@
 <section class="hero"><div class="container hero-layout">
 <div class="hero-content"><span class="eyebrow">Yago Dev. · Produto & engenharia</span><h1>Ideias que <span>ganham forma.</span></h1><p>Transformo problemas de negócio em sistemas e experiências digitais — com visão de produto, interfaces claras e engenharia preparada para evoluir.</p><div class="hero-actions"><a class="button" href="#projetos">Explorar projetos <span aria-hidden="true">↗</span></a><a class="button secondary" href="#contato">Começar uma conversa</a></div><div class="hero-foot"><i></i> Sistemas web · Produtos digitais · Experiências por nicho</div></div>
 <svg class="hero-flight" viewBox="0 0 660 180" width="660" height="180" aria-hidden="true" focusable="false">
-  <circle class="hero-flight-guide" cx="317" cy="90" r="72" opacity=".54"/>
-  <circle class="hero-flight-guide" cx="317" cy="90" r="87" opacity=".35"/>
-  <path class="hero-flight-trail" d="M45 145 C103 140 122 64 190 82 C225 91 244 111 260 111 C254 75 278 38 313 38 C353 38 376 75 365 108 C354 143 314 154 285 133 C270 122 264 113 260 111 C310 88 365 75 423 91 C493 110 540 129 613 134"/>
-  <g class="hero-flight-plane" transform="translate(613 134) rotate(11)">
+  <path class="hero-flight-path" fill="none" d="M46 142 C111 140 122 47 190 65 C223 74 252 105 273 105 C300 105 354 81 351 53 C348 25 307 27 285 55 C263 83 277 127 316 139 C357 152 395 126 426 107 C471 79 524 78 570 106 C591 119 608 129 635 132"/>
+  <g class="hero-flight-trail"></g>
+  <g class="hero-flight-plane" transform="translate(635 132) rotate(6.34) translate(-22 0)">
     <path class="hero-flight-ink" d="M -18 -10 L 22 0 L -18 10 L -8 1 Z M -18 -10 L -8 1 L 22 0 M -8 1 L -18 10"/>
     <path class="hero-flight-fold" d="M -8 1 L 2 -1 L 22 0"/>
   </g>
 </svg>
+<script>
+(() => {
+  const svg = document.querySelector('.hero-flight');
+  const motion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  if (!svg || !motion || !window.requestAnimationFrame || !window.IntersectionObserver) return;
+  const path = svg.querySelector('.hero-flight-path');
+  const trail = svg.querySelector('.hero-flight-trail');
+  const plane = svg.querySelector('.hero-flight-plane');
+  if (!path || !trail || !plane || !path.getTotalLength || !path.getPointAtLength) return;
+  if (!Number.isFinite(path.getTotalLength()) || path.getTotalLength() <= 0) return;
+
+  const paths = [
+    path.getAttribute('d'),
+    'M46 142 C90 146 108 115 163 103 C213 92 251 141 311 137 C361 134 390 77 447 65 C501 54 532 85 570 106 C591 119 608 129 635 132',
+    'M46 142 C112 139 146 89 209 83 C270 77 298 133 363 134 C420 135 458 96 448 63 C436 24 389 27 378 61 C365 99 418 122 464 117 C507 112 531 88 570 106 C591 119 608 129 635 132'
+  ];
+  const key = 'yago-hero-flight-next';
+  const rest = plane.getAttribute('transform');
+  const interval = 60000;
+  const pass = 3680;
+  const fade = 500;
+  const spacing = 9;
+  const tail = 135;
+  const clamp = (n) => Math.max(0, Math.min(1, n));
+  let index = 0;
+  let inView = false;
+  let playing = false;
+  let nextAt = null;
+  let frame = 0;
+  let timer = 0;
+  try {
+    const stored = Number(sessionStorage.getItem(key));
+    if (Number.isInteger(stored) && stored >= 0 && stored < paths.length) index = stored;
+  } catch (_) { /* In-page alternation also works with storage blocked. */ }
+
+  const available = () => inView && !document.hidden && !motion.matches;
+
+  function idle(staticPlane) {
+    window.cancelAnimationFrame(frame);
+    playing = false;
+    trail.replaceChildren();
+    plane.setAttribute('transform', rest);
+    plane.setAttribute('opacity', staticPlane ? '1' : '0');
+  }
+
+  function place(distance, length) {
+    const nose = path.getPointAtLength(distance);
+    const before = path.getPointAtLength(Math.max(0, distance - 0.75));
+    const after = path.getPointAtLength(Math.min(length, distance + 0.75));
+    const angle = Math.atan2(after.y - before.y, after.x - before.x) * 180 / Math.PI;
+    plane.setAttribute('transform', `translate(${nose.x} ${nose.y}) rotate(${angle}) translate(-22 0)`);
+  }
+
+  function schedule() {
+    window.clearTimeout(timer);
+    if (motion.matches) { idle(true); nextAt = null; return; }
+    if (!available()) { idle(false); return; }
+    if (playing) return;
+    const now = performance.now();
+    if (nextAt === null || now >= nextAt) fly(now);
+    else timer = window.setTimeout(schedule, nextAt - now);
+  }
+
+  function fly(now) {
+    playing = true;
+    nextAt = now + interval;
+    path.setAttribute('d', paths[index]);
+    index = (index + 1) % paths.length;
+    try { sessionStorage.setItem(key, String(index)); } catch (_) {}
+    const length = path.getTotalLength();
+    const dots = [];
+    const fragment = document.createDocumentFragment();
+    for (let offset = 4; offset < length; offset += spacing) {
+      const p = path.getPointAtLength(offset);
+      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      dot.setAttribute('cx', p.x);
+      dot.setAttribute('cy', p.y);
+      dot.setAttribute('r', '1.8');
+      dot.setAttribute('opacity', '0');
+      fragment.appendChild(dot);
+      dots.push({ offset, dot, alpha: 0 });
+    }
+    trail.replaceChildren(fragment);
+    place(0, length);
+    plane.setAttribute('opacity', '1');
+
+    function animate(frameAt) {
+      if (!available()) { schedule(); return; }
+      const elapsed = frameAt - now;
+      if (elapsed >= pass + fade) { idle(false); schedule(); return; }
+      const t = clamp(elapsed / pass);
+      const distance = length * (t - 0.07 * Math.sin(t * 2 * Math.PI));
+      const fadeOut = 1 - clamp((elapsed - pass) / fade);
+      place(distance, length);
+      if (elapsed >= pass) plane.setAttribute('opacity', fadeOut);
+      for (const d of dots) {
+        const behind = distance - d.offset;
+        const alpha = Math.round(84 * clamp(behind / 12) * clamp((tail - behind) / 64) * fadeOut) / 100;
+        if (d.alpha === alpha) continue;
+        d.dot.setAttribute('opacity', alpha);
+        d.alpha = alpha;
+      }
+      frame = window.requestAnimationFrame(animate);
+    }
+    frame = window.requestAnimationFrame(animate);
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    schedule();
+  });
+  observer.observe(svg);
+  document.addEventListener('visibilitychange', schedule);
+  motion.addEventListener?.('change', schedule);
+  schedule();
+})();
+</script>
 </div></section>
 <section class="section projects" id="projetos"><div class="container"><div class="section-heading"><div><span class="section-kicker">Seleção de projetos</span><h2>Software com contexto.<br>Experiências com intenção.</h2></div><p>Abra um projeto para explorar suas interfaces e demonstrações. Cada apresentação parte do produto — não de mockups genéricos.</p></div>
 <div class="project-grid">
@@ -143,7 +255,30 @@
 <section class="section about" id="sobre"><div class="container about-grid"><div><span class="section-kicker">Sobre o trabalho</span><h2>Design que orienta.<br>Engenharia que sustenta.</h2></div><div><p class="about-copy">Sou Yago Fellipe Amorim, desenvolvedor de sistemas web e mobile em Ribeirão Preto, Brasil. Trabalho da compreensão do processo à construção da solução, conectando experiência de uso, regras de negócio e tecnologia adequada. A apresentação de cada projeto respeita seu estágio real: sem inventar telas ou prometer funcionalidades que ainda não foram validadas.</p><div class="principles"><div class="principle"><strong>01 · Clareza</strong><p>Interfaces que ajudam as pessoas a entender o próximo passo.</p></div><div class="principle"><strong>02 · Contexto</strong><p>Cada produto tem identidade, público e objetivos próprios.</p></div><div class="principle"><strong>03 · Consistência</strong><p>Estrutura preparada para manutenção e evolução.</p></div><div class="principle"><strong>04 · Transparência</strong><p>O que é mostrado deve corresponder ao projeto real.</p></div></div></div></div></section>
 <section class="contact" id="contato"><div class="container"><div class="contact-shell"><div><span class="section-kicker">Próximo passo</span><h2>Tem uma ideia?<br>Vamos dar forma a ela.</h2><p>Conte um pouco sobre seu negócio, o desafio e o que você gostaria de melhorar. A conversa começa pelo problema real.</p></div><a class="button" href="https://wa.me/5516991145034?text=Ol%C3%A1%2C%20Yago!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Falar pelo WhatsApp ↗</a></div></div></section>
 </main>
-<footer class="footer"><div class="container footer-inner"><span>© 2026 Yago Dev. · Ideias que ganham forma.</span><span><a href="https://github.com/japaprp" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/yago-fellipe-amorim-85aa651a9" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:yagoamorim.oficial@outlook.com">E-mail</a></span></div></footer>
+<footer class="footer">
+<details class="container directory" id="fichas-e-servicos">
+  <summary>Fichas de projetos e serviços</summary>
+  <div class="directory-grid">
+    <div><h2>Fichas de projetos</h2><ul>
+      <li><a href="./produtos/perifa-pro.html">Perifa Pro</a></li>
+      <li><a href="./produtos/hort-fruit.html">Horti Fruit</a></li>
+      <li><a href="./produtos/portal-rh.html">Portal RH</a></li>
+      <li><a href="./produtos/lanchonete.html">Lanchonete</a></li>
+      <li><a href="./produtos/salao-da-lu.html">Salão da Lu</a></li>
+      <li><a href="./produtos/leitor-codigo.html">Leitor de Código</a></li>
+    </ul></div>
+    <div><h2>Serviços</h2><ul>
+      <li><a href="./servicos/landing-page.html">Landing page</a></li>
+      <li><a href="./servicos/site-institucional.html">Site institucional</a></li>
+      <li><a href="./servicos/sistema-web.html">Sistema web</a></li>
+    </ul></div>
+    <div><h2>Materiais comerciais</h2><ul>
+      <li><a href="./comercial/one-page.html">Resumo Comercial</a></li>
+      <li><a href="./comercial/estudos-caso.html">Estudos de Caso</a></li>
+      <li><a href="./comercial/faq-comercial.html">Dúvidas frequentes</a></li>
+    </ul></div>
+  </div>
+</details><div class="container footer-inner"><span>© 2026 Yago Dev. · Ideias que ganham forma.</span><span><a href="https://github.com/japaprp" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/yago-fellipe-amorim-85aa651a9" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:yagoamorim.oficial@outlook.com">E-mail</a></span></div></footer>
 <div class="experience" id="experience" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="experience-name">
 <div class="experience-head"><div class="experience-brand">Yago Dev<span>.</span></div><div class="experience-project-name" id="experience-name">Perifa Pro · Experiência do projeto</div><button class="close-experience" id="close-experience" type="button" aria-label="Fechar apresentação">×</button></div>
 <div class="experience-stage">

@@ -55,6 +55,8 @@
     .card { display:grid; grid-template-rows:auto auto 1fr auto; gap:.6rem; min-width:0; }
     .card .btn { justify-self:start; }
     .closing-band { border:1px solid var(--line); padding:clamp(1rem,4vw,2.15rem); border-radius:var(--radius); align-items:center; margin-bottom:3rem; }
+    .closing-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1rem; }
+    .closing-actions .case-link { display:inline-flex; align-items:center; min-height:44px; font-size:.9rem; }
     .micro { font-size:.94rem; margin-top:.45rem; }
     @media (max-width:860px) {
       .hero-grid,.product-grid,.steps,.closing-band { grid-template-columns:1fr; }
@@ -66,6 +68,7 @@
       .case-nav-links a { font-size:.81rem; }
     }
   </style>
+  <link rel="canonical" href="https://japaprp.github.io/portifolio/comercial/one-page.html">
 </head>
 <body>
   <header class="case-nav">
@@ -188,10 +191,9 @@
         <p>Quanto mais a venda respeita a separação entre produtos independentes e integrações sob medida, mais fácil fica crescer sem perder identidade, margem e segurança operacional.</p>
         <p class="micro">Esse é o ponto em comum de tudo aqui: o comprador não leva só software. Leva clareza, método e menos dor de cabeça futura.</p>
       </div>
-      <div class="actions">
-        <a class="btn primary" href="./visao-geral.html">Abrir visão comercial</a>
-        <a class="btn" href="./site-proprio.html">Entender site próprio</a>
-        <a class="btn" href="./faq-comercial.html">Ler FAQ comercial</a>
+      <div class="closing-actions">
+        <a class="btn primary" href="./visao-geral.html">Ver visão comercial</a>
+        <a class="case-link" href="./faq-comercial.html">Dúvidas frequentes</a>
       </div>
     </section>
   </main>
