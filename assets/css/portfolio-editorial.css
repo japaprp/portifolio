@@ -1,0 +1,83 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
+
+:root {
+  --pf-ink: #16191e;
+  --pf-muted: #535d67;
+  --pf-line: #e7e9ec;
+  --pf-paper: #fff;
+  --pf-soft: #f6f7f8;
+  --pf-focus: #255f97;
+  --pf-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pf-heading: "Manrope", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pf-width: 1160px;
+}
+.portfolio-shell, .portfolio-shell *, .portfolio-footer, .portfolio-footer * { box-sizing: border-box; }
+.portfolio-shell {
+  display: block;
+  width: 100%;
+  color: var(--pf-ink);
+  background: var(--pf-paper);
+  border-bottom: 1px solid var(--pf-line);
+  padding: 0;
+  margin: 0;
+  font: 500 .9375rem/1.4 var(--pf-body);
+}
+.portfolio-shell-inner, .portfolio-footer-inner {
+  width: min(calc(100% - 2rem), var(--pf-width));
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .25rem 1.5rem;
+}
+.portfolio-shell-inner { min-height: 68px; padding-block: .375rem; }
+.portfolio-shell a, .portfolio-footer a { color: inherit; }
+.portfolio-shell .portfolio-brand {
+  color: var(--pf-ink);
+  text-decoration: none;
+  font: 800 1.125rem/1.3 var(--pf-heading);
+  letter-spacing: -.055em;
+}
+.portfolio-shell a:focus-visible, .portfolio-footer a:focus-visible, .portfolio-main :is(a,button,summary,input):focus-visible {
+  outline: 2px solid var(--pf-focus);
+  outline-offset: 4px;
+  border-radius: .25rem;
+}
+.portfolio-nav, .portfolio-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 clamp(.75rem, 2.8vw, 1.8rem);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.portfolio-shell-inner > a, .portfolio-nav a, .portfolio-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.portfolio-nav a { text-decoration: none; color: var(--pf-muted); }
+.portfolio-nav a:hover, .portfolio-nav a[aria-current="page"] { color: var(--pf-ink); text-decoration: underline; text-underline-offset: .23em; }
+.portfolio-main { min-width: 0; }
+.portfolio-footer {
+  border-top: 1px solid var(--pf-line);
+  background: var(--pf-soft);
+  color: var(--pf-muted);
+  font: 500 .9rem/1.4 var(--pf-body);
+  margin: 0;
+  padding: .875rem 0;
+}
+.portfolio-footer a { text-underline-offset: .2em; }
+@media(max-width: 460px) {
+  .portfolio-shell-inner, .portfolio-footer-inner { width: calc(100% - 1.75rem); gap: 0 .65rem; }
+  .portfolio-shell-inner { min-height: 58px; }
+  .portfolio-nav { gap: 0 .75rem; font-size: .8125rem; }
+  .portfolio-shell .portfolio-brand { font-size: 1.02rem; }
+}
+@media print {
+  .portfolio-shell, .portfolio-footer { display: none; }
+}

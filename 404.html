@@ -3,69 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10213A">
-  <link rel="icon" type="image/svg+xml" href="./assets/branding/favicon.svg">
+  <meta name="theme-color" content="#f6f7f8">
+  <link rel="icon" type="image/svg+xml" href="/portifolio/assets/branding/favicon.svg">
+  <meta name="robots" content="noindex">
   <title>Página não encontrada | Yago Fellipe Amorim</title>
+  <link rel="stylesheet" href="/portifolio/assets/css/portfolio-editorial.css">
   <style>
-    :root {
-      --bg: #f7f4ee;
-      --ink: #0f172a;
-      --muted: #334155;
-      --line: #cbd5e1;
-      --sun: #c96a1b;
-      --navy: #10213a;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Arial, sans-serif;
-      color: var(--ink);
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 1rem;
-      background:
-        radial-gradient(circle at 14% 12%, rgba(201, 106, 27, 0.16), transparent 42%),
-        radial-gradient(circle at 90% 18%, rgba(15, 118, 110, 0.18), transparent 40%),
-        linear-gradient(180deg, #fbf8f2 0%, #f7f4ee 60%, #f1ece3 100%);
-    }
-
-    .card {
-      width: min(640px, 100%);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 1.4rem;
-      background: #ffffff;
-      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
-    }
-
-    h1 {
-      font-size: 2rem;
-      color: var(--navy);
-      margin-bottom: 0.5rem;
-    }
-
-    p {
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
-
-    a {
-      display: inline-flex;
-      text-decoration: none;
-      border-radius: 12px;
-      padding: 0.72rem 1rem;
-      font-weight: 700;
-      background: linear-gradient(130deg, #f2ad5a, #ef8f3d);
-      color: #1a2737;
-    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1rem; color: #25282a; background: #f6f7f8; font: 1rem/1.65 "DM Sans", system-ui, sans-serif; }
+    .card { width: min(100%, 38rem); padding: clamp(1.25rem, 4.5vw, 2.5rem); border: 1px solid #dadde0; border-radius: 1.1rem; background: #fff; }
+    h1 { margin: .28rem 0 .65rem; font: 800 clamp(1.65rem,5vw,2.75rem)/1.12 Manrope, system-ui, sans-serif; letter-spacing: -.045em; }
+    p { margin: 0 0 1rem; color: #48515a; }
+    .error-code { color: #48515a; font-weight: 700; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; }
+    a { display: inline-flex; align-items: center; min-height: 44px; color: #25282a; font-weight: 700; text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid #3a5b8b; outline-offset: 3px; }
   </style>
 </head>
 <body>
-  <article class="card">
+  <main class="card">
+    <span class="error-code">Erro 404</span>
     <h1>Página não encontrada</h1>
     <p>O conteúdo que você tentou abrir não está disponível nesta rota. Volte para o portfólio principal e siga pela navegação de produtos, demos ou contato.</p>
-    <a href="./index.html">Voltar ao portfólio</a>
-  </article>
+    <a href="/portifolio/">Voltar ao portfólio</a>
+  </main>
 </body>
 </html>

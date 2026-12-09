@@ -7,887 +7,116 @@
   <meta name="theme-color" content="#0f2531">
   <link rel="icon" type="image/svg+xml" href="../../assets/branding/favicon.svg">
   <title>Amorim PDV Mobile | Operação móvel com identidade própria</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/portfolio-editorial.css">
   <style>
-    :root {
-      --bg: #efe7d9;
-      --paper: rgba(255, 250, 241, 0.84);
-      --ink: #11202b;
-      --muted: #445360;
-      --line: rgba(17, 32, 43, 0.12);
-      --deep: #0f2531;
-      --deep-2: #173c43;
-      --gold: #d38a31;
-      --gold-soft: #f6d9b2;
-      --mint: #cdebe4;
-      --blue-soft: #dfeaf7;
-      --radius-xl: 30px;
-      --radius-lg: 22px;
-      --shadow: 0 30px 80px rgba(17, 32, 43, 0.16);
-      --display: "Chakra Petch", sans-serif;
-      --body: "Manrope", sans-serif;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: var(--body);
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 10% 12%, rgba(211, 138, 49, 0.22), transparent 28%),
-        radial-gradient(circle at 88% 14%, rgba(23, 60, 67, 0.18), transparent 30%),
-        linear-gradient(180deg, #fbf6ee 0%, var(--bg) 100%);
-      line-height: 1.58;
-      min-height: 100vh;
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 3px solid rgba(211, 138, 49, 0.45);
-      outline-offset: 4px;
-    }
-
-    .container {
-      width: min(1200px, calc(100% - 2rem));
-      margin: 0 auto;
-      padding: 1.3rem 0 3rem;
-    }
-
-    .hero,
-    .shell,
-    .card,
-    .signal,
-    .lane-card,
-    .closing-band {
-      position: relative;
-      overflow: hidden;
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-    }
-
-    .hero,
-    .card,
-    .shell,
-    .signal,
-    .closing-band {
-      background: var(--paper);
-      backdrop-filter: blur(14px);
-    }
-
-    .hero {
-      padding: 1.1rem;
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(330px, 0.85fr);
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(115deg, rgba(255,255,255,0.2), transparent 30%),
-        linear-gradient(180deg, transparent 0%, rgba(17, 32, 43, 0.02) 100%);
-      pointer-events: none;
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.34rem 0.82rem;
-      border-radius: 999px;
-      border: 1px solid rgba(17, 32, 43, 0.14);
-      background: rgba(255, 255, 255, 0.68);
-      color: #30414f;
-      font-family: var(--display);
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.8rem;
-    }
-
-    .chip::before {
-      content: "";
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold), #e6b068);
-      box-shadow: 0 0 0 5px rgba(211, 138, 49, 0.14);
-    }
-
-    h1, h2, h3 {
-      font-family: var(--display);
-      letter-spacing: -0.03em;
-    }
-
-    h1 {
-      font-size: clamp(2.8rem, 6vw, 5.5rem);
-      line-height: 0.9;
-      max-width: 9ch;
-      margin-bottom: 0.9rem;
-      color: var(--deep);
-      text-transform: uppercase;
-    }
-
-    h2 {
-      font-size: clamp(1.55rem, 3vw, 2.35rem);
-      line-height: 0.96;
-      margin-bottom: 0.55rem;
-      color: var(--deep);
-      text-transform: uppercase;
-    }
-
-    h3 {
-      font-size: 1rem;
-      margin-bottom: 0.42rem;
-      color: var(--deep);
-      text-transform: uppercase;
-    }
-
-    p {
-      color: var(--muted);
-    }
-
-    .hero-copy {
-      position: relative;
-      z-index: 1;
-      padding: 0.2rem;
-    }
-
-    .hero-copy .lead {
-      font-size: 1.08rem;
-      max-width: 32ch;
-      margin-bottom: 0.75rem;
-      color: #203341;
-      font-weight: 700;
-    }
-
-    .hero-copy .sublead {
-      max-width: 54ch;
-      margin-bottom: 0.9rem;
-    }
-
-    .hero-kicker {
-      display: grid;
-      gap: 0.45rem;
-      margin-bottom: 1rem;
-    }
-
-    .hero-kicker strong {
-      font-family: var(--display);
-      font-size: 0.94rem;
-      text-transform: uppercase;
-      letter-spacing: 0.01em;
-      color: var(--deep);
-    }
-
-    .hero-proof {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.7rem;
-      margin-bottom: 1rem;
-    }
-
-    .proof-chip {
-      border-radius: 18px;
-      padding: 0.82rem 0.9rem;
-      border: 1px solid rgba(17, 32, 43, 0.08);
-      background: linear-gradient(145deg, rgba(255,255,255,0.82), rgba(246,241,232,0.92));
-    }
-
-    .proof-chip strong {
-      display: block;
-      font-family: var(--display);
-      font-size: 0.86rem;
-      text-transform: uppercase;
-      color: var(--deep);
-      margin-bottom: 0.3rem;
-    }
-
-    .proof-chip p {
-      font-size: 0.9rem;
-      color: #4c5c69;
-    }
-
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.72rem;
-      margin-bottom: 1rem;
-    }
-
-    .btn {
-      text-decoration: none;
-      border-radius: 15px;
-      padding: 0.9rem 1rem;
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      font-weight: 800;
-      border: 1px solid rgba(17, 32, 43, 0.16);
-      background: rgba(255,255,255,0.78);
-      color: var(--deep);
-      min-height: 50px;
-    }
-
-    .btn.primary {
-      background: linear-gradient(135deg, #ebb46e, #cf7e22);
-    }
-
-    .btn.dark {
-      background: linear-gradient(145deg, #173c43, #0f2531);
-      color: #f7fafc;
-      border-color: rgba(17, 32, 43, 0.22);
-    }
-
-    .hero-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.75rem;
-    }
-
-    .metric {
-      border-radius: var(--radius-lg);
-      padding: 0.9rem;
-      background: linear-gradient(145deg, rgba(255,255,255,0.76), rgba(246,241,232,0.92));
-      border: 1px solid rgba(17, 32, 43, 0.08);
-      min-height: 0;
-    }
-
-    .metric .label {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #61707e;
-      margin-bottom: 0.45rem;
-    }
-
-    .metric .value {
-      font-family: var(--display);
-      font-size: 2.15rem;
-      line-height: 0.94;
-      color: var(--deep);
-      margin-bottom: 0.45rem;
-    }
-
-    .metric-band {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.7rem;
-      padding: 0.8rem;
-    }
-
-    .metric-band .band-item {
-      border-radius: 18px;
-      padding: 0.82rem;
-      background: rgba(255,255,255,0.72);
-      border: 1px solid rgba(17, 32, 43, 0.07);
-    }
-
-    .metric-band .band-item .label {
-      margin-bottom: 0.25rem;
-    }
-
-    .metric-band .band-item .value {
-      font-size: 1.5rem;
-      margin-bottom: 0.2rem;
-    }
-
-    .metric-band .band-item p {
-      font-size: 0.9rem;
-      color: #50606d;
-    }
-
-    .hero-side {
-      display: grid;
-      gap: 0.85rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .signal {
-      padding: 1rem;
-      border-radius: var(--radius-lg);
-    }
-
-    .signal.deep {
-      background:
-        linear-gradient(165deg, rgba(23, 60, 67, 0.98), rgba(15, 37, 49, 0.98)),
-        var(--deep);
-      border-color: rgba(255,255,255,0.08);
-    }
-
-    .signal.deep h3,
-    .signal.deep p,
-    .signal.deep li,
-    .signal.deep strong {
-      color: #edf6f5;
-    }
-
-    .signal ul,
-    .grid-card ul,
-    .trust-card ul,
-    .sector-card ul {
-      list-style: none;
-      display: grid;
-      gap: 0.45rem;
-      margin-top: 0.65rem;
-    }
-
-    .signal li::before,
-    .grid-card li::before,
-    .trust-card li::before,
-    .sector-card li::before {
-      content: "•";
-      color: var(--gold);
-      margin-right: 0.45rem;
-    }
-
-    .signal.soft-gold {
-      background: linear-gradient(145deg, #fff6e9 0%, #f6debe 100%);
-    }
-
-    .signal.soft-mint {
-      background: linear-gradient(145deg, #eff9f6 0%, #d8ede7 100%);
-    }
-
-    .signal.callout {
-      background:
-        radial-gradient(circle at top right, rgba(211, 138, 49, 0.16), transparent 32%),
-        linear-gradient(145deg, rgba(255,255,255,0.9), rgba(245,240,231,0.95));
-    }
-
-    .signal.callout p {
-      font-size: 0.92rem;
-      color: #314350;
-    }
-
-    .signal.callout strong {
-      display: block;
-      margin-bottom: 0.35rem;
-      color: var(--deep);
-      font-family: var(--display);
-      text-transform: uppercase;
-    }
-
-    .shell {
-      padding: 1.15rem;
-      margin-bottom: 1rem;
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      align-items: end;
-      margin-bottom: 0.95rem;
-    }
-
-    .section-head p {
-      max-width: 60ch;
-    }
-
-    .logic-grid {
-      display: grid;
-      grid-template-columns: 0.95fr 1.1fr;
-      gap: 1rem;
-    }
-
-    .grid-card {
-      border-radius: var(--radius-lg);
-      padding: 1rem;
-      background: linear-gradient(145deg, rgba(255,255,255,0.74), rgba(245,240,231,0.88));
-      border: 1px solid rgba(17, 32, 43, 0.08);
-    }
-
-    .flow-map {
-      display: grid;
-      gap: 0.75rem;
-    }
-
-    .flow-row {
-      display: grid;
-      grid-template-columns: 140px 1fr;
-      gap: 0.8rem;
-      align-items: start;
-      padding: 0.85rem;
-      border-radius: 18px;
-      background: linear-gradient(145deg, rgba(223, 234, 247, 0.76), rgba(255,255,255,0.72));
-      border: 1px solid rgba(17, 32, 43, 0.08);
-    }
-
-    .flow-row strong {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: fit-content;
-      padding: 0.38rem 0.68rem;
-      border-radius: 999px;
-      background: var(--deep);
-      color: #f8fafc;
-      font-family: var(--display);
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .ops-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 1rem;
-    }
-
-    .showcase-grid {
-      display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 1rem;
-    }
-
-    .device-stack {
-      display: grid;
-      gap: 0.9rem;
-    }
-
-    .phone {
-      position: relative;
-      border-radius: 32px;
-      padding: 0.8rem;
-      background: linear-gradient(160deg, #122b38, #0b1a25);
-      box-shadow: 0 18px 40px rgba(17, 32, 43, 0.2);
-      min-height: 520px;
-    }
-
-    .phone::before {
-      content: "";
-      position: absolute;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 120px;
-      height: 22px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.08);
-    }
-
-    .phone-screen {
-      height: 100%;
-      border-radius: 24px;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(211, 138, 49, 0.18), transparent 24%),
-        linear-gradient(180deg, #fbf7f0 0%, #edf2ea 100%);
-      padding: 1rem;
-      display: grid;
-      gap: 0.85rem;
-    }
-
-    .mini-appbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 800;
-      color: var(--deep);
-    }
-
-    .mini-badge {
-      display: inline-flex;
-      width: fit-content;
-      padding: 0.25rem 0.56rem;
-      border-radius: 999px;
-      background: rgba(23, 60, 67, 0.1);
-      color: #21404d;
-      font-size: 0.73rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .mini-panel,
-    .mini-row,
-    .mini-stat,
-    .mini-ticket {
-      border-radius: 18px;
-      border: 1px solid rgba(17, 32, 43, 0.08);
-      background: rgba(255,255,255,0.75);
-    }
-
-    .mini-panel {
-      padding: 0.85rem;
-      display: grid;
-      gap: 0.55rem;
-    }
-
-    .mini-title {
-      font-family: var(--display);
-      text-transform: uppercase;
-      letter-spacing: -0.02em;
-      color: var(--deep);
-      font-size: 0.98rem;
-    }
-
-    .mini-muted {
-      font-size: 0.84rem;
-      color: #596979;
-    }
-
-    .mini-list {
-      display: grid;
-      gap: 0.5rem;
-    }
-
-    .mini-row {
-      padding: 0.68rem 0.75rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 0.88rem;
-      color: #243647;
-    }
-
-    .mini-total {
-      font-family: var(--display);
-      font-size: 1.28rem;
-      color: var(--deep);
-    }
-
-    .mini-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.55rem;
-    }
-
-    .mini-stat {
-      padding: 0.72rem;
-      display: grid;
-      gap: 0.2rem;
-    }
-
-    .mini-stat strong {
-      font-family: var(--display);
-      font-size: 1.2rem;
-      color: var(--deep);
-    }
-
-    .mini-ticket {
-      padding: 0.72rem;
-      display: grid;
-      gap: 0.25rem;
-      background: rgba(255, 248, 241, 0.92);
-    }
-
-    .persona-grid {
-      display: grid;
-      gap: 0.85rem;
-    }
-
-    .persona {
-      border-radius: var(--radius-lg);
-      padding: 1rem;
-      border: 1px solid rgba(17, 32, 43, 0.08);
-      display: grid;
-      gap: 0.55rem;
-    }
-
-    .persona strong {
-      display: inline-flex;
-      width: fit-content;
-      padding: 0.34rem 0.64rem;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      background: rgba(255,255,255,0.7);
-      color: var(--deep);
-    }
-
-    .persona.warm {
-      background: linear-gradient(145deg, #fff8ef 0%, #f7e0c3 100%);
-    }
-
-    .persona.cool {
-      background: linear-gradient(145deg, #eff7ff 0%, #ddeaf8 100%);
-    }
-
-    .persona.deep {
-      background: linear-gradient(145deg, #eef8f6 0%, #d7ece6 100%);
-    }
-
-    .ops-stack {
-      display: grid;
-      gap: 0.8rem;
-    }
-
-    .lane-card {
-      padding: 1rem;
-      background:
-        linear-gradient(180deg, rgba(15, 37, 49, 0.98), rgba(23, 60, 67, 0.98)),
-        var(--deep);
-      color: #eef6f6;
-    }
-
-    .lane-card h3,
-    .lane-card p {
-      color: #eef6f6;
-    }
-
-    .lane-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.6rem;
-      margin-top: 0.85rem;
-    }
-
-    .lane {
-      border-radius: 18px;
-      padding: 0.8rem;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      display: grid;
-      gap: 0.55rem;
-    }
-
-    .lane .tag {
-      display: inline-flex;
-      width: fit-content;
-      padding: 0.24rem 0.56rem;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.12);
-      color: #f8fafc;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .ticket {
-      border-radius: 16px;
-      background: rgba(255, 248, 241, 0.94);
-      padding: 0.75rem;
-      color: var(--deep);
-      display: grid;
-      gap: 0.32rem;
-    }
-
-    .ticket strong {
-      font-family: var(--display);
-      text-transform: uppercase;
-      letter-spacing: -0.02em;
-    }
-
-    .sectors,
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.9rem;
-    }
-
-    .sector-card,
-    .trust-card {
-      border-radius: var(--radius-lg);
-      padding: 1rem;
-      border: 1px solid rgba(17, 32, 43, 0.08);
-    }
-
-    .sector-card.sand {
-      background: linear-gradient(145deg, #fff8ef 0%, #f6dec1 100%);
-    }
-
-    .sector-card.mint {
-      background: linear-gradient(145deg, #eefaf7 0%, #d8ece6 100%);
-    }
-
-    .sector-card.sky,
-    .trust-card.sky {
-      background: linear-gradient(145deg, #f5f9ff 0%, #dfeaf7 100%);
-    }
-
-    .trust-card.deep {
-      background: linear-gradient(145deg, rgba(23, 60, 67, 0.1), rgba(15, 37, 49, 0.08));
-    }
-
-    .closing-band {
-      padding: 1.15rem;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 1rem;
-      align-items: center;
-    }
-
-    .micro {
-      font-size: 0.93rem;
-      color: #556474;
-      margin-top: 0.45rem;
-    }
-
-    @media (max-width: 1040px) {
-      .hero,
-      .logic-grid,
-      .ops-grid,
-      .showcase-grid,
-      .closing-band,
-      .sectors,
-      .trust-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-proof,
-      .lane-grid,
-      .mini-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .metric-band {
-        grid-template-columns: 1fr;
-      }
-    }
-
-@media (max-width: 760px) {
-      .hero {
-        padding: 0.72rem;
-        gap: 0.52rem;
-      }
-
-      .action-row,
-      .section-head {
-        display: grid;
-      }
-
-      .btn {
-        width: 100%;
-        min-height: 0;
-        padding: 0.86rem 0.95rem;
-      }
-
-      .ghost-nav,
-      .metric-band,
-      .secondary-path,
-      .hero-side .signal.callout,
-      .hero-side .signal.soft-gold {
-        display: none;
-      }
-
-      .hero-copy .lead {
-        font-size: 0.92rem;
-        max-width: 18ch;
-        margin-bottom: 0.48rem;
-      }
-
-      .hero-kicker {
-        margin-bottom: 0.34rem;
-      }
-
-      .hero-kicker strong {
-        font-size: 0.78rem;
-        line-height: 1.08;
-      }
-
-      .hero-copy .sublead {
-        display: none;
-      }
-
-      .hero-proof {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.34rem;
-        margin-bottom: 0.42rem;
-      }
-
-      .proof-chip {
-        min-height: 0;
-        padding: 0.48rem 0.34rem;
-        border-radius: 12px;
-      }
-
-      .proof-chip p {
-        display: none;
-      }
-
-      .proof-chip strong {
-        margin-bottom: 0;
-        font-size: 0.64rem;
-        line-height: 1.1;
-      }
-
-      .signal.deep {
-        padding: 0.68rem;
-        border-radius: 18px;
-      }
-
-      .signal.deep ul {
-        gap: 0.2rem;
-        margin-top: 0.22rem;
-      }
-
-      .signal.deep li {
-        font-size: 0.78rem;
-      }
-
-      .flow-row {
-        grid-template-columns: 1fr;
-      }
-
-      h1 {
-        font-size: 2.28rem;
-        max-width: none;
-        margin-bottom: 0.34rem;
-        line-height: 0.92;
-      }
-
-      h2 {
-        font-size: 1.68rem;
-      }
-
-      .shell {
-        padding: 0.88rem;
-      }
-
-      .chip {
-        gap: 0.26rem;
-        padding: 0;
-        margin-bottom: 0.38rem;
-        font-size: 0.6rem;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-        box-shadow: none;
-      }
-
-      .chip::before {
-        width: 7px;
-        height: 7px;
-        box-shadow: 0 0 0 4px rgba(211, 138, 49, 0.12);
-      }
-
-      .action-row {
-        gap: 0.42rem;
-      }
+    body { margin:0; color:var(--pf-ink); background:var(--pf-paper); font:400 1rem/1.62 var(--pf-body); }
+    .commercial-page,.commercial-page * { box-sizing:border-box; }
+    .commercial-page h1,.commercial-page h2,.commercial-page h3 { font-family:var(--pf-heading); }
+    .commercial-page { width:min(1160px,calc(100% - 44px)); margin-inline:auto; }
+    .commercial-page .hero { padding:clamp(2rem,6vw,4.4rem) 0 clamp(1.9rem,4vw,3.2rem); }
+    .commercial-page .hero-grid,
+    .commercial-page.split-hero .hero { display:grid; grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr); gap:clamp(1rem,3.2vw,2.2rem); align-items:start; }
+    .commercial-page .hero h1 { margin:.45rem 0 .8rem; max-width:18ch; font-size:clamp(2rem,5.1vw,4rem); line-height:1.07; letter-spacing:-.055em; }
+    .commercial-page h2 { margin:.2rem 0 .55rem; font-size:clamp(1.27rem,2.8vw,2rem); line-height:1.2; letter-spacing:-.034em; }
+    .commercial-page h3 { margin:0 0 .45rem; font-size:1.13rem; line-height:1.32; }
+    .commercial-page p { margin:0; overflow-wrap:break-word; }
+    .commercial-page .lead,.commercial-page .sublead { max-width:66ch; margin:.5rem 0 0; }
+    .commercial-page .sublead,.commercial-page .micro { color:#535d67; }
+    .commercial-page .micro { margin-top:.5rem; font-size:.94rem; }
+    .commercial-page .chip { display:inline-flex; align-items:center; gap:.55rem; margin-bottom:.3rem; color:#535d67; font-size:.76rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; }
+    .commercial-page .chip::before { content:""; width:22px; height:1px; background:#88919a; }
+    .commercial-page .actions,.commercial-page .cta { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; margin-top:1.15rem; }
+    .commercial-page .btn { display:inline-flex; justify-content:center; align-items:center; max-width:100%; min-height:44px; padding:.55rem .95rem; border-radius:999px; border:1px solid #e0e4e8; color:#16191e; background:#fff; text-decoration:none; text-align:center; font-weight:700; font-size:.92rem; overflow-wrap:anywhere; }
+    .commercial-page .btn:hover { background:#f6f7f8; }
+    .commercial-page .btn.primary,.commercial-page .btn.btn-primary { background:#20252b; border-color:#20252b; color:#fff; }
+    .commercial-page .btn.primary:hover,.commercial-page .btn.btn-primary:hover { background:#34414e; }
+    .commercial-page .hero-side { display:grid; align-content:start; gap:.8rem; }
+    .commercial-page .grid,.commercial-page .steps,.commercial-page .flow { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.75rem,2vw,1.15rem); }
+    .commercial-page.overview .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .commercial-page .card,.commercial-page .step,.commercial-page .argument,.commercial-page .signal,.commercial-page .note,.commercial-page .closing,.commercial-page .item { min-width:0; padding:clamp(.95rem,2.5vw,1.45rem); border:1px solid #e7e9ec; border-radius:clamp(15px,2vw,22px); background:#fff; }
+    .commercial-page .signal,.commercial-page .step,.commercial-page .argument,.commercial-page .note,.commercial-page .closing { background:#f6f7f8; }
+    .commercial-page .card { display:flex; flex-direction:column; align-items:flex-start; }
+    .commercial-page .card .btn { margin-top:auto; }
+    .commercial-page ul { margin:.45rem 0 .85rem; padding-inline-start:1.12rem; }
+    .commercial-page li + li { margin-top:.28rem; }
+    .commercial-page .shell { padding:clamp(1.5rem,4vw,2.4rem) 0; border-top:1px solid #e7e9ec; }
+    .commercial-page .section-head { margin-bottom:1.1rem; max-width:68ch; }
+    .commercial-page .flow,.commercial-page .note,.commercial-page .closing { margin-top:1.15rem; }
+    .commercial-page .item { margin-bottom:.65rem; max-width:54rem; }
+    .commercial-page .item + .item { margin-top:.65rem; }
+    .commercial-page .closing { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:clamp(.7rem,3vw,1.6rem); align-items:center; }
+    .commercial-page .closing .actions { margin-top:0; }
+    .commercial-page .closing, .commercial-page .note { margin-bottom:clamp(2rem,5vw,3.6rem); }
+    @media (max-width:780px) {
+      .commercial-page .hero-grid,.commercial-page.split-hero .hero,.commercial-page .grid,.commercial-page.overview .grid,.commercial-page .steps,.commercial-page .flow,.commercial-page .closing { grid-template-columns:1fr; }
+      .commercial-page .hero h1 { max-width:none; }
+    }
+    @media (max-width:400px) {
+      .commercial-page { width:calc(100% - 32px); }
+      .commercial-page .actions .btn { justify-content:flex-start; }
+    }
+    .pdv-page .hero-copy,.pdv-page .hero-side,.pdv-page .showcase-grid > *,.pdv-page .ops-grid > *,.pdv-page .logic-grid > * { min-width:0; }
+    .pdv-page .hero-kicker { display:grid; gap:.3rem; margin-top:.85rem; }
+    .pdv-page .action-row { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; margin:1rem 0; }
+    .pdv-page .hero-proof,.pdv-page .metric-band,.pdv-page .lane-grid,.pdv-page .trust-grid,.pdv-page .sectors { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; }
+    .pdv-page .metric-band { margin-top:.75rem; }
+    .pdv-page .proof-chip,.pdv-page .band-item,.pdv-page .grid-card,.pdv-page .flow-row,.pdv-page .persona,.pdv-page .sector-card,.pdv-page .trust-card,.pdv-page .lane-card,.pdv-page .closing-band { background:#f6f7f8; border:1px solid #e7e9ec; border-radius:18px; padding:clamp(.8rem,2vw,1.3rem); }
+    .pdv-page .proof-chip strong,.pdv-page .mini-title,.pdv-page .mini-total { display:block; font-family:var(--pf-heading); font-weight:700; color:#16191e; }
+    .pdv-page .band-item .label,.pdv-page .mini-muted { display:block; font-size:.82rem; color:#535d67; }
+    .pdv-page .band-item .value { font:700 clamp(1.15rem,2.8vw,1.7rem)/1.2 var(--pf-heading); margin:.2rem 0; }
+    .pdv-page .device-stack,.pdv-page .showcase-grid,.pdv-page .logic-grid,.pdv-page .ops-grid,.pdv-page .closing-band { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:clamp(.75rem,2vw,1.25rem); }
+    .pdv-page .showcase-grid { grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr); }
+    .pdv-page .ops-grid { grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); }
+    .pdv-page .persona-grid,.pdv-page .ops-stack,.pdv-page .flow-map,.pdv-page .phone-screen,.pdv-page .mini-list { display:grid; gap:.65rem; }
+    .pdv-page .flow-row { display:grid; grid-template-columns:minmax(0,5.75rem) minmax(0,1fr); gap:.65rem; }
+    .pdv-page .flow-row > strong,.pdv-page .persona > strong { color:#535d67; font-size:.85rem; }
+    .pdv-page .phone { min-width:0; background:#24282e; border:1px solid #24282e; padding:.45rem; border-radius:1.25rem; }
+    .pdv-page .phone-screen { border-radius:.88rem; padding:.8rem; background:#f6f7f8; height:100%; align-content:start; }
+    .pdv-page .mini-appbar,.pdv-page .mini-row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.35rem; align-items:start; }
+    .pdv-page .mini-badge,.pdv-page .tag { display:inline-block; padding:.1rem .45rem; background:#e7e9ec; color:#333b44; border-radius:6px; font-size:.75rem; }
+    .pdv-page .mini-panel,.pdv-page .mini-stat,.pdv-page .mini-ticket,.pdv-page .lane,.pdv-page .ticket { min-width:0; padding:.6rem; border:1px solid #e7e9ec; border-radius:10px; background:#fff; overflow-wrap:anywhere; }
+    .pdv-page .mini-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem; }
+    .pdv-page .ticket { display:grid; margin-top:.5rem; gap:.22rem; font-size:.85rem; }
+    .pdv-page .lane-grid { margin-top:.65rem; }
+    .pdv-page .closing-band { margin:1rem 0 2.5rem; align-items:center; }
+    .pdv-page .closing-band .action-row { margin:0; }
+    @media (max-width:980px) {
+      .pdv-page .showcase-grid,.pdv-page .ops-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:780px) {
+      .pdv-page .logic-grid,.pdv-page .closing-band,.pdv-page .lane-grid,.pdv-page .trust-grid,.pdv-page .sectors { grid-template-columns:1fr; }
+    }
+    @media (max-width:540px) {
+      .pdv-page .hero-proof,.pdv-page .metric-band,.pdv-page .device-stack,.pdv-page .flow-row { grid-template-columns:1fr; }
+      .pdv-page .action-row .btn { justify-content:flex-start; }
     }
   </style>
 </head>
 <body>
-  <main class="container">
+  <header class="portfolio-shell">
+    <div class="portfolio-shell-inner">
+      <a class="portfolio-brand" href="../../index.html" aria-label="Yago Dev., página inicial">Yago Dev<span aria-hidden="true">.</span></a>
+      <nav class="portfolio-nav" aria-label="Navegação do portfólio">
+        <a href="../../index.html#projetos">Projetos</a>
+        <a href="../estudos-caso.html">Estudos de caso</a>
+      </nav>
+    </div>
+  </header>
+  <main class="portfolio-main commercial-page pdv-page split-hero">
     <section class="hero">
       <div class="hero-copy">
         <span class="chip">Produto principal de mobilidade operacional</span>
         <h1>Amorim PDV Mobile</h1>
-        <p class="lead">Mobilidade operacional vendável, com identidade própria e implantação sem gambiarra.</p>
+        <p class="lead">PDV independente no celular para leitura, atendimento e caixa.</p>
         <div class="hero-kicker">
           <strong>Um app só. O controle continua o mesmo.</strong>
-          <p class="sublead">Leitura, atendimento, caixa, cozinha e integração web entram no mesmo produto sem virar um Frankenstein por cliente. O que muda é a adaptação. O core continua reconhecível, seguro e escalável.</p>
+          <p class="sublead">A proposta é ler códigos com a câmera do celular e atender pela própria tela, sem leitor externo nem monitor dedicado nesse fluxo. Funciona como produto independente do Horti Fruit; uma integração é opcional e precisa de homologação.</p>
         </div>
         <div class="action-row">
           <a class="btn primary" href="https://wa.me/5516991145034?text=Quero%20diagnosticar%20o%20Amorim%20PDV%20Mobile%20no%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer">Solicitar diagnóstico estratégico</a>
           <a class="btn dark" href="../../demos/leitor-codigo/index.html" target="_blank" rel="noopener noreferrer">Abrir demo controlada</a>
           <a class="btn secondary-path" href="../site-proprio.html">Cliente com site próprio</a>
-          <a class="btn ghost-nav" href="../visao-geral.html">Voltar ao portfólio</a>
+          <a class="btn ghost-nav" href="../visao-geral.html">Voltar à visão comercial</a>
         </div>
         <div class="hero-proof">
           <article class="proof-chip">
@@ -900,7 +129,7 @@
           </article>
           <article class="proof-chip">
             <strong>Operação por contexto</strong>
-            <p>cada perfil vê só o que precisa operar</p>
+            <p>permissões definidas por perfil</p>
           </article>
         </div>
         <article class="metric metric-band">
@@ -927,16 +156,16 @@
           <h3>O argumento de compra</h3>
           <ul>
             <li>parece produto, não projeto remendado</li>
-            <li>reduz risco para quem compra e para quem implanta</li>
+            <li>o fluxo é validado no ambiente do cliente antes da operação</li>
             <li>mantém caixa, cozinha e dono na mesma leitura</li>
           </ul>
         </article>
         <article class="signal callout">
-          <strong>Primeira leitura</strong>
-          <p>Em segundos, o comprador precisa sentir produto, método e freio técnico.</p>
+          <strong>O que ainda precisa ser validado</strong>
+          <p>Os testes de fila e integração foram feitos em laboratório. A câmera no balcão, o uso fiscal e os requisitos de cada setor ainda precisam ser validados.</p>
         </article>
         <article class="signal soft-gold">
-          <h3>O que ele substitui</h3>
+          <h3>O que a proposta busca reduzir</h3>
           <p>Planilhas soltas, terminais desconectados, atendimento quebrado, cozinha sem visão comum e integrações improvisadas que explodem no suporte.</p>
         </article>
       </div>
@@ -945,10 +174,10 @@
     <section class="shell">
       <div class="section-head">
         <div>
-          <span class="chip">Prova visual e contexto</span>
-          <h2>O valor aumenta quando o comprador se reconhece na operação.</h2>
+          <span class="chip">Exemplos ilustrativos</span>
+          <h2>Como os papéis aparecem na operação</h2>
         </div>
-        <p>A página não depende só de discurso. Ela mostra como o produto se apresenta para quem fecha no caixa, para quem decide no painel e para quem segura a cozinha em movimento.</p>
+        <p>Os painéis abaixo ilustram caixa, gestão e cozinha com valores e pedidos fictícios. Não são capturas do aplicativo nem comprovação de uso real.</p>
       </div>
       <div class="showcase-grid">
         <div class="device-stack">
@@ -956,7 +185,7 @@
             <div class="phone-screen">
               <div class="mini-appbar">
                 <span class="mini-title">Operação de caixa</span>
-                <span class="mini-badge">Tempo real</span>
+                <span class="mini-badge">Ilustração</span>
               </div>
               <div class="mini-panel">
                 <span class="mini-title">Mesa 07</span>
@@ -983,11 +212,11 @@
             </div>
           </article>
 
-          <article class="phone" style="min-height: 460px;">
-            <div class="phone-screen" style="background: linear-gradient(180deg, #eef6f4 0%, #f8fbfa 100%);">
+          <article class="phone">
+            <div class="phone-screen">
               <div class="mini-appbar">
                 <span class="mini-title">Visão do dono</span>
-                <span class="mini-badge">Radar</span>
+                <span class="mini-badge">Ilustração</span>
               </div>
               <div class="mini-grid">
                 <div class="mini-stat">
@@ -1020,7 +249,7 @@
           <article class="persona deep">
             <strong>O que a cozinha vê</strong>
             <h3>Fila, prioridade e próximo passo</h3>
-            <p>O preparo não enxerga um pedido genérico. Enxerga sequência, atraso, rota e urgência. Isso muda o comportamento da equipe e a qualidade da entrega.</p>
+            <p>O exemplo ilustra sequência, atraso e prioridade para a equipe de preparo. A operação precisa validar quais informações são necessárias.</p>
           </article>
 
           <article class="persona cool">
@@ -1062,7 +291,7 @@
             <strong>Passo 2</strong>
             <div>
               <h3>A integração fica sob controle</h3>
-              <p>Cliente com site próprio entra por contrato ou adapter. Cliente com web seu conecta no fluxo nativo. Sem endpoint aleatório espalhado.</p>
+              <p>Quem já tem site ou sistema pode avaliar uma integração por contrato ou adaptador. Só depois de homologar o fluxo a integração entra no escopo.</p>
             </div>
           </div>
           <div class="flow-row">
@@ -1105,7 +334,7 @@
         </div>
 
         <article class="lane-card">
-          <span class="chip" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.12); color: #eef6f6;">Leitura de prioridade operacional</span>
+          <span class="chip">Leitura de prioridade operacional</span>
           <h3>KDS e preparo com linguagem de produção</h3>
           <p>O painel existe para a equipe trabalhar melhor, não para apenas exibir status. O tempo precisa gritar, a ordem precisa ser legível e a transição precisa ser natural.</p>
           <div class="lane-grid">
@@ -1156,10 +385,10 @@
           </ul>
         </article>
         <article class="sector-card mint">
-          <h3>Hortfruit e mercado leve</h3>
+          <h3>Horti Fruit e mercado leve</h3>
           <ul>
             <li>catálogo, leitura, carrinho e estoque</li>
-            <li>padaria e farmácia por profile controlado</li>
+            <li>padaria e farmácia são exemplos a avaliar conforme requisitos do setor</li>
             <li>operação de balcão com base mais previsível</li>
           </ul>
         </article>
@@ -1188,7 +417,7 @@
           <ul>
             <li>tenant e licença por cliente</li>
             <li>perfil e permissão por usuário</li>
-            <li>build pública separada de demo e bootstrap</li>
+            <li>demonstração separada do ambiente de produção</li>
           </ul>
         </article>
         <article class="trust-card deep">
@@ -1213,16 +442,17 @@
     <section class="closing-band">
       <div>
           <span class="chip">Tese de produto</span>
-          <h2>O melhor caminho é vender mobilidade com critério, não app por cliente.</h2>
-        <p>Esse é o posicionamento mais forte do Amorim PDV Mobile: um produto reconhecível, com identidade própria, governança clara e adaptação inteligente. Quanto mais a venda seguir isso, mais fácil fica escalar sem perder qualidade.</p>
-        <p class="micro">Se o cliente precisa mobilidade, leitura, atendimento, caixa ou cozinha, o app entra. Se precisa web por nicho, você conecta. Se tem sistema próprio, passa por contrato. O ecossistema fica coerente.</p>
+          <h2>PDV no celular, com integração quando fizer sentido.</h2>
+        <p>O Amorim PDV Mobile é um produto independente. O diagnóstico define o fluxo e os perfis, o equipamento a usar e se existe alguma integração no escopo.</p>
+        <p class="micro">Uma integração com Horti Fruit ou outro sistema não é requisito. Antes de operar, confirme o fluxo no aparelho e os requisitos fiscais e do setor.</p>
       </div>
-      <div class="action-row" style="margin-bottom:0;">
+      <div class="action-row">
         <a class="btn primary" href="https://wa.me/5516991145034?text=Quero%20avaliar%20o%20Amorim%20PDV%20Mobile%20como%20produto%20para%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer">Falar sobre implantação</a>
         <a class="btn" href="../implantacao-etapas.html">Entender implantação</a>
         <a class="btn" href="../faq-comercial.html">Ler FAQ comercial</a>
       </div>
     </section>
   </main>
+  <footer class="portfolio-footer"><div class="portfolio-footer-inner">Yago Dev. — Ideias que ganham forma.</div></footer>
 </body>
 </html>
